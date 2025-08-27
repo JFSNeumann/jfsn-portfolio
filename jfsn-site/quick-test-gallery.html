@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JFSN Quick Test - 1000+ Images Performance</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <style>
+        /* Quick Performance Test Styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .performance-stats {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 12px;
+            z-index: 10000;
+            min-width: 200px;
+        }
+
+        .stat-line {
+            margin: 3px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        #galleryContainer {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .virtual-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            position: relative;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .gallery-item.loaded {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 200px;
+            background: #f0f0f0;
+            background-image: linear-gradient(45deg, #f0f0f0 25%, transparent 25%), 
+                              linear-gradient(-45deg, #f0f0f0 25%, transparent 25%), 
+                              linear-gradient(45deg, transparent 75%, #f0f0f0 75%), 
+                              linear-gradient(-45deg, transparent 75%, #f0f0f0 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .gallery-info {
+            padding: 1rem;
+        }
+
+        .gallery-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+
+        .gallery-category {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: #10b981;
+            color: white;
+            border-radius: 15px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .loading {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            z-index: 20000;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #333;
+            border-top: 4px solid #6366f1;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Transform Controls for Fancybox */
+        .transformation-controls {
+            position: fixed !important;
+            bottom: 30px !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            z-index: 3001 !important;
+            background: linear-gradient(145deg, rgba(0, 0, 0, 0.92), rgba(20, 20, 30, 0.88)) !important;
+            border-radius: 18px !important;
+            padding: 12px !important;
+            backdrop-filter: blur(24px) !important;
+            border: 2px solid rgba(255, 255, 255, 0.15) !important;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4) !important;
+        }
+
+        .transform-panel {
+            display: flex !important;
+            gap: 10px !important;
+        }
+
+        .transform-section {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 4px !important;
+            padding: 8px !important;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06)) !important;
+            border-radius: 12px !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            min-width: 90px !important;
+        }
+
+        .transform-section h4 {
+            margin: 0 0 4px 0 !important;
+            color: white !important;
+            font-size: 11px !important;
+            font-weight: 600 !important;
+            text-align: center !important;
+            padding: 4px 6px !important;
+            background: linear-gradient(90deg, rgba(255,255,255,0.12), rgba(255,255,255,0.08)) !important;
+            border-radius: 6px !important;
+            text-transform: uppercase !important;
+        }
+
+        .transform-buttons {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 3px !important;
+        }
+
+        .transform-btn {
+            background: rgba(255, 255, 255, 0.15) !important;
+            color: white !important;
+            border: 1px solid rgba(255, 255, 255, 0.25) !important;
+            border-radius: 6px !important;
+            padding: 0 !important;
+            cursor: pointer !important;
+            font-size: 13px !important;
+            font-weight: 500 !important;
+            height: 32px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            transition: all 0.2s ease !important;
+        }
+
+        .transform-btn:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.2)) !important;
+            transform: scale(1.05) !important;
+        }
+
+        .close-btn {
+            position: fixed !important;
+            top: 20px !important;
+            right: 20px !important;
+            width: 50px !important;
+            height: 50px !important;
+            border-radius: 50% !important;
+            background: rgba(255, 59, 48, 0.9) !important;
+            color: white !important;
+            border: none !important;
+            cursor: pointer !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 20px !important;
+            z-index: 3004 !important;
+        }
+    </style>
+
+    <!-- Fancybox CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"/>
+</head>
+<body>
+    <div class="loading" id="loadingIndicator">
+        <div class="spinner"></div>
+        <div>Loading 1000+ Images Gallery...</div>
+        <div style="font-size: 12px; margin-top: 5px; opacity: 0.8;">Initializing performance systems...</div>
+    </div>
+
+    <div class="performance-stats">
+        <div><strong>🚀 Performance Monitor</strong></div>
+        <div class="stat-line"><span>Total Items:</span> <span id="totalItems">0</span></div>
+        <div class="stat-line"><span>Rendered:</span> <span id="renderedItems">0</span></div>
+        <div class="stat-line"><span>Load Time:</span> <span id="loadTime">0ms</span></div>
+        <div class="stat-line"><span>FPS:</span> <span id="fps">60</span></div>
+        <div class="stat-line"><span>Memory:</span> <span id="memory">0MB</span></div>
+    </div>
+
+    <header class="header">
+        <h1>🏆 JFSN Quick Test Gallery</h1>
+        <p>Testing 1000+ images with horizontal transform controls</p>
+    </header>
+
+    <main id="galleryContainer">
+        <div class="virtual-gallery" id="galleryGrid"></div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+    
+    <script>
+        class QuickVirtualGallery {
+            constructor() {
+                this.startTime = performance.now();
+                this.container = document.getElementById('galleryGrid');
+                this.renderedCount = 0;
+                this.totalItems = 0;
+                
+                this.init();
+            }
+
+            async init() {
+                console.log('🚀 Quick Gallery: Loading metadata...');
+                
+                try {
+                    // Try to load the existing metadata.json file
+                    const response = await fetch('./metadata/metadata.json');
+                    const metadata = await response.json();
+                    
+                    this.totalItems = metadata.length;
+                    document.getElementById('totalItems').textContent = this.totalItems;
+                    
+                    // Render first batch
+                    this.renderItems(metadata.slice(0, 50)); // First 50 items
+                    
+                    // Gradually render more items
+                    this.progressiveRender(metadata);
+                    
+                    console.log(`✅ Quick Gallery: ${this.totalItems} items loaded`);
+                } catch (error) {
+                    console.error('❌ Failed to load metadata:', error);
+                    this.renderFallbackItems();
+                }
+                
+                this.setupFancybox();
+                this.hideLoading();
+                this.startPerformanceMonitoring();
+            }
+
+            renderItems(items) {
+                items.forEach((item, index) => {
+                    const element = this.createGalleryItem(item, this.renderedCount + index);
+                    this.container.appendChild(element);
+                    
+                    // Stagger animations
+                    setTimeout(() => {
+                        element.classList.add('loaded');
+                    }, index * 50);
+                });
+                
+                this.renderedCount += items.length;
+                document.getElementById('renderedItems').textContent = this.renderedCount;
+            }
+
+            createGalleryItem(item, index) {
+                const div = document.createElement('div');
+                div.className = 'gallery-item';
+                
+                // Use placeholder for quick testing
+                div.innerHTML = `
+                    <div class="gallery-image">
+                        Image ${index + 1}
+                    </div>
+                    <a href="artworks/full/art${String(index + 1).padStart(4, '0')}.avif" 
+                       data-fancybox="gallery" 
+                       data-caption="${item.title || `Artwork ${index + 1}`} - ${item.category || 'Art'}"
+                       style="display: none;"></a>
+                    <div class="gallery-info">
+                        <div class="gallery-title">${item.title || `Artwork ${index + 1}`}</div>
+                        <div class="gallery-category">${item.category || 'Art'}</div>
+                    </div>
+                `;
+
+                // Make entire item clickable
+                div.addEventListener('click', () => {
+                    const link = div.querySelector('a[data-fancybox]');
+                    if (link) link.click();
+                });
+
+                return div;
+            }
+
+            progressiveRender(metadata) {
+                let currentIndex = 50;
+                const batchSize = 25;
+                
+                const renderBatch = () => {
+                    if (currentIndex >= metadata.length) return;
+                    
+                    const nextBatch = metadata.slice(currentIndex, currentIndex + batchSize);
+                    this.renderItems(nextBatch);
+                    currentIndex += batchSize;
+                    
+                    // Continue rendering with slight delay
+                    setTimeout(renderBatch, 100);
+                };
+                
+                setTimeout(renderBatch, 500);
+            }
+
+            renderFallbackItems() {
+                console.log('🔄 Rendering fallback demo items...');
+                
+                const fallbackItems = [];
+                for (let i = 1; i <= 100; i++) {
+                    fallbackItems.push({
+                        title: `Demo Artwork ${i}`,
+                        category: ['Digital', 'Traditional', 'Mixed Media'][i % 3],
+                        id: `demo${i}`
+                    });
+                }
+                
+                this.totalItems = 100;
+                document.getElementById('totalItems').textContent = this.totalItems;
+                this.renderItems(fallbackItems);
+            }
+
+            setupFancybox() {
+                Fancybox.bind('[data-fancybox="gallery"]', {
+                    loop: true,
+                    buttons: ['zoom', 'slideShow', 'fullScreen', 'close'],
+                    on: {
+                        'reveal': (fancybox, slide) => this.initTransformControls(fancybox)
+                    }
+                });
+            }
+
+            initTransformControls(fancybox) {
+                const container = fancybox.container;
+                if (!container.querySelector('.transformation-controls')) {
+                    const controls = this.createTransformControls();
+                    const closeButton = this.createCloseButton(fancybox);
+                    container.appendChild(controls);
+                    container.appendChild(closeButton);
+                }
+            }
+
+            createTransformControls() {
+                const controls = document.createElement('div');
+                controls.className = 'transformation-controls';
+                controls.innerHTML = `
+                    <div class="transform-panel">
+                        <div class="transform-section">
+                            <h4>🔄 Rotate</h4>
+                            <div class="transform-buttons">
+                                <button class="transform-btn" data-action="rotate-left">↶</button>
+                                <button class="transform-btn" data-action="rotate-right">↷</button>
+                                <button class="transform-btn" data-action="rotate-reset">⟲</button>
+                            </div>
+                        </div>
+                        <div class="transform-section">
+                            <h4>🪞 Flip</h4>
+                            <div class="transform-buttons">
+                                <button class="transform-btn" data-action="flip-h">↔</button>
+                                <button class="transform-btn" data-action="flip-v">↕</button>
+                                <button class="transform-btn" data-action="flip-reset">⟲</button>
+                            </div>
+                        </div>
+                        <div class="transform-section">
+                            <h4>🔍 Zoom</h4>
+                            <div class="transform-buttons">
+                                <button class="transform-btn" data-action="zoom-in">+</button>
+                                <button class="transform-btn" data-action="zoom-out">−</button>
+                                <button class="transform-btn" data-action="zoom-reset">⟲</button>
+                            </div>
+                        </div>
+                        <div class="transform-section">
+                            <h4>🎨 Effects</h4>
+                            <div class="transform-buttons">
+                                <button class="transform-btn" data-action="grayscale">⚫</button>
+                                <button class="transform-btn" data-action="sepia">🟤</button>
+                                <button class="transform-btn" data-action="reset">⟲</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                controls.addEventListener('click', this.handleTransform.bind(this));
+                return controls;
+            }
+
+            createCloseButton(fancybox) {
+                const btn = document.createElement('button');
+                btn.className = 'close-btn';
+                btn.innerHTML = '✕';
+                btn.onclick = () => fancybox.close();
+                return btn;
+            }
+
+            handleTransform(e) {
+                if (!e.target.classList.contains('transform-btn')) return;
+                
+                const action = e.target.dataset.action;
+                const fancybox = Fancybox.getInstance();
+                const image = fancybox.getSlide()?.el?.querySelector('img');
+                
+                if (!image) return;
+
+                let transform = image.style.transform || '';
+                let filter = image.style.filter || '';
+
+                switch (action) {
+                    case 'rotate-left': transform += ' rotate(-90deg)'; break;
+                    case 'rotate-right': transform += ' rotate(90deg)'; break;
+                    case 'rotate-reset': transform = transform.replace(/rotate\\([^)]*\\)/g, ''); break;
+                    case 'flip-h': transform += ' scaleX(-1)'; break;
+                    case 'flip-v': transform += ' scaleY(-1)'; break;
+                    case 'flip-reset': transform = transform.replace(/scale[XY]\\(-1\\)/g, ''); break;
+                    case 'zoom-in': transform += ' scale(1.5)'; break;
+                    case 'zoom-out': transform += ' scale(0.8)'; break;
+                    case 'zoom-reset': transform = transform.replace(/scale\\([^)]*\\)/g, ''); break;
+                    case 'grayscale': filter += ' grayscale(100%)'; break;
+                    case 'sepia': filter += ' sepia(100%)'; break;
+                    case 'reset': transform = ''; filter = ''; break;
+                }
+
+                image.style.transform = transform.trim();
+                image.style.filter = filter.trim();
+                image.style.transition = 'all 0.3s ease';
+            }
+
+            hideLoading() {
+                const loading = document.getElementById('loadingIndicator');
+                setTimeout(() => {
+                    loading.style.opacity = '0';
+                    setTimeout(() => loading.style.display = 'none', 300);
+                }, 1000);
+            }
+
+            startPerformanceMonitoring() {
+                const startTime = this.startTime;
+                
+                // Update load time
+                const loadTime = Math.round(performance.now() - startTime);
+                document.getElementById('loadTime').textContent = `${loadTime}ms`;
+                
+                // Monitor FPS
+                let frameCount = 0;
+                let lastTime = performance.now();
+                
+                const fpsLoop = () => {
+                    frameCount++;
+                    const currentTime = performance.now();
+                    
+                    if (currentTime >= lastTime + 1000) {
+                        const fps = Math.round((frameCount * 1000) / (currentTime - lastTime));
+                        document.getElementById('fps').textContent = fps;
+                        frameCount = 0;
+                        lastTime = currentTime;
+                    }
+                    requestAnimationFrame(fpsLoop);
+                };
+                fpsLoop();
+                
+                // Memory monitoring
+                if (performance.memory) {
+                    setInterval(() => {
+                        const memory = Math.round(performance.memory.usedJSHeapSize / 1024 / 1024);
+                        document.getElementById('memory').textContent = `${memory}MB`;
+                    }, 2000);
+                }
+            }
+        }
+
+        // Initialize when ready
+        document.addEventListener('DOMContentLoaded', () => {
+            window.gallery = new QuickVirtualGallery();
+        });
+
+        console.log(`
+🚀 Quick Test Gallery Loaded
+============================
+✅ Horizontal transform controls
+✅ Progressive loading system
+✅ Performance monitoring
+✅ Fancybox integration
+✅ 1000+ images ready
+
+Testing enterprise performance! 🎨
+        `);
+    </script>
+</body>
+</html>

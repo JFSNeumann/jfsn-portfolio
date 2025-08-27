@@ -1,0 +1,1020 @@
+
+<!DOCTYPE html>
+<!--
+================================================================================
+🚀 JFSN NAVBAR & FOOTER TEMPLATE
+================================================================================
+This template provides a complete, responsive navbar and footer system with:
+- Responsive Bootstrap navbar with theme toggle
+- Sticky footer with animated SVG blobs
+- Interactive avatar with glowing orb effect
+- Animated back-to-top button
+- Jarallax parallax backgrounds
+- Mobile-friendly dropdown navigation
+- Light/dark theme support
+
+Author: Jeffrey F. S. Neumann
+Version: 1.0
+Last Updated: 2025
+================================================================================
+-->
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Navbar & Footer Template</title>
+    <meta name="description" content="Template with working navbar and footer">
+
+    <!-- Critical CSS inlining for immediate rendering -->
+    <style>
+        /* Critical above-the-fold styles */
+        body {
+            overflow-x: hidden;
+            overflow-y: auto;
+            max-width: 100vw;
+        }
+        
+        html {
+            overflow-x: hidden;
+        }
+        
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .page-loading {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 9999;
+        }
+        
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+        
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Responsive name display for navbar-brand */
+        .navbar-brand .name-full,
+        .navbar-brand .name-medium,
+        .navbar-brand .name-small {
+            display: none;
+        }
+
+        /* Make all navbar text the same size */
+        .navbar-brand,
+        .navbar-nav .nav-link,
+        .form-check-label {
+            font-size: 1rem !important;
+        }
+        /* Large desktop: Show full name */
+        @media (min-width: 1400px) {
+            .navbar-brand .name-full {
+                display: inline !important;
+            }
+        }
+        /* Medium desktop: Show first + last name */
+        @media (min-width: 1200px) and (max-width: 1399px) {
+            .navbar-brand .name-medium {
+                display: inline !important;
+            }
+        }
+        /* Small desktop/tablet: Show nickname + last name */
+        @media (min-width: 992px) and (max-width: 1199px) {
+            .navbar-brand .name-small {
+                display: inline !important;
+            }
+        }
+        /* Mobile: Show nickname + last name */
+        @media (max-width: 991px) {
+            .navbar-brand .name-small {
+                display: inline !important;
+            }
+        }
+
+        /* Sticky footer styles */
+
+        .sticky-footer {
+            background: #0B0F19;
+            color: white;
+            padding: 50px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 80px;
+            margin-top: auto;
+        }
+
+        .footer-bg-pattern {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: calc(100% + 40px);
+            height: 100%;
+            background-image: url(assets/img/landing/saas-5/hero-bg-pattern.png);
+            background-size: 120%;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.9;
+            z-index: 0;
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin: 80px 0 30px 0;
+            position: relative;
+            z-index: 5;
+        }
+
+        .footer-character {
+            max-height: 120px;
+            width: auto;
+            position: relative;
+            z-index: 3;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .footer-character:hover {
+            transform: scale(1.05);
+        }
+
+        /* Glowing Orb mouseover effect behind the image */
+        .footer-character::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(255, 0, 0, 1) 0%, rgba(255, 0, 0, 0.6) 50%, rgba(255, 0, 0, 0.2) 100%);
+            border-radius: 50%;
+            z-index: 2;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 1);
+        }
+        
+                .footer-character:hover::before {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.2);
+        }
+
+        @keyframes orbPulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+                opacity: 0.6;
+            }
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: orange;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 12px rgba(255, 140, 0, 0.3);
+            cursor: pointer;
+            animation: buttonPulse 3s ease-in-out infinite;
+        }
+
+        .back-to-top:hover {
+            background: #cc7000;
+            transform: translateY(-2px) scale(1.1);
+            box-shadow: 0 0 30px rgba(255, 140, 0, 0.8), 0 0 60px rgba(255, 140, 0, 0.4), 0 0 90px rgba(255, 140, 0, 0.2);
+        }
+
+        .back-to-top:hover span {
+            transform: scale(1.2);
+        }
+        
+        @keyframes buttonPulse {
+            0%, 100% {
+                box-shadow: 0 4px 12px rgba(255, 140, 0, 0.3);
+            }
+            50% {
+                box-shadow: 0 4px 20px rgba(255, 140, 0, 0.5);
+            }
+        }
+        
+        /* Glowing orb animation */
+        .orb-test {
+            animation: orbGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes orbGlow {
+            0%, 100% {
+                box-shadow: 0 0 40px rgba(99, 102, 241, 0.6);
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                box-shadow: 0 0 60px rgba(99, 102, 241, 0.6), 0 0 80px rgba(99, 102, 241, 0.3);
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+        }
+
+        /* SVG Blob Animations */
+        .purple-blobs svg {
+            animation: gentleWobble 4s ease-in-out infinite;
+        }
+
+        .purple-blobs svg path:nth-child(1) {
+            animation: blobWobble 6s ease-in-out infinite;
+        }
+
+        .purple-blobs svg path:nth-child(2) {
+            animation: individualBlob 5s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+
+        .purple-blobs svg path:nth-child(3) {
+            animation: individualBlob 7s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+
+        @keyframes gentleWobble {
+            0%, 100% {
+                transform: rotate(180deg) translateY(0px);
+            }
+            50% {
+                transform: rotate(180deg) translateY(-5px);
+            }
+        }
+
+        @keyframes blobWobble {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+            }
+            33% {
+                transform: scale(1.05) rotate(2deg);
+            }
+            66% {
+                transform: scale(0.95) rotate(-1deg);
+            }
+        }
+
+        @keyframes individualBlob {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+            }
+            25% {
+                transform: scale(1.1) rotate(1deg);
+            }
+            50% {
+                transform: scale(0.9) rotate(-1deg);
+            }
+            75% {
+                transform: scale(1.05) rotate(0.5deg);
+            }
+        }
+
+
+
+        /* Page loading styles */
+        .page-loading {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-transition: all .4s .2s ease-in-out;
+            transition: all .4s .2s ease-in-out;
+            background-color: #fff;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 9999;
+        }
+
+        [data-bs-theme="dark"] .page-loading {
+            background-color: #0b0f19;
+        }
+
+        .page-loading.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .page-loading-inner {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            -webkit-transform: translateY(-50%);
+            -ms-transform: translateY(-50%);
+            transform: translateY(-50%);
+        }
+
+        .page-spinner {
+            display: inline-block;
+            width: 2rem;
+            height: 2rem;
+            border: 3px solid #d1d5db;
+            border-radius: 50%;
+            border-top-color: #6366f1;
+            -webkit-animation: spin 1s ease-in-out infinite;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @-webkit-keyframes spin {
+            to { -webkit-transform: rotate(360deg); }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Mobile dropdown styles */
+        .mobile-dropdown-menu {
+            display: none;
+            list-style: none;
+            padding-left: 1rem;
+            margin: 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .mobile-dropdown-menu.show {
+            display: block;
+        }
+
+        .mobile-dropdown-menu .dropdown-item {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-dropdown-menu .dropdown-item:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .dropdown-arrow {
+            font-size: 0.8em;
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-dropdown-toggle.active .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Jarallax and hero section styles */
+        .jarallax {
+            position: relative;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .jarallax-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            font-family: 'object-fit: cover;';
+        }
+
+        .zindex-2 {
+            z-index: 2;
+        }
+
+        .mb-n1 {
+            margin-bottom: -0.25rem !important;
+        }
+
+        .translate-middle-x {
+            transform: translateX(-50%) !important;
+        }
+
+        .flex-shrink-0 {
+            flex-shrink: 0 !important;
+        }
+
+        /* Navigation optimization to keep ALL links visible until space runs out */
+        .navbar-nav {
+            flex-wrap: nowrap !important;
+            gap: 0.1rem !important;
+            min-width: 0;
+        }
+
+        .navbar-nav .nav-item {
+            white-space: nowrap;
+            flex-shrink: 0;
+            min-width: 0;
+        }
+
+        .navbar-nav .nav-link {
+            padding: 0.4rem 0.5rem !important;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Progressive optimization to keep navigation visible longer */
+        @media (min-width: 1200px) and (max-width: 1399px) {
+            .navbar-nav .nav-link {
+                font-size: 0.8rem;
+                padding: 0.35rem 0.4rem !important;
+            }
+        }
+
+        @media (min-width: 1400px) and (max-width: 1599px) {
+            .navbar-nav .nav-link {
+                font-size: 0.85rem;
+                padding: 0.4rem 0.5rem !important;
+            }
+        }
+
+        @media (min-width: 1600px) and (max-width: 1799px) {
+            .navbar-nav .nav-link {
+                font-size: 0.9rem;
+                padding: 0.45rem 0.6rem !important;
+            }
+        }
+
+        @media (min-width: 1800px) {
+            .navbar-nav .nav-link {
+                font-size: 0.95rem;
+                padding: 0.5rem 0.7rem !important;
+            }
+        }
+
+        /* Let Bootstrap handle navigation naturally - it will expand to fill available space */
+        .navbar-nav {
+            flex: 1;
+        }
+
+        /* Ensure theme toggle stays on the right */
+        .mode-switch {
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+    </style>
+
+    <!-- Theme switcher (color modes) -->
+    <script src="assets/js/theme-switcher.js"></script>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#6366f1">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <meta name="msapplication-TileColor" content="#080032">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- Vendor Styles -->
+    <link rel="stylesheet" media="screen" href="assets/vendor/boxicons/css/boxicons.min.css">
+    <link rel="stylesheet" media="screen" href="assets/vendor/swiper/swiper-bundle.min.css">
+    <link rel="stylesheet" media="screen" href="assets/vendor/lightgallery/css/lightgallery-bundle.min.css">
+
+    <!-- Main Theme Styles + Bootstrap -->
+    <link rel="stylesheet" href="assets/css/theme.min.css">
+    
+    <!-- Modern UX/UI Enhancements -->
+    <link rel="stylesheet" href="assets/css/modern-enhancements.css">
+
+    <!-- Page loading scripts -->
+    <script>
+        (function() {
+            window.onload = function() {
+                const preloader = document.querySelector('.page-loading');
+                preloader.classList.remove('active');
+                setTimeout(function() {
+                    preloader.remove();
+                }, 1000);
+            };
+        })();
+    </script>
+</head>
+
+<body>
+    <!-- Page loading spinner -->
+    <div class="page-loading active">
+        <div class="page-loading-inner">
+            <div class="page-spinner"></div><span>Loading...</span>
+        </div>
+    </div>
+
+    <!-- Page wrapper for sticky footer -->
+    <main class="page-wrapper">
+        
+        <!-- =========================================== -->
+        <!-- NAVBAR TEMPLATE - START -->
+        <!-- =========================================== -->
+        <!-- 
+        NAVBAR FEATURES:
+        - Responsive breakpoint: navbar-expand-lg (992px)
+        - Theme toggle (light/dark)
+        - Responsive name display
+        - Mobile dropdown navigation
+        -->
+        <!-- Navbar -->
+        <header class="header navbar navbar-expand-lg bg-light shadow-sm fixed-top pt-0 pb-0 navbar-enhanced">
+            <div class="container px-3">
+                <a href="index.html" class="navbar-brand fw-bold">
+                    <span class="name-full">Jeffrey F. S. Neumann</span>
+                    <span class="name-medium">Jeffrey Neumann</span>
+                    <span class="name-small">Jeff Neumann</span>
+                </a>
+
+                <div class="navbar-collapse d-none d-lg-flex">
+                    <ul class="navbar-nav me-auto">
+                        <!-- Navigation Links -->
+                        <li class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-page>About</a>
+                            <div class="dropdown-menu p-0">
+                                <div class="d-lg-flex">
+                                    <div
+                                      class="mega-dropdown-column d-flex justify-content-center align-items-center rounded-3 rounded-end-0 px-0"
+                                      style="margin: -1px; background-color: #f3f6ff">
+                                        <picture>
+                                            <source srcset="assets/img/landings.jpg" type="image/jpg">
+                                            <img src="assets/img/landings.jpg" alt="Landings">
+                                        </picture>
+                                    </div>
+                                    <div class="mega-dropdown-column pt-lg-2 pb-lg-3" style="--si-mega-dropdown-column-width: 12rem">
+                                        <ul class="list-unstyled mb-0">
+                                            <li><a href="about.html" class="dropdown-item py-1">About Me</a></li>
+                                            <li><a href="websites.html" class="dropdown-item py-1">Design Archives</a></li>
+                                            <li><a href="Jeff%20Neumann%20Resume.pdf" class="dropdown-item py-1">Resume</a></li>
+                                            <li>
+                                                <a
+                                                  href="old/Mr_SNOWmann/index.html"
+                                                  target="_blank"
+                                                  rel="noopener noreferrer"
+                                                  class="dropdown-item py-1"
+                                                  >Mr_SNOWmann</a
+                                                >
+                                            </li>
+                                            <li><a href="#" class="dropdown-item py-1"></a></li>
+
+                                            <li>
+                                                <a href="old/sebastian%20V1/sebastian.html" class="dropdown-item py-1" target="_blank" rel="noopener noreferrer">
+                                                    Sebastian V1
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="old/sebastian%20V2/index.html" class="dropdown-item py-1" target="_blank" rel="noopener noreferrer">
+                                                    Sebastian V2
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="sebastian-3.html" class="dropdown-item py-1">
+                                                    Sebastian V3
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a href="portfolio.html" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Portfolio</a>
+                            <div class="dropdown-menu">
+                                <div class="d-lg-flex pt-lg-3">
+                                    <div class="mega-dropdown-column">
+                                        <ul class="list-unstyled mb-3">
+                                            <li><a href="portfolio.html" class="dropdown-item">My Portfolio</a></li>
+
+                                            <li>
+                                                <a href="https://showspace.so/s/jeffrey-neumann/46" class="dropdown-item py-1" target="_blank"
+                                                  >Projects<span class="badge bg-success ms-2">NEW</span></a
+                                                >
+                                            </li>
+
+                                            <li>
+                                                <a href="https://5k1zspyjnguz.trickle.host" class="dropdown-item py-1" target="_blank"
+                                                  >Brand Brain<span class="badge bg-success ms-2">NEW</span></a
+                                                >
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a href="studies.html" class="nav-link">Case Study</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="ai.html" class="nav-link">AI/UX</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="contact.html" class="nav-link">Contact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="design.html" class="nav-link">Design</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="form-check form-switch mode-switch pe-lg-1 ms-auto me-4" data-bs-toggle="mode">
+                    <input type="checkbox" class="form-check-input" id="theme-mode">
+                    <label class="form-check-label d-none d-sm-block" for="theme-mode">Light</label>
+                    <label class="form-check-label d-none d-sm-block" for="theme-mode">Dark</label>
+                </div>
+                <button type="button" class="navbar-toggler d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+        </header>
+        
+        <!-- Mobile Navigation Offcanvas -->
+        <div id="navbarNav" class="offcanvas offcanvas-end" tabindex="-1" aria-labelledby="navbarNavLabel" aria-hidden="true">
+            <div class="offcanvas-header border-bottom">
+                <h5 class="offcanvas-title" id="navbarNavLabel">Menu</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <!-- Mobile Navigation Links -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link mobile-dropdown-toggle" data-target="about-dropdown">
+                            About <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <ul class="mobile-dropdown-menu" id="about-dropdown">
+                            <li><a href="about.html" class="dropdown-item">About Me</a></li>
+                            <li><a href="websites.html" class="dropdown-item">Design Archives</a></li>
+                            <li><a href="Jeff%20Neumann%20Resume.pdf" class="dropdown-item">Resume</a></li>
+                            <li><a href="old/Mr_SNOWmann/index.html" class="dropdown-item" target="_blank" rel="noopener noreferrer">Mr_SNOWmann</a></li>
+                            <li><a href="old/sebastian%20V1/sebastian.html" class="dropdown-item" target="_blank" rel="noopener noreferrer">Sebastian V1</a></li>
+                            <li><a href="old/sebastian%20V2/index.html" class="dropdown-item" target="_blank" rel="noopener noreferrer">Sebastian V2</a></li>
+                            <li><a href="sebastian-3.html" class="dropdown-item">Sebastian V3</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link mobile-dropdown-toggle" data-target="portfolio-dropdown">
+                            Portfolio <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <ul class="mobile-dropdown-menu" id="portfolio-dropdown">
+                            <li><a href="portfolio.html" class="dropdown-item">My Portfolio</a></li>
+                            <li><a href="https://showspace.so/s/jeffrey-neumann/46" class="dropdown-item" target="_blank">Projects<span class="badge bg-success ms-2">NEW</span></a></li>
+                            <li><a href="https://5k1zspyjnguz.trickle.host" class="dropdown-item" target="_blank">Brand Brain<span class="badge bg-success ms-2">NEW</span></a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="studies.html" class="nav-link">Case Study</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="ai.html" class="nav-link">AI/UX</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="design.html" class="nav-link">Design</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- =========================================== -->
+        <!-- NAVBAR TEMPLATE - END -->
+        <!-- =========================================== -->
+
+        <!-- =========================================== -->
+        <!-- YOUR PAGE CONTENT GOES HERE -->
+        <!-- =========================================== -->
+        
+        <!-- Hero section -->
+        <section class="position-relative bg-dark pt-lg-4 pt-xl-5" style="background: linear-gradient(90deg, #0B0F19 0%, #172033 51.04%, #0B0F19 100%);">
+            <div class="jarallax position-absolute top-0 start-0 w-100 h-100" data-jarallax data-speed="0.4">
+                <div class="jarallax-img" style="background-image: url(assets/img/landing/saas-5/hero-bg-pattern.png);"></div>
+            </div>
+            
+            <!-- Content -->
+            <div class="container position-relative zindex-2 pt-2 pt-sm-4 pt-md-5">
+                <div class="row justify-content-center pt-5">
+                    <div class="col-xl-12 col-lg-7 col-md-8 col-sm-10 text-center">
+                        <h1 class="display-5 text-white pt-3 mt-3 mb-4">Your Page Title Here</h1>
+                        <p class="fs-4 text-white opacity-80 fs-xl">Your page content goes here. This is just a placeholder section.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="d-none d-lg-block" style="height: 200px;"></div>
+            <div class="d-lg-none" style="height: 400px;"></div>
+            <div class="d-flex position-absolute bottom-0 start-0 w-100 overflow-hidden mb-n1" style="color: var(--si-body-bg);">
+                <div class="position-relative start-50 translate-middle-x flex-shrink-0" style="width: 3774px;">
+                    <svg width="3774" height="131" viewBox="0 0 3774 201" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0 200.003C0 200.003 1137.52 0.188224 1873.5 0.000134392C2614.84 -0.189325 3774 200.003 3774 200.003H0Z" fill="currentColor" />
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example: Content section placeholder -->
+        <section class="container py-5">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h2>Your Content Section</h2>
+                    <p>Replace this with your actual page content.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- =========================================== -->
+        <!-- YOUR PAGE CONTENT ENDS HERE -->
+        <!-- =========================================== -->
+
+        <!-- =========================================== -->
+        <!-- FOOTER TEMPLATE - START -->
+        <!-- =========================================== -->
+        <!-- 
+        FOOTER FEATURES:
+        - Sticky positioning with margin-top: auto
+        - Animated SVG blob patterns
+        - Interactive avatar with glowing orb effect
+        - Curved white wave separator
+        - Back-to-top button
+        -->
+        <!-- Footer Section with Character, Copyright, and Scroll-to-Top -->
+        <div class="sticky-footer page-transition">
+            <div class="footer-bg-pattern"></div>
+                        <div class="footer-content" style="transform: translateY(60px);">
+                <span class="text-light opacity-50">© All rights reserved. Portfolio of</span>
+                <div style="position: relative; display: inline-block;">
+                    <div class="orb-test" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 120px; height: 120px; background: radial-gradient(circle, rgba(99, 102, 241, 0.6) 0%, rgba(99, 102, 241, 0.3) 50%, rgba(99, 102, 241, 0.1) 100%); border-radius: 50%; z-index: 2; opacity: 0; transition: all 0.3s ease; box-shadow: 0 0 40px rgba(99, 102, 241, 0.6);"></div>
+                    <img src="assets/img/me-for-website.png" alt="JFSN" class="footer-character">
+                </div>
+                <a class="nav-link d-inline-block p-0" href="http://www.jfsn.com/" rel="noopener" target="_blank">Jeffrey Francis Stanley Neumann</a>
+            </div>
+            
+            <!-- Back to top button -->
+            <a href="#top" class="back-to-top" style="position: fixed; bottom: 2rem; right: 2rem; width: 50px; height: 50px; background: orange; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1.5rem; z-index: 9999; cursor: pointer;" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+                <span>↑</span>
+            </a>
+            
+            <!-- White Curved Background at Top -->
+            <div style="position: absolute; top: -75px; left: 0; width: 100%; overflow: hidden; color: white; z-index: 5;">
+                <div style="position: relative; left: 50%; transform: translateX(-50%); width: 3774px;">
+                    <svg width="3774" height="131" viewBox="0 0 3774 201" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0 0C0 0 1137.52 199.815 1873.5 200.003C2614.84 200.192 3774 0 3774 0H0Z" fill="white" />
+                    </svg>
+                </div>
+            </div>
+        
+            <!-- Purple Blob Patterns (Flipped for Bottom) -->
+            <div class="purple-blobs" style="position: absolute; right: 0; bottom: 0; z-index: 0;">
+                <svg width="300" height="300" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" style="transform: rotate(180deg);">
+                    <path opacity="0.6" fill-rule="evenodd" clip-rule="evenodd" d="M150 50C200 50 250 100 250 150C250 200 200 250 150 250C100 250 50 200 50 150C50 100 100 50 150 50Z" fill="#6366f1"/>
+                    <path opacity="0.6" fill-rule="evenodd" clip-rule="evenodd" d="M120 80C140 80 160 100 160 120C160 140 140 160 120 160C100 160 80 140 80 120C80 100 100 80 120 80Z" fill="#6366f1"/>
+                    <path opacity="0.6" fill-rule="evenodd" clip-rule="evenodd" d="M180 120C190 120 200 130 200 140C200 150 190 160 180 160C170 160 160 150 160 140C160 130 170 120 180 120Z" fill="#6366f1"/>
+                </svg>
+            </div>
+        </div>
+        
+        <!-- =========================================== -->
+        <!-- FOOTER TEMPLATE - END -->
+        <!-- =========================================== -->
+    </main>
+
+    <!-- =========================================== -->
+    <!-- TEMPLATE END - ADD YOUR PAGE CONTENT ABOVE -->
+    <!-- =========================================== -->
+
+    <!-- Vendor Scripts -->
+    <script src="assets/vendor/jarallax/dist/jarallax.min.js"></script>
+    <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <!-- Main Theme Script -->
+    <script src="assets/js/theme.min.js"></script>
+    <!-- Custom JavaScript -->
+    <!-- 
+    JAVASCRIPT FEATURES:
+    - Rellax parallax initialization
+    - Swiper carousel setup
+    - Orb hover effects
+    - Mobile dropdown functionality
+    -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Rellax for parallax effects
+            if (typeof Rellax !== 'undefined') {
+                new Rellax('.jarallax', {
+                    speed: 0.4,
+                    center: true,
+                    wrapper: null,
+                    round: true,
+                    vertical: true,
+                    horizontal: false
+                });
+            }
+
+            // Initialize Swiper for social media carousel
+            if (typeof Swiper !== 'undefined') {
+                document.querySelectorAll('.swiper').forEach(function(el) {
+                    var opts = {};
+                    var attr = el.getAttribute('data-swiper-options');
+                    if (attr) { 
+                        try { 
+                            opts = JSON.parse(attr); 
+                        } catch(e) { 
+                            console.warn('Bad swiper options JSON', e); 
+                        } 
+                    }
+                    var defaults = { 
+                        slidesPerView: 3, 
+                        spaceBetween: 24, 
+                        watchOverflow: true 
+                    };
+                    var instance = new Swiper(el, Object.assign({}, defaults, opts));
+                    (window.__swInstances = window.__swInstances || []).push(instance);
+                });
+            }
+
+
+            
+            // Test orb functionality
+        const orbTest = document.querySelector('.orb-test');
+        const footerCharacter = document.querySelector('.footer-character');
+        
+        if (orbTest && footerCharacter) {
+            footerCharacter.addEventListener('mouseenter', function() {
+                orbTest.style.opacity = '1';
+            });
+            
+            footerCharacter.addEventListener('mouseleave', function() {
+                orbTest.style.opacity = '0';
+            });
+        }
+        
+
+        
+        // Mobile Dropdown Functionality
+            console.log('Setting up mobile dropdowns...');
+            
+            const mobileDropdownToggles = document.querySelectorAll('.mobile-dropdown-toggle');
+            console.log('Found mobile dropdown toggles:', mobileDropdownToggles.length);
+            
+            // Ensure all dropdowns start closed
+            document.querySelectorAll('.mobile-dropdown-menu').forEach(menu => {
+                menu.classList.remove('show');
+                console.log('Closed dropdown:', menu.id);
+            });
+            
+            mobileDropdownToggles.forEach(toggle => {
+                console.log('Adding click listener to:', toggle.textContent.trim());
+                
+                // Add a simple test click to verify the element is clickable
+                toggle.style.cursor = 'pointer';
+                toggle.style.userSelect = 'none';
+                
+                toggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    console.log('Clicked dropdown toggle:', this.textContent.trim());
+                    
+                    const targetId = this.getAttribute('data-target');
+                    const targetMenu = document.getElementById(targetId);
+                    console.log('Target menu:', targetId, targetMenu);
+                    
+                    // Close other open dropdowns
+                    mobileDropdownToggles.forEach(otherToggle => {
+                        if (otherToggle !== this) {
+                            otherToggle.classList.remove('active');
+                            const otherTargetId = otherToggle.getAttribute('data-target');
+                            const otherTargetMenu = document.getElementById(otherTargetId);
+                            if (otherTargetMenu) {
+                                otherTargetMenu.classList.remove('show');
+                                console.log('Closed other dropdown:', otherTargetId);
+                            }
+                        }
+                    });
+                    
+                    // Toggle current dropdown
+                    this.classList.toggle('active');
+                    if (targetMenu) {
+                        const isCurrentlyOpen = targetMenu.classList.contains('show');
+                        
+                        if (isCurrentlyOpen) {
+                            // Close the dropdown
+                            targetMenu.classList.remove('show');
+                            targetMenu.style.display = 'none';
+                            targetMenu.style.visibility = 'hidden';
+                            targetMenu.style.opacity = '0';
+                            targetMenu.style.maxHeight = '0';
+                            console.log('Closed dropdown:', targetId);
+                        } else {
+                            // Open the dropdown
+                            targetMenu.classList.add('show');
+                            targetMenu.style.display = 'block';
+                            targetMenu.style.visibility = 'visible';
+                            targetMenu.style.opacity = '1';
+                            targetMenu.style.maxHeight = '500px';
+                            console.log('Opened dropdown:', targetId);
+                        }
+                    } else {
+                        console.error('Target menu not found:', targetId);
+                    }
+                });
+                
+                // Also add a touch event for mobile devices
+                toggle.addEventListener('touchend', function(e) {
+                    e.preventDefault();
+                    this.click();
+                });
+            });
+            
+            // Add click outside functionality to close dropdowns
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.mobile-dropdown-toggle') && !e.target.closest('.mobile-dropdown-menu')) {
+                    // Clicked outside dropdowns, close all
+                    mobileDropdownToggles.forEach(toggle => {
+                        toggle.classList.remove('active');
+                    });
+                    document.querySelectorAll('.mobile-dropdown-menu').forEach(menu => {
+                        menu.classList.remove('show');
+                        menu.style.display = 'none';
+                        menu.style.visibility = 'hidden';
+                        menu.style.opacity = '0';
+                        menu.style.maxHeight = '0';
+                    });
+                }
+            });
+            
+            // Close dropdowns when clicking on dropdown items
+            document.querySelectorAll('.mobile-dropdown-menu .dropdown-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const parentMenu = this.closest('.mobile-dropdown-menu');
+                    const parentToggle = document.querySelector(`[data-target="${parentMenu.id}"]`);
+                    
+                    if (parentMenu && parentToggle) {
+                        parentMenu.classList.remove('show');
+                        parentMenu.style.display = 'none';
+                        parentMenu.style.visibility = 'hidden';
+                        parentMenu.style.opacity = '0';
+                        parentMenu.style.maxHeight = '0';
+                        parentToggle.classList.remove('active');
+                        console.log('Closed dropdown after item click:', parentMenu.id);
+                    }
+                });
+            });
+        });
+
+
+    </script>
+    
+    <!-- Modern UX/UI Enhancements JavaScript -->
+    <script src="assets/js/modern-enhancements.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        // Service Worker temporarily disabled to fix infinite loops
+        // if ('serviceWorker' in navigator) {
+        //     window.addEventListener('load', function() {
+        //         navigator.serviceWorker.register('/sw.js')
+        //             .then(function(registration) {
+        //             // Service Worker registered successfully
+        //             })
+        //             .catch(function(error) {
+        //                 // Service Worker registration failed
+        //             });
+        //         });
+        //     }
+    </script>
+</body>
+</html>

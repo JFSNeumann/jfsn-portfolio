@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Image Test</title>
+    <style>
+        body { margin: 20px; font-family: Arial; }
+        img { width: 300px; height: 200px; object-fit: cover; border: 2px solid #ccc; margin: 10px; }
+        .success { border-color: green !important; }
+        .error { border-color: red !important; }
+    </style>
+</head>
+<body>
+    <h1>Simple AVIF Image Test</h1>
+    
+    <div>
+        <h3>Test 1: Direct AVIF</h3>
+        <img src="artworks/full/art0001.avif" 
+             onload="this.className='success'; console.log('✅ art0001.avif loaded')"
+             onerror="this.className='error'; console.log('❌ art0001.avif failed')">
+    </div>
+    
+    <div>
+        <h3>Test 2: Another AVIF</h3>
+        <img src="artworks/full/art0002.avif" 
+             onload="this.className='success'; console.log('✅ art0002.avif loaded')"
+             onerror="this.className='error'; console.log('❌ art0002.avif failed')">
+    </div>
+    
+    <div>
+        <h3>Test 3: Third AVIF</h3>
+        <img src="artworks/full/art0003.avif" 
+             onload="this.className='success'; console.log('✅ art0003.avif loaded')"
+             onerror="this.className='error'; console.log('❌ art0003.avif failed')">
+    </div>
+    
+    <script>
+        console.log('🧪 Testing AVIF image loading...');
+        console.log('Current location:', window.location.href);
+        
+        // Test fetch for metadata
+        fetch('metadata/metadata.json')
+            .then(r => r.json())
+            .then(data => {
+                console.log('✅ Metadata loaded:', data.length, 'items');
+                console.log('First 3 files:', data.slice(0,3).map(item => item.file));
+            })
+            .catch(e => console.log('❌ Metadata failed:', e));
+    </script>
+</body>
+</html>

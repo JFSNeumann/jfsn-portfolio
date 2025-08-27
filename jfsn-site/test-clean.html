@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Clean Page</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ccc; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Clean Test Page</h1>
+    
+    <div class="test-section">
+        <h2>✅ Basic HTML Working</h2>
+        <p>If you can see this, basic HTML is working.</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>🎨 Test Basic CSS</h2>
+        <p style="color: blue; font-weight: bold;">This text should be blue and bold.</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>📱 Test Basic JavaScript</h2>
+        <button onclick="testJS()">Click to Test JavaScript</button>
+        <p id="js-result">JavaScript result will appear here...</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>🔗 Test Asset Loading</h2>
+        <p>Testing if basic assets can load:</p>
+        <ul>
+            <li>Bootstrap CSS: <span id="bootstrap-status">Testing...</span></li>
+            <li>Theme CSS: <span id="theme-status">Testing...</span></li>
+        </ul>
+    </div>
+    
+    <script>
+        function testJS() {
+            document.getElementById('js-result').innerHTML = '✅ JavaScript is working!';
+        }
+        
+        // Test asset loading
+        window.addEventListener('load', function() {
+            // Test Bootstrap CSS
+            const bootstrapLink = document.createElement('link');
+            bootstrapLink.rel = 'stylesheet';
+            bootstrapLink.href = 'assets/vendor/rellax/css/bootstrap.min.css';
+            bootstrapLink.onload = () => document.getElementById('bootstrap-status').innerHTML = '✅ Loaded';
+            bootstrapLink.onerror = () => document.getElementById('bootstrap-status').innerHTML = '❌ Failed';
+            document.head.appendChild(bootstrapLink);
+            
+            // Test Theme CSS
+            const themeLink = document.createElement('link');
+            themeLink.rel = 'stylesheet';
+            themeLink.href = 'assets/css/theme.min.css';
+            themeLink.onload = () => document.getElementById('theme-status').innerHTML = '✅ Loaded';
+            themeLink.onerror = () => document.getElementById('theme-status').innerHTML = '❌ Failed';
+            document.head.appendChild(themeLink);
+        });
+    </script>
+</body>
+</html>

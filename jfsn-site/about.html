@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <!-- Debug elements removed -->
+<head>
+    <meta charset="utf-8">
+    <title>jfsn.com | About</title>
+    <meta name="description" content="Jeffrey F. S. Neumann - Experienced Digital Product/Web/UX/UI Designer specializing in AI-driven design with over 40 years of experience in creating accessible, engaging digital products.">
+    
+
+    
+    <!-- Viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!-- PERFORMANCE OPTIMIZATION: Resource Preloading & Critical CSS -->
+    <!-- Preload critical resources for faster rendering -->
+    <link rel="preload" href="assets/css/theme.min.css" as="style">
+    <link rel="preload" href="assets/vendor/bootstrap/css/bootstrap.min.css" as="style">
+    
+    <!-- DNS prefetch for external resources -->
+    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+    <link rel="preconnect" href="//cdnjs.cloudflare.com">
+    
+    <!-- Critical CSS inlining for immediate rendering -->
+    <style>
+        /* Critical above-the-fold styles */
+        body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+        
+        .page-loading {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 9999;
+        }
+        
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+        
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Responsive name display for navbar-brand */
+        .navbar-brand .name-full,
+        .navbar-brand .name-medium,
+        .navbar-brand .name-small {
+            display: none;
+        }
+        /* Desktop: Show full name */
+        @media (min-width: 1200px) {
+            .navbar-brand .name-full {
+                display: inline !important;
+            }
+        }
+        /* Large tablet: Show first + last name */
+        @media (min-width: 992px) and (max-width: 1199px) {
+            .navbar-brand .name-medium {
+                display: inline !important;
+            }
+        }
+        /* Small tablet and mobile: Show nickname + last name */
+        @media (max-width: 991px) {
+            .navbar-brand .name-small {
+                display: inline !important;
+            }
+        }
+    </style>
+    
+    <!-- Theme switcher (color modes) -->
+    <script src="assets/js/theme-switcher.js"></script>
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <!-- Favicon and Touch Icons-->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon.ico">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="mask-icon" href="safari-pinned-tab.svg" color="#6366f1">
+    <link rel="shortcut icon" href="favicon.ico">
+    <meta name="msapplication-TileColor" content="#080032">
+    <meta name="theme-color" content="#ffffff">
+    
+    <!-- Performance Optimizations -->
+    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+    <link rel="preconnect" href="//cdnjs.cloudflare.com">
+    
+    <!-- Critical CSS Preloading -->
+    <link rel="preload" href="assets/css/theme.min.css" as="style">
+    <link rel="preload" href="assets/vendor/boxicons/css/boxicons.min.css" as="style">
+    
+    <!-- Vendor Styles -->
+    <link rel="stylesheet" media="screen" href="assets/vendor/boxicons/css/boxicons.min.css">
+    <link rel="stylesheet" media="screen" href="assets/vendor/swiper/swiper-bundle.min.css">
+    <link rel="stylesheet" media="screen" href="assets/vendor/lightgallery/css/lightgallery-bundle.min.css">
+    <!-- Main Theme Styles + Bootstrap -->
+    <link rel="stylesheet" media="screen" href="assets/css/theme.min.css">
+    
+    <!-- Modern Enhancements - Sebastian V4 Navigation -->
+    <link rel="stylesheet" href="assets/css/modern-enhancements.css">
+
+    <!-- Global Performance Enhancer -->
+    <script src="assets/js/performance-enhancer.js" defer></script>
+    
+    <!-- Modern Enhancements JavaScript - Sebastian V4 Navigation -->
+    <script src="assets/js/modern-enhancements.js" defer></script>
+    
+
+    
+    <!-- Live Reload System - No More Hard Refreshes! -->
+    <!-- REMOVED: Was causing server overload -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.8.1/font/bootstrap-icons.min.css">
+    <!-- Page loading styles -->
+    <style>
+        .page-loading {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-transition: all .4s .2s ease-in-out;
+            transition: all .4s .2s ease-in-out;
+            background-color: #fff;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 9999;
+        }
+
+        [data-bs-theme="dark"] .page-loading {
+            background-color: #0b0f19;
+        }
+
+        .page-loading.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .page-loading-inner {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            -webkit-transform: translateY(-50%);
+            transform: translateY(-50%);
+            -webkit-transition: opacity .2s ease-in-out;
+            transition: opacity .2s ease-in-out;
+            opacity: 0;
+        }
+
+        .page-loading.active>.page-loading-inner {
+            opacity: 1;
+        }
+
+        .page-loading-inner>span {
+            display: block;
+            font-size: 1rem;
+            font-weight: normal;
+            color: #9397ad;
+        }
+
+        [data-bs-theme="dark"] .page-loading-inner>span {
+            color: #fff;
+            opacity: .6;
+        }
+
+        .page-spinner {
+            display: inline-block;
+            width: 2.75rem;
+            height: 2.75rem;
+            margin-bottom: .75rem;
+            vertical-align: text-bottom;
+            border: .15em solid #b4b7c9;
+            border-right-color: transparent;
+            border-radius: 50%;
+            -webkit-animation: spinner .75s linear infinite;
+            animation: spinner .75s linear infinite;
+        }
+
+        [data-bs-theme="dark"] .page-spinner {
+            border-color: rgba(255, 255, 255, .4);
+            border-right-color: transparent;
+        }
+
+        @-webkit-keyframes spinner {
+            100% {
+                -webkit-transform: rotate(360deg);
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes spinner {
+            100% {
+                -webkit-transform: rotate(360deg);
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Mobile Dropdown Styles */
+        .mobile-dropdown-toggle {
+            cursor: pointer;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .mobile-dropdown-toggle.active {
+            color: #6f42c1 !important;
+            font-weight: bold;
+        }
+
+        .mobile-dropdown-toggle:hover {
+            color: #6f42c1 !important;
+        }
+
+        .mobile-dropdown-menu {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            background: white;
+            border-radius: 8px;
+            margin-top: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            list-style: none;
+            padding: 0;
+        }
+
+        .mobile-dropdown-menu.show {
+            max-height: 500px !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            overflow: visible !important;
+            display: block !important;
+            height: auto !important;
+        }
+        
+        /* Debug: Force mobile dropdown visibility */
+        .mobile-dropdown-menu.show {
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            max-height: 500px !important;
+            height: auto !important;
+            overflow: visible !important;
+            position: relative !important;
+            z-index: 1000 !important;
+            background: white !important;
+            border: 1px solid #ddd !important;
+            border-radius: 8px !important;
+            margin-top: 8px !important;
+            padding: 8px 0 !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+        }
+        
+        /* Ensure mobile dropdowns are not hidden by other CSS */
+        .navbar-nav .mobile-dropdown-menu {
+            position: static !important;
+            float: none !important;
+            width: 100% !important;
+        }
+
+        .mobile-dropdown-menu .dropdown-item {
+            padding: 8px 16px;
+            color: #333;
+            text-decoration: none;
+            display: block;
+            transition: background-color 0.3s ease;
+        }
+
+        .mobile-dropdown-menu .dropdown-item:hover,
+        .mobile-dropdown-menu .dropdown-item.active {
+            background-color: #f8f9fa;
+            color: #6f42c1;
+        }
+
+        /* Mobile-specific hover effects */
+        html body .navbar .navbar-nav .nav-item .mobile-dropdown-toggle:hover {
+            color: #6f42c1 !important;
+        }
+
+        html body .navbar .navbar-nav .nav-item .mobile-dropdown-menu .dropdown-item:hover {
+            background-color: #f8f9fa !important;
+            color: #6f42c1 !important;
+        }
+
+        /* Ensure proper z-index and positioning */
+        html body .navbar .navbar-nav .nav-item .mobile-dropdown-toggle {
+            position: relative;
+            z-index: 10;
+        }
+
+        html body .navbar .navbar-nav .nav-item .mobile-dropdown-toggle:hover {
+            color: #6f42c1 !important;
+        }
+
+        html body .navbar .navbar-nav .nav-item .mobile-dropdown-toggle.active {
+            color: #6f42c1 !important;
+            font-weight: bold;
+        }
+
+        /* Additional specificity for mobile dropdowns */
+        .mobile-dropdown-toggle:hover,
+        .mobile-dropdown-toggle:focus,
+        .mobile-dropdown-toggle.active {
+            color: #6f42c1 !important;
+            text-decoration: none;
+        }
+
+
+        #scroller-container {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 300px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        #scroller {
+            display: inline-block;
+            white-space: nowrap;
+            padding-top: 50px;
+            animation: scrolling 40s linear infinite;
+        }
+
+        .scroll-item {
+            display: inline-block;
+            vertical-align: top;
+        }
+
+        @keyframes scrolling {
+            0% {
+                transform: translateX(0%);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .scroll-item img.special-image {
+            height: 300px;
+            object-fit: contain;
+        }
+
+        .square-video {
+            height: 300px;
+            object-fit: contain;
+        }
+
+        .swiper-flex-container {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: stretch;
+        }
+
+        .swiper-slide {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .portfolio-image {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1), 0 6px 20px rgba(0, 0, 0, 0.1);
+            transition: box-shadow .3s ease-in-out;
+        }
+
+        .portfolio-image:hover {
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            transition: transform .2s;
+        }
+
+        #portfolio {
+            scroll-margin-top: 75px;
+            /* Adjust the value as needed */
+        }
+
+        #design {
+            scroll-margin-top: 50px;
+            /* Adjust the value as needed */
+        }
+
+        #offer {
+            scroll-margin-top: 100px;
+            /* Adjust the value as needed */
+        }
+
+        #work {
+            scroll-margin-top: 100px;
+            /* Adjust the value as needed */
+        }
+
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            opacity: 0;
+            animation-name: fadeIn;
+            animation-fill-mode: forwards;
+            animation-duration: 1s;
+            animation-delay: 0.5s;
+            visibility: hidden;
+        }
+
+        .animate-fade-in:in-viewport {
+            visibility: visible;
+        }
+
+        .video {
+            flex: 0 0 auto;
+            /* Prevent videos from shrinking */
+            width: 6%;
+            margin: -20px;
+            padding-bottom: 20px;
+            /* Adjust based on the number of videos */
+            height: auto;
+            border: none;
+        }
+
+        .invert-video {
+            filter: invert(100%);
+            width: 80%;
+        }
+
+        .double-gradient {
+            display: grid;
+            place-items: center;
+
+            background: linear-gradient(rgba(251, 251, 251, 0.4) 0%, rgba(255, 255, 255, 1) 60%), linear-gradient(90deg, #84d2ff, #8d5acd);
+        }
+
+        /* Force navigation to stay on one line and hide properly */
+        @media (max-width: 1174px) {
+            .navbar-collapse.d-none.d-lg-flex {
+                display: none !important;
+                visibility: hidden !important;
+                opacity: 0 !important;
+                width: 0 !important;
+                height: 0 !important;
+                overflow: hidden !important;
+            }
+            .navbar-toggler.d-lg-none {
+                display: block !important;
+            }
+        }
+        
+        @media (max-width: 991px) {
+            .navbar-collapse.d-none.d-lg-flex {
+                display: none !important;
+            }
+            .navbar-toggler.d-lg-none {
+                display: block !important;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .navbar-collapse.d-none.d-lg-flex {
+                display: flex !important;
+            }
+            .navbar-toggler.d-lg-none {
+                display: none !important;
+            }
+        }
+
+        /* Prevent navigation text wrapping during transitions */
+        .navbar-nav .nav-link {
+            white-space: nowrap !important;
+        }
+        
+        /* Ensure smooth transition at breakpoint */
+        .navbar-collapse {
+            transition: none !important;
+        }
+
+        /* Keep the correct font size for navbar-brand */
+        .navbar-brand {
+            font-size: inherit !important;
+        }
+
+
+
+        .hero-image-container {
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-image-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Tighter Dropdown Spacing */
+        .dropdown-menu .dropdown-item {
+            padding: 0.5rem 1rem;
+            margin: 0;
+            line-height: 1.2;
+        }
+        
+        .dropdown-menu .dropdown-item:hover {
+            background-color: #f8f9fa;
+        }
+        
+        /* Mega dropdown specific spacing */
+        .mega-dropdown-column ul.list-unstyled li {
+            margin-bottom: 0.25rem;
+        }
+        
+        .mega-dropdown-column ul.list-unstyled li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Enhanced About Content Styles */
+        .about-content {
+            background: white;
+            border-radius: 16px;
+            padding: 3rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .about-content h1 {
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .about-content .fs-5 {
+            color: #6c757d;
+            line-height: 1.8;
+            font-size: 1.1rem !important;
+        }
+
+        /* Enhanced Steps/Timeline Styles */
+        .steps {
+            margin: 3rem 0;
+        }
+
+        .step {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+
+        .step:hover::before {
+            transform: scaleX(1);
+        }
+
+        .step-number {
+            margin-bottom: 1.5rem;
+        }
+
+        .step-number-inner {
+            background: linear-gradient(135deg, #667eea, #764ba2) !important;
+            border-radius: 50%;
+            width: 3rem !important;
+            height: 3rem !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .step-body h3 {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .step-body p {
+            color: #6c757d;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* Enhanced Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 20px;
+            padding: 3rem 0;
+            margin: 3rem 0;
+        }
+
+        .stats-section h2 {
+            color: #2c3e50;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .stats-section p {
+            color: #6c757d;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        /* Enhanced Service Cards */
+        .service-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            height: 100%;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-card img {
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .service-card h3 {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: #6c757d;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        /* Enhanced Scroller */
+        #scroller-container {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 3rem 0;
+            overflow: hidden;
+        }
+
+        #scroller {
+            animation: scrolling 40s linear infinite;
+        }
+
+        .scroll-item {
+            margin: 0 1rem;
+        }
+
+        .scroll-item img,
+        .scroll-item video {
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .scroll-item:hover img,
+        .scroll-item:hover video {
+            transform: scale(1.05);
+        }
+
+        /* Responsive Improvements */
+        @media (max-width: 768px) {
+            .about-content {
+                padding: 2rem;
+            }
+
+            .step {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .about-content {
+                padding: 1.5rem;
+            }
+
+            .step {
+                padding: 1.25rem;
+            }
+        }
+
+        /* Call to Action Section Styles */
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="cta-grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23cta-grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .cta-section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-section .btn {
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .cta-section .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .cta-highlight {
+            background: rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .cta-highlight .h1 {
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .cta-highlight .h5 {
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Enhanced Back to Top Button */
+        .btn-scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-scroll-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        .btn-scroll-top-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Skills & Expertise Section Styles */
+        .skills-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 20px;
+            padding: 3rem 0;
+            margin: 3rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .skills-section .display-6 {
+            color: #2c3e50;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .skills-section .lead {
+            color: #6c757d;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .skill-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+
+        .skill-icon {
+            font-size: 4rem;
+            color: #667eea;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-card h4 {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .skill-card p {
+            color: #6c757d;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-level {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        .skill-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 4px;
+            transition: width 0.5s ease-in-out;
+        }
+
+        .skill-percentage {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #6c757d;
+        }
+
+        /* Skills Section Responsive */
+        @media (max-width: 768px) {
+            .skills-section {
+                padding: 2rem 0;
+                margin: 2rem 0;
+            }
+            
+            .skill-card {
+                padding: 1.5rem;
+                margin-bottom: 1rem;
+            }
+            
+            .skill-icon {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .skills-section .display-6 {
+                font-size: 1.5rem;
+            }
+            
+            .skill-card {
+                padding: 1.25rem;
+            }
+            
+            .skill-icon {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Desktop Navigation - Hide Mobile Elements */
+        @media (min-width: 1175px) {
+            /* Hide mobile navigation on desktop - MAXIMUM SPECIFICITY */
+            #navbarNav.offcanvas {
+                display: none !important;
+            }
+            
+            /* Ensure desktop navigation is visible */
+            .navbar-collapse.d-none.d-lg-flex {
+                display: flex !important;
+            }
+            
+            /* Hide mobile toggle button on desktop */
+            .navbar-toggler.d-lg-none {
+                display: none !important;
+            }
+        }
+
+        /* Mobile Navigation - Hide Desktop Elements */
+        @media (max-width: 1174px) {
+            /* Hide desktop navigation on mobile */
+            .navbar-collapse.d-none.d-lg-flex {
+                display: none !important;
+            }
+            
+            /* Show mobile toggle button on mobile */
+            .navbar-toggler.d-lg-none {
+                display: block !important;
+            }
+        }
+        
+        /* Offcanvas Styling */
+        .offcanvas.d-lg-none {
+            display: block !important;
+        }
+        
+        .offcanvas {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .offcanvas.show {
+            transform: translateX(0);
+        }
+        
+        /* Footer Styling - Clean CSS Classes */
+        .sticky-footer {
+            background: #0B0F19;
+            color: white;
+            padding: 50px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 80px;
+        }
+        
+        .footer-bg-pattern {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: calc(100% + 40px);
+            height: 100%;
+            background-image: url(assets/img/landing/saas-5/hero-bg-pattern.png);
+            background-size: 120%;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.9;
+            z-index: 1;
+        }
+        
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin: 80px 0 30px 0;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .footer-character {
+            max-height: 120px;
+            width: auto;
+        }
+        
+        /* Social Icons Vertical Spacing Fix */
+        .swiper-slide {
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .swiper-slide .btn-icon {
+            margin-bottom: 1rem;
+        }
+        
+        .swiper-slide h6 {
+            margin-bottom: 0.75rem;
+        }
+        
+        .swiper-slide p {
+            margin-bottom: 0;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            background: #6366f1;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            text-decoration: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            display: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .back-to-top span {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .white-curve {
+            position: absolute;
+            top: -75px;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            color: white;
+            z-index: 5;
+        }
+        
+        /* .white-curve-svg {
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3774px;
+        } */
+        
+        .purple-blobs {
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            z-index: 10;
+            width: 300px;
+            height: 300px;
+        }
+        
+        .purple-blobs svg {
+            transform: rotate(180deg);
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Make purple blobs visible and properly sized */
+        .purple-blobs path {
+            opacity: 0.4 !important;
+            filter: brightness(1.2) saturate(1.3) !important;
+        }
+        
+        /* Footer Vector Blobs Wobble Animation */
+        .purple-blobs {
+            animation: gentleWobble 8s ease-in-out infinite;
+        }
+        
+        .purple-blobs svg {
+            animation: blobWobble 6s ease-in-out infinite;
+        }
+        
+        @keyframes gentleWobble {
+            0%, 100% { transform: rotate(180deg) translateY(0px); }
+            25% { transform: rotate(180deg) translateY(-3px) rotate(1deg); }
+            50% { transform: rotate(180deg) translateY(2px) rotate(-1deg); }
+            75% { transform: rotate(180deg) translateY(-1px) rotate(0.5deg); }
+        }
+        
+        @keyframes blobWobble {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.02) rotate(2deg); }
+            50% { transform: scale(0.98) rotate(-1deg); }
+            75% { transform: scale(1.01) rotate(1deg); }
+        }
+        
+        /* Individual blob animations for more organic movement */
+        .purple-blobs svg path:nth-child(1) {
+            animation: individualBlob 7s ease-in-out infinite;
+        }
+        
+        .purple-blobs svg path:nth-child(2) {
+            animation: individualBlob 5s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+        
+        .purple-blobs svg path:nth-child(3) {
+            animation: individualBlob 6s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+        
+        @keyframes individualBlob {
+            0%, 100% { transform: scale(1) translateX(0px) translateY(0px); }
+            33% { transform: scale(1.05) translateX(2px) translateY(-2px); }
+            66% { transform: scale(0.95) translateX(-1px) translateY(1px); }
+        }
+
+    </style>
+    <!-- Page loading scripts -->
+    <script>
+        (function() {
+            window.onload = function() {
+                const preloader = document.querySelector('.page-loading');
+                preloader.classList.remove('active');
+                setTimeout(function() {
+                    preloader.remove();
+                }, 1000);
+            };
+        })();
+
+    </script>
+</head>
+<!-- Body -->
+
+<body>
+    <!-- Page loading spinner -->
+    <div class="page-loading active">
+        <div class="page-loading-inner">
+            <div class="page-spinner"></div><span>Loading...</span>
+        </div>
+    </div>
+    <main class="page-wrapper">
+        <!-- Navbar -->
+        <!-- Remove "fixed-top" class to make navigation bar scrollable with the page -->
+        <header class="header navbar navbar-expand-xl bg-light shadow-sm fixed-top pt-0 pb-0 navbar-enhanced">
+
+            <div class="container px-3">
+                <a href="index.html" class="navbar-brand fw-bold">
+                    <span class="name-full">Jeffrey F. S. Neumann</span>
+                    <span class="name-medium">Jeffrey Neumann</span>
+                    <span class="name-small">Jeff Neumann</span>
+                </a>
+
+                <div class="navbar-collapse d-none d-xl-flex">
+                    <ul class="navbar-nav me-auto" style="gap: 0.5rem;">
+                        <!-- Navigation Links -->
+                        <li class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown" aria="page">About</a>
+                            <div class="dropdown-menu p-0">
+                                <div class="d-lg-flex">
+                                    <div
+                                      class="mega-dropdown-column d-flex justify-content-center align-items-center rounded-3 rounded-end-0 px-0"
+                                      style="margin: -1px; background-color: #f3f6ff">
+                                        <picture>
+                                            <source srcset="assets/img/landings.jpg" type="image/jpg">
+                                            <img src="assets/img/landings.jpg" alt="Landings">
+                                        </picture>
+                                    </div>
+                                    <div class="mega-dropdown-column pt-lg-2 pb-lg-3" style="--si-mega-dropdown-column-width: 12rem">
+                                        <ul class="list-unstyled mb-0">
+                                            <li><a href="about.html" class="dropdown-item active py-1">About Me</a></li>
+                                            <li><a href="websites.html" class="dropdown-item py-1">Design Archives</a></li>
+                                            <li><a href="Jeff%20Neumann%20Resume.pdf" class="dropdown-item py-1">Resume</a></li>
+                                            <li>
+                                                <a
+                                                  href="old/Mr_SNOWmann/index.html"
+                                                  target="_blank"
+                                                  rel="noopener noreferrer"
+                                                  class="dropdown-item py-1"
+                                                  >Mr_SNOWmann</a
+                                                >
+                                            </li>
+                                            <li><a href="#" class="dropdown-item py-1"></a></li>
+
+                                            <li>
+                                                <a href="old/sebastian%20V1/sebastian.html" class="dropdown-item py-1" target="_blank" rel="noopener noreferrer">
+                                                    Sebastian V1
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="old/sebastian%20V2/index.html" class="dropdown-item py-1" target="_blank" rel="noopener noreferrer">
+                                                    Sebastian V2
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="sebastian-3.html" class="dropdown-item py-1">
+                                                    Sebastian V3
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a href="portfolio.html" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Portfolio</a>
+                            <div class="dropdown-menu">
+                                <div class="d-lg-flex pt-lg-3">
+                                    <div class="mega-dropdown-column">
+                                        <ul class="list-unstyled mb-3">
+                                            <li><a href="portfolio.html" class="dropdown-item">My Portfolio</a></li>
+
+                                            <li>
+                                                <a href="https://showspace.so/s/jeffrey-neumann/46" class="dropdown-item py-1" target="_blank"
+                                                  >Projects<span class="badge bg-success ms-2">NEW</span></a
+                                                >
+                                            </li>
+
+                                            <li>
+                                                <a href="https://5k1zspyjnguz.trickle.host" class="dropdown-item py-1" target="_blank"
+                                                  >Brand Brain<span class="badge bg-success ms-2">NEW</span></a
+                                                >
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a href="studies.html" class="nav-link">Case Study</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="ai.html" class="nav-link">AI/UX</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="contact.html" class="nav-link">Contact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="design.html" class="nav-link">Design</a>
+                        </li>
+                    </ul>
+                </div>
+
+
+                <div class="form-check form-switch mode-switch pe-lg-1 ms-auto me-4" data-bs-toggle="mode">
+                    <input type="checkbox" class="form-check-input" id="theme-mode">
+                    <label class="form-check-label d-none d-sm-block" for="theme-mode">Light</label>
+                    <label class="form-check-label d-none d-sm-block" for="theme-mode">Dark</label>
+                </div>
+                <button type="button" class="navbar-toggler d-xl-none" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+            </div>
+        </header>
+        
+        <!-- Mobile Navigation Offcanvas -->
+        <div id="navbarNav" class="offcanvas offcanvas-end" tabindex="-1" aria-labelledby="navbarNavLabel" aria-hidden="true">
+            <div class="offcanvas-header border-bottom">
+                <h5 class="offcanvas-title" id="navbarNavLabel">Menu</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <!-- Mobile Navigation Links -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link mobile-dropdown-toggle active" data-target="about-dropdown">
+                            About <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <ul class="mobile-dropdown-menu" id="about-dropdown">
+                            <li><a href="about.html" class="dropdown-item active">About Me</a></li>
+                            <li><a href="websites.html" class="dropdown-item">Design Archives</a></li>
+                            <li><a href="Jeff%20Neumann%20Resume.pdf" class="dropdown-item">Resume</a></li>
+                            <li><a href="old/Mr_SNOWmann/index.html" class="dropdown-item" target="_blank" rel="noopener noreferrer">Mr_SNOWmann</a></li>
+                            <li><a href="old/sebastian%20V1/sebastian.html" class="dropdown-item" target="_blank" rel="noopener noreferrer">Sebastian V1</a></li>
+                            <li><a href="old/sebastian%20V2/index.html" class="dropdown-item" target="_blank" rel="noopener noreferrer">Sebastian V2</a></li>
+                        <li><a href="sebastian-3.html" class="dropdown-item">Sebastian V3</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link mobile-dropdown-toggle" data-target="portfolio-dropdown">
+                            Portfolio <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <ul class="mobile-dropdown-menu" id="portfolio-dropdown">
+                            <li><a href="portfolio.html" class="dropdown-item">My Portfolio</a></li>
+                            <li><a href="https://showspace.so/s/jeffrey-neumann/46" class="dropdown-item" target="_blank">Projects<span class="badge bg-success ms-2">NEW</span></a></li>
+                            <li><a href="https://5k1zspyjnguz.trickle.host" class="dropdown-item" target="_blank">Brand Brain<span class="badge bg-success ms-2">NEW</span></a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="studies.html" class="nav-link">Case Study</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="ai.html" class="nav-link">AI/UX</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="design.html" class="nav-link">Design</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Hero Section with Key Metrics -->
+        <section class="position-relative bg-dark pt-lg-2 pt-xl-3" style="background: linear-gradient(90deg, #0B0F19 0%, #172033 51.04%, #0B0F19 100%);">
+            <div class="jarallax position-absolute top-0 start-0 w-100 h-100" data-jarallax data-speed="0.4">
+                <div class="jarallax-img" style="position: absolute;top: -40;left: -20px;width: calc(100% + 40px);height: calc(100% + 40px);background-image: url(assets/img/landing/saas-5/hero-bg-pattern.png);background-size: 120%;background-position: center;background-repeat: no-repeat;opacity: 0.7;z-index: 1;bottom: 0px;"></div>
+            </div>
+            
+            <!-- Content -->
+            <div class="container position-relative zindex-2 pt-1 pt-sm-2 pt-md-3">
+                <div class="row align-items-center pt-3">
+                    <div class="col-lg-8">
+                        <h1 class="display-4 fw-bold mb-3 text-white">Jeffrey F. S. Neumann</h1>
+                        <p class="lead mb-4 text-white opacity-80">Digital Product Designer & AI/UX Specialist with 40+ Years of Innovation</p>
+                        <div class="row g-4 mb-4">
+                            <div class="col-6 col-md-3">
+                                <div class="text-center">
+                                    <div class="h2 fw-bold text-warning">40+</div>
+                                    <div class="small text-white">Years Experience</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="text-center">
+                                    <div class="h2 fw-bold text-warning">100+</div>
+                                    <div class="small text-white">Websites & Apps</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="text-center">
+                                    <div class="h2 fw-bold text-warning">AI/UX</div>
+                                    <div class="small text-white">Specialization</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="text-center">
+                                    <div class="h2 fw-bold text-warning">Global</div>
+                                    <div class="small text-white">Collaborations</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 text-center">
+                        <div class="hero-image-container">
+                            <img src="assets/img/me-for-website.png" alt="Jeffrey Neumann - Digital Designer" class="img-fluid rounded" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Purple Blob Patterns -->
+            <div class="position-absolute end-0 bottom-0 text-primary">
+                <svg width="416" height="444" viewBox="0 0 416 444" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path opacity="0.08" fill-rule="evenodd" clip-rule="evenodd" d="M240.875 615.746C389.471 695.311 562.783 640.474 631.69 504.818C700.597 369.163 645.201 191.864 496.604 112.299C348.007 32.7335 174.696 87.5709 105.789 223.227C36.8815 358.882 92.278 536.18 240.875 615.746ZM208.043 680.381C388.035 776.757 605.894 713.247 694.644 538.527C783.394 363.807 709.428 144.04 529.436 47.6636C349.443 -48.7125 131.584 14.7978 42.8343 189.518C-45.916 364.238 28.0504 584.005 208.043 680.381Z" fill="currentColor" />
+                    <path opacity="0.08" fill-rule="evenodd" clip-rule="evenodd" d="M262.68 572.818C382.909 637.194 526.686 594.13 584.805 479.713C642.924 365.295 595.028 219.601 474.799 155.224C354.57 90.8479 210.793 133.912 152.674 248.33C94.5545 362.747 142.45 508.442 262.68 572.818ZM253.924 590.054C382.526 658.913 538.182 613.536 601.593 488.702C665.004 363.867 612.156 206.847 483.554 137.988C354.953 69.129 199.296 114.506 135.886 239.341C72.4752 364.175 125.323 521.195 253.924 590.054Z" fill="currentColor" />
+                </svg>
+            </div>
+            
+            <!-- Wave SVG at bottom - HIDDEN FOR TESTING -->
+            <div class="d-flex position-absolute bottom-0 start-0 w-100 overflow-hidden mb-n1" style="color: var(--si-body-bg); display: none;">
+                <div class="position-relative start-50 translate-middle-x flex-shrink-0" style="width: 3774px;">
+                    <svg width="3774" height="131" viewBox="0 0 3774 201" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0 200.003C0 200.003 1137.52 0.188224 1873.5 0.000134392C2614.84 -0.189325 3774 200.003 3774 200.003H0Z" fill="currentColor" />
+                    </svg>
+                </div>
+            </div>
+        </section>
+        
+        <section class="pt-0 mt-0" style="outline: none !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; text-align: center !important;">
+            <div class="about-content" style="box-shadow: none !important; outline: none !important; border: none !important; padding: 0 !important; margin: 0 !important; text-align: center !important;">
+                <h1 class="display-6 text-center" style="margin: 0 !important; padding: 0 !important; text-align: center !important;">About Me</h1>
+                <div class="mx-auto text-center" style="max-width: 66.625rem; box-shadow: none !important; outline: none !important; border: none !important; padding: 0 !important; margin: 0 !important; text-align: center !important;">
+                    <p class="fs-5" style="text-align: center !important;">
+                        I'm an experienced Digital Product/Web/UX/UI Designer, specializing in AI-driven design. With over 40 years in the field, I use AI to personalize user experiences, make interfaces more intuitive, and predict user needs. My skills include rapid prototyping and data analysis with AI, ensuring my designs are user-focused and efficient. I'm committed to creating accessible, engaging digital products that blend aesthetics with innovative AI technology.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <!-- Steps -->
+        <section class="steps steps-center steps-sm steps-horizontal-lg" style="--si-steps-number-size-sm: 1.5rem; --si-steps-number-inner-size-sm: 1rem; --si-steps-number-bg: rgba(99,102,241,.2); --si-steps-number-inner-bg: #6366f1;">
+
+                <!-- Step -->
+                <div class="step w-100 mx-auto" style="max-width: 26rem;">
+
+
+                    <div class="step-number">
+                        <div class="step-number-inner"></div>
+                    </div>
+                    <div class="step-body">
+
+
+
+                        <h3 class="mb-3">1984</h3>
+
+                        <p class="mb-0">I began in digital graphics, pioneering in 2D and 3D animation and exploring digital art's potential.</p>
+                    </div>
+                </div>
+
+                <!-- Step -->
+                <div class="step w-100 mx-auto" style="max-width: 26rem;">
+                    <div class="step-number">
+                        <div class="step-number-inner"></div>
+                    </div>
+                    <div class="step-body">
+                        <h3 class="mb-3">1996</h3>
+
+                        <p class="mb-0">With the rise of the internet, I moved into web design, using Macromedia Flash for dynamic websites and focusing on visual aesthetics and user experience.</p>
+                    </div>
+                </div>
+
+                <!-- Step -->
+                <div class="step w-100 mx-auto" style="max-width: 26rem;">
+                    <div class="step-number">
+                        <div class="step-number-inner"></div>
+                    </div>
+                    <div class="step-body">
+                        <h3 class="mb-3">2005</h3>
+
+                        <p class="mb-0">I shifted to enhancing web interactivity, making online experiences more engaging and user-centric.</p>
+                    </div>
+                </div>
+
+                <!-- Step -->
+                <div class="step w-100 mx-auto" style="max-width: 26rem;">
+                    <div class="step-number">
+                        <div class="step-number-inner"></div>
+                    </div>
+                    <div class="step-body">
+                        <h3 class="mb-3">2011</h3>
+
+                        <p class="mb-0"> I adapted to the mobile era, focusing on responsive design for consistent experiences across devices.</p>
+                    </div>
+                </div>
+
+                <!-- Step -->
+                <div class="step w-100 mx-auto" style="max-width: 26rem;">
+                    <div class="step-number">
+                        <div class="step-number-inner"></div>
+                    </div>
+                    <div class="step-body">
+                        <h3 class="mb-3">2022</h3>
+
+                        <p class="mb-0">Recently, I've been integrating AI with UX/UI design to personalize user experiences and improve efficiency, emphasizing the human aspect of design.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Skills & Expertise Section -->
+        <section class="skills-section py-5 bg-light">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 text-center mb-5">
+                        <h2 class="display-6 fw-bold">Skills & Expertise</h2>
+                        <p class="lead text-muted">35+ years of evolving design expertise across multiple disciplines</p>
+                    </div>
+                </div>
+                
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="skill-card">
+                            <div class="skill-icon">
+                                <i class="bx bx-palette"></i>
+                            </div>
+                            <h4>Digital Design</h4>
+                            <p>2D/3D animation, digital graphics, and visual design principles</p>
+                            <div class="skill-level">
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 95%"></div>
+                                </div>
+                                <span class="skill-percentage">95%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="skill-card">
+                            <div class="skill-icon">
+                                <i class="bx bx-globe"></i>
+                            </div>
+                            <h4>Web Design</h4>
+                            <p>Responsive design, user experience, and modern web technologies</p>
+                            <div class="skill-level">
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 90%"></div>
+                                </div>
+                                <span class="skill-percentage">90%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="skill-card">
+                            <div class="skill-icon">
+                                <i class="bx bx-mobile-alt"></i>
+                            </div>
+                            <h4>Mobile UX/UI</h4>
+                            <p>Mobile-first design, app interfaces, and cross-platform experiences</p>
+                            <div class="skill-level">
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 88%"></div>
+                                </div>
+                                <span class="skill-percentage">88%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 col-lg-3">
+                        <div class="skill-card">
+                            <div class="skill-icon">
+                                <i class="bx bx-brain"></i>
+                            </div>
+                            <h4>AI/UX Integration</h4>
+                            <p>AI-driven design, predictive UX, and intelligent user interfaces</p>
+                            <div class="skill-level">
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 92%"></div>
+                                </div>
+                                <span class="skill-percentage">92%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Stats + Partners -->
+
+        <section class="bg-secondary mb-5 py-lg-4 py-xl-5 stats-section">
+            <div class="container pt-5">
+                <div class="row align-items-center gy-5 pt-2 pt-sm-3 pt-md-4">
+                    <div class="col-lg-5 text-lg-start text-center">
+                        <h2 class="h1 mb-4 pb-lg-2">Extensive Design Experience</h2>
+                        <p class="mb-4 pb-1 pb-sm-2 pb-lg-3">My digital design career features global collaborations, showcasing a portfolio rich in innovative techniques and designs that connect with and inspire audiences.
+
+                        </p>
+                        <a href="contact.html" class="btn btn-primary">Contact Me</a>
+                    </div>
+                    <div class="col-lg-6 offset-lg-1">
+                        <div class="row row-cols-sm-2 row-cols-1 g-4 align-items-center">
+                            <div class="col">
+                                <div class="card border-0 service-card">
+                                    <div class="card-body m-xl-3 m-1 text-center">
+
+                                        <img src="assets/img/services/icons/people.svg" width="56" alt="Icon" class="d-dark-mode-none d-block mx-auto mb-0">
+
+
+                                        <p class="mb-3 fs-lg fw-normal lh-1">
+                                            <span class="h3 d-block w-100 mb-3">Collaborative Approach</span>
+                                            I'm committed to building creative partnerships and delivering personalized services that realize your vision.
+                                        </p>
+                                        <div class="mb-3 text-nowrap">
+                                            <i class="bx bxs-star text-warning fs-sm"></i>
+                                            <i class="bx bxs-star text-warning fs-sm"></i>
+                                            <i class="bx bxs-star text-warning fs-sm"></i>
+                                            <i class="bx bxs-star text-warning fs-sm"></i>
+                                            <i class="bx bxs-star text-warning fs-sm"></i>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card border-0 service-card">
+                                    <div class="card-body m-xl-3 m-1 text-center">
+                                        <img src="assets/img/about/chat-light.svg" width="56" alt="Icon" class="d-dark-mode-none d-block mx-auto mb-0">
+                                        <img src="assets/img/about/chat-dark.svg" width="56" alt="Icon" class="d-dark-mode-block d-none mx-auto mb-4">
+                                        <h5 class="mb-3 fs-lg fw-normal lh-1">
+                                            <span class="h3 d-block w-100 mb-3">Customized Design Solutions</span>
+                                            Your Vision, My Commitment.
+                                        </h5>
+                                    </div>
+                                </div>
+                                <div class="card border-0 service-card mt-4">
+                                    <div class="card-body m-xl-3 m-1 bg-repeat-0 bg-position-top-end" style="background-image: url(assets/img/about/graph.svg);">
+                                        <h5 class="mb-3 fs-lg fw-normal lh-1 mt-5">
+                                            <span class="h2 d-block w-100 mb-3">Design Ethos</span>
+                                            intuitive, engaging, innovative - is evident in over 100 websites and mobile apps.
+                                        </h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+
+
+
+            </div>
+        </section>
+
+
+
+
+
+
+
+
+
+        <!-- My Scroller -->
+                <div id=scroller-container class="mb-5 ">
+            <div id=scroller>
+                <div class=scroll-item><img src=assets/img/ai/23.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=assets/img/ai/cool%20ux%20copy.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class="scroll-item horizontal-video-container">
+                    <video class=square-video autoplay loop muted>
+                        <source src=assets/videos/red-shoes.mp4 type=video/mp4> Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class=scroll-item><img src=assets/img/misc/Frame%2048095435.jpg alt="Image 1" class="img-fluid special-image"></div>
+
+                <div class=scroll-item><img src=assets/img/ai/0008.jpg alt="Image 1" class="img-fluid special-image"></div>
+
+
+
+                <div class=scroll-item><img src=assets/img/ai/aaa.jpg alt="Image 1" class="img-fluid special-image"></div>
+
+                <div class=scroll-item><img src=assets/img/misc/cool-screens.jpg alt="Image 1" class="img-fluid special-image"></div>
+
+                <div class="scroll-item square-container">
+                    <video class=square-video autoplay loop muted>
+                        <source src=assets/videos/Untitled_video.mp4 type=video/mp4> Your browser does not support the video tag.
+                    </video>
+                </div>
+
+
+                <div class=scroll-item><img src=assets/img/ai/009.jpg alt="Image 1" class="img-fluid special-image"></div>
+
+                <div class=scroll-item><img src=assets/img/ai/04.jpg alt="Image 1" class="img-fluid special-image"></div>
+
+                <div class=scroll-item><img src=assets/img/ai/013.jpg alt="Image 1" class="img-fluid special-image"></div>
+
+
+
+
+
+                <div class=scroll-item><img src=assets/img/ai/SUPERCAR3.jpg alt="Image 1" class="img-fluid special-image"></div>
+
+
+
+                <div class="scroll-item square-container">
+                    <video class=square-video autoplay loop muted>
+                        <source src=assets/videos/ML-video.mp4 type=video/mp4> Your browser does not support the video tag.
+                    </video>
+                </div>
+
+                <div class=scroll-item><img src=assets/img/ai/888.jpg alt="Image 1" class="img-fluid special-image"></div>
+
+                <div class=scroll-item><img src=assets/img/ai/012.jpg alt="Image 1" class="img-fluid special-image"></div>
+
+
+
+
+                <div class=scroll-item><img src=assets/img/ai/666.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=assets/img/ai/111.jpg alt="Image 1" class="img-fluid special-image"></div>
+
+
+
+
+                <div class=scroll-item><img src=assets/img/ai/30.jpg alt="Image 1" class="img-fluid special-image"></div>
+
+                <div class=scroll-item><img src=assets/img/ai/010.jpg alt="Image 1" class="img-fluid special-image"></div>
+
+                <div class=scroll-item><img src=assets/img/ai/shoes-2.jpg alt="Image 1" class="img-fluid special-image"></div>
+
+                <div class=scroll-item><img src=assets/img/ai/30.jpg alt="Image 1" class="img-fluid special-image"></div>
+
+
+
+                <div class=scroll-item><img src=assets/img/misc/cool-screens.jpg alt="Image 1" class="img-fluid special-image"></div>
+
+
+                <div class=scroll-item><img src=assets/img/ai/08.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=assets/img/ai/011.jpg alt="Image 1" class="img-fluid special-image"></div>
+
+                <div class=scroll-item><img src=assets/img/ai/25.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class="scroll-item square-container">
+                    <video class=square-video autoplay loop muted>
+                        <source src=assets/videos/jump-rope2.mp4 type=video/mp4> Your browser does not support the video tag.
+                    </video>
+                </div>
+
+                <div class=scroll-item><img src=assets/img/ai/777.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=assets/img/ai/29.jpeg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=assets/img/ai/555.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=assets/img/ai/23.jpg alt="Image 1" class="img-fluid special-image"></div>
+            </div>
+        </div>
+
+
+
+        <!-- Testimonials -->
+        <section class="container mb-5 pb-3 py-lg-4 py-xl-5">
+            <div class="row gy-4 gy-md-5 pt-3 py-md-4">
+                <div class="col-xl-2 col-lg-3 text-lg-start text-center">
+                    <h2 class="mb-4 mb-xl-5 pb-2 pb-md-3 pb-lg-4">Client Testimonials</h2>
+                    <button type="button" id="prev" class="btn btn-prev btn-icon btn-sm me-2" aria-label="Previous">
+                        <i class="bx bx-chevron-left"></i>
+                    </button>
+                    <button type="button" id="next" class="btn btn-next btn-icon btn-sm ms-2" aria-label="Next">
+                        <i class="bx bx-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="col-lg-9 offset-xl-1">
+                    <div class="swiper" data-swiper-options='{
+              "loop": true,
+              "navigation": {
+                "prevEl": "#prev",
+                "nextEl": "#next"
+              },
+              "breakpoints": {
+                "0": {
+                  "slidesPerView": 1
+                },
+                "500": {
+                  "slidesPerView": 2
+                },
+                "768": {
+                  "slidesPerView": 3
+                }
+              }
+            }'>
+                        <div class="swiper-wrapper">
+
+                            <!-- Item -->
+                            <div class="swiper-slide h-auto p-2 pb-4">
+                                <figure class="d-flex flex-column h-100 mt-4">
+                                    <div class="card h-100 position-relative border-0 shadow-sm pt-4">
+                                        <span class="btn btn-icon btn-primary shadow-primary pe-none position-absolute top-0 start-0 translate-middle-y ms-4">
+                                            <i class="bx bxs-quote-left"></i>
+                                        </span>
+                                        <blockquote class="card-body pb-3 mb-0">
+                                            <p class="mb-0">In the 15 years we've collaborated with Jeff, they've consistently delivered designs that are both visually stunning and user-friendly. Their deep understanding of AI-driven innovation has kept us ahead of industry trends and helped us maintain a competitive edge.</p>
+                                        </blockquote>
+                                        <div class="card-footer border-0 text-nowrap pt-0">
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bxs-star text-warning"></i>
+                                        </div>
+                                    </div>
+                                    <figcaption class="d-flex align-items-center pt-4">
+                                        <div class="d-flex align-items-center">
+                                            <img src="assets/img/services/icons/man.png" width="48" class="rounded-circle" alt="Jerome Bell">
+                                        </div>
+                                        <div class="ps-3">
+                                            <h6 class="fs-sm fw-semibold mb-0">Arnold Mausser</h6>
+                                            <span class="fs-xs text-muted">Owner of SunFlare Marketing</span>
+                                        </div>
+                                    </figcaption>
+                                </figure>
+                            </div>
+
+                            <!-- Item -->
+                            <div class="swiper-slide h-auto p-2 pb-4">
+                                <figure class="d-flex flex-column h-100 mt-4">
+                                    <div class="card h-100 position-relative border-0 shadow-sm pt-4">
+                                        <span class="btn btn-icon btn-primary shadow-primary pe-none position-absolute top-0 start-0 translate-middle-y ms-4">
+                                            <i class="bx bxs-quote-left"></i>
+                                        </span>
+                                        <blockquote class="card-body pb-3 mb-0">
+                                            <p class="mb-0">Jeff and I worked closely together on a number of projects. I was always extremely impressed by Jeff's creativity, versatility, and knowledge. Working with Jeff was an long and enriching experience and I would be thrilled to work with him again.</p>
+                                        </blockquote>
+                                        <div class="card-footer border-0 text-nowrap pt-0">
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bx-star text-muted opacity-75"></i>
+                                        </div>
+                                    </div>
+                                    <figcaption class="d-flex align-items-center pt-4">
+                                        <div class="d-flex align-items-center">
+                                            <img src="assets/img/avatar/1650560590561.jpeg" width="48" class="rounded-circle" alt="Robert Fox">
+                                        </div>
+                                        <div class="ps-3">
+                                            <h6 class="fs-sm fw-semibold mb-0">Shaun Alexander O'Brien</h6>
+                                            <span class="fs-xs text-muted">Principal - AI, Data & Software</span>
+                                        </div>
+                                    </figcaption>
+                                </figure>
+                            </div>
+
+                            <!-- Item -->
+                            <div class="swiper-slide h-auto p-2 pb-4">
+                                <figure class="d-flex flex-column h-100 mt-4">
+                                    <div class="card h-100 position-relative border-0 shadow-sm pt-4">
+                                        <span class="btn btn-icon btn-primary shadow-primary pe-none position-absolute top-0 start-0 translate-middle-y ms-4">
+                                            <i class="bx bxs-quote-left"></i>
+                                        </span>
+                                        <blockquote class="card-body pb-3 mb-0">
+                                            <p class="mb-0">I found Jeff to be very adaptable to the shifting requirements and unexpected surprises that projects can throw at you. He worked very well under heavy time constraints and was able to do quality design work within our branding guidelines.</p>
+                                        </blockquote>
+                                        <div class="card-footer border-0 text-nowrap pt-0">
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bxs-star text-warning"></i>
+                                        </div>
+                                    </div>
+                                    <figcaption class="d-flex align-items-center pt-4">
+                                        <div class="d-flex align-items-center">
+                                            <img src="assets/img/avatar/1516320414704.jpeg" width="48" class="rounded-circle" alt="Jerome Bell">
+                                        </div>
+                                        <div class="ps-3">
+                                            <h6 class="fs-sm fw-semibold mb-0">Jason Lee</h6>
+                                            <span class="fs-xs text-muted">Manager, Digital Marketing and Ecommerce at Cardinal Health</span>
+                                        </div>
+                                    </figcaption>
+                                </figure>
+                            </div>
+
+                            <!-- Item -->
+                            <div class="swiper-slide h-auto p-2 pb-4">
+                                <figure class="d-flex flex-column h-100 mt-4">
+                                    <div class="card h-100 position-relative border-0 shadow-sm pt-4">
+                                        <span class="btn btn-icon btn-primary shadow-primary pe-none position-absolute top-0 start-0 translate-middle-y ms-4">
+                                            <i class="bx bxs-quote-left"></i>
+                                        </span>
+                                        <blockquote class="card-body pb-3 mb-0">
+                                            <p class="mb-0">I worked with Jeff on several projects while consulting with OEConnection. I found him to be very creative, knowledgeable and quite easy-going. He consistently developed eye-catching graphics that helped further the marketing message.</p>
+                                        </blockquote>
+                                        <div class="card-footer border-0 text-nowrap pt-0">
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bx-star text-muted opacity-75"></i>
+                                        </div>
+                                    </div>
+                                    <figcaption class="d-flex align-items-center pt-4">
+                                        <div class="d-flex align-items-center">
+                                            <img src="assets/img/avatar/1517679991732.jpeg" width="48" class="rounded-circle" alt="Annette Black">
+                                        </div>
+                                        <div class="ps-3">
+                                            <h6 class="fs-sm fw-semibold mb-0">Christine Wellman</h6>
+                                            <span class="fs-xs text-muted">Experienced Marketing & Communications Professional</span>
+                                        </div>
+                                    </figcaption>
+                                </figure>
+                            </div>
+
+                            <!-- Item -->
+                            <div class="swiper-slide h-auto p-2 pb-4">
+                                <figure class="d-flex flex-column h-100 mt-4">
+                                    <div class="card h-100 position-relative border-0 shadow-sm pt-4">
+                                        <span class="btn btn-icon btn-primary shadow-primary pe-none position-absolute top-0 start-0 translate-middle-y ms-4">
+                                            <i class="bx bxs-quote-left"></i>
+                                        </span>
+                                        <blockquote class="card-body pb-3 mb-0">
+                                            <p class="mb-0">Jeff's very professional and manages to inject creativity into even the dullest of projects.</p>
+                                        </blockquote>
+                                        <div class="card-footer border-0 text-nowrap pt-0">
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bxs-star text-warning"></i>
+                                        </div>
+                                    </div>
+                                    <figcaption class="d-flex align-items-center pt-4">
+                                        <div class="d-flex align-items-center">
+                                            <img src="assets/img/avatar/1693798310440.jpeg" width="48" class="rounded-circle" alt="Robert Fox">
+                                        </div>
+                                        <div class="ps-3">
+                                            <h6 class="fs-sm fw-semibold mb-0">Steven Harrison</h6>
+                                            <span class="fs-xs text-muted">Principal Architect | Lead Developer | Healthcare Content Systems | Hyland Software</span>
+                                        </div>
+                                    </figcaption>
+                                </figure>
+                            </div>
+
+                            <!-- Item -->
+                            <div class="swiper-slide h-auto p-2 pb-4">
+                                <figure class="d-flex flex-column h-100 mt-4">
+                                    <div class="card h-100 position-relative border-0 shadow-sm pt-4">
+                                        <span class="btn btn-icon btn-primary shadow-primary pe-none position-absolute top-0 start-0 translate-middle-y ms-4">
+                                            <i class="bx bxs-quote-left"></i>
+                                        </span>
+                                        <blockquote class="card-body pb-3 mb-0">
+                                            <p class="mb-0">Working with Jeff has been a game-changer for our digital presence. Their innovative approach to UX/UI design has not only elevated our brand but also significantly improved user engagement. We've been a client for over a decade, and the level of creativity and professionalism has never wavered.</p>
+                                        </blockquote>
+                                        <div class="card-footer border-0 text-nowrap pt-0">
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bxs-star text-warning"></i>
+                                            <i class="bx bx-star text-muted opacity-75"></i>
+                                        </div>
+                                    </div>
+                                    <figcaption class="d-flex align-items-center pt-4">
+                                        <div class="d-flex align-items-center">
+                                            <img src="assets/img/services/icons/man.png" width="48" class="rounded-circle" alt="Jerome Bell">
+                                        </div>
+                                        <div class="ps-3">
+                                            <h6 class="fs-sm fw-semibold mb-0">Chuck Wimmer</h6>
+                                            <span class="fs-xs text-muted">Owner of Loftprints.com</span>
+                                        </div>
+                                    </figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social networks (Carousel on narrow screens) -->
+        <section class="container text-center py-5 my-2 my-md-4 my-lg-5" style="min-height: 300px;">
+
+            <div class="swiper" data-swiper-options='{
+      "slidesPerView": 2,
+      "spaceBetween": 30,
+      "pagination": { "el": ".swiper-pagination", "clickable": true },
+      "breakpoints": {
+        "500": { "slidesPerView": 3 },
+        "650": { "slidesPerView": 4 },
+        "900": { "slidesPerView": 5 },
+        "1100": { "slidesPerView": 6 },
+        "1400": { "slidesPerView": 7 }
+      }
+    }'>
+                <div class="swiper-wrapper">
+
+                    <!-- Item -->
+                    <div class="swiper-slide">
+                        <div class="position-relative text-center border-end mx-n1">
+                            <a href="https://www.facebook.com/jeffrey.neumann1/" class="btn btn-icon btn-secondary btn-facebook btn-lg stretched-link" aria-label="Facebook" target="_blank">
+                                <i class="bx bxl-facebook"></i>
+                            </a>
+
+                            <div class="pt-4">
+                                <h6 class="mb-1">Facebook</h6>
+                                <p class="fs-sm text-muted mb-0">jeffrey.neumann1</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item -->
+                    <div class="swiper-slide">
+                        <div class="position-relative text-center border-end mx-n1">
+                            <a href="https://showspace.so/s/jeffrey-neumann-46" class="btn btn-icon btn-secondary btn-party btn-lg stretched-link" aria-label="party" target="_blank">
+                                <i class="bx bx-party fs-3"></i>
+                            </a>
+                            <div class="pt-4">
+                                <h6 class="mb-1">Showspace</h6>
+                                <p class="fs-sm text-muted mb-0">@jeffrey-neumann-46</p>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                    <!-- Item -->
+                    <div class="swiper-slide">
+                        <div class="position-relative text-center border-end mx-n1">
+                            <a href="https://www.linkedin.com/in/jeffreyneumann/" class="btn btn-icon btn-secondary btn-linkedin btn-lg stretched-link" aria-label="LinkedIn" target="_blank">
+                                <i class="bx bxl-linkedin"></i>
+                            </a>
+                            <div class="pt-4">
+                                <h6 class="mb-1">LinkedIn</h6>
+                                <p class="fs-sm text-muted mb-0">jeffreyneumann/</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item -->
+                    <div class="swiper-slide">
+                        <div class="position-relative text-center border-end mx-n1">
+                            <a href="https://www.youtube.com/@jfsneumann/videos" class="btn btn-icon btn-secondary btn-youtube btn-lg stretched-link" aria-label="Twitter" target="_blank">
+                                <i class="bx bxl-youtube"></i>
+                            </a>
+                            <div class="pt-4">
+                                <h6 class="mb-1">YouTube</h6>
+                                <p class="fs-sm text-muted mb-0">@jfsneumann/videos</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item -->
+                    <div class="swiper-slide">
+                        <div class="position-relative text-center border-end mx-n1">
+                            <a href="https://dribbble.com/JFSN" class="btn btn-icon btn-secondary btn-dribbble btn-lg stretched-link" aria-label="Dribbble" target="_blank">
+                                <i class="bx bxl-dribbble"></i>
+                            </a>
+                            <div class="pt-4">
+                                <h6 class="mb-1">Dribbble</h6>
+                                <p class="fs-sm text-muted mb-0">JFSN</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item -->
+                    <div class="swiper-slide">
+                      <div class="position-relative text-center border-end mx-n1">
+                        <a href="https://www.instagram.com/jeffreyneumann/" class="btn btn-icon btn-secondary btn-instagram btn-lg stretched-link" aria-label="Instagram" target="_blank">
+                          <i class="bx bxl-instagram"></i>
+                        </a>
+                        <div class="pt-4">
+                          <h6 class="mb-1">Instagram</h6>
+                          <p class="fs-sm text-muted mb-0">@jeffreyneumann</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Item -->
+                    <div class="swiper-slide">
+                      <div class="position-relative text-center border-end mx-n1">
+                        <a href="https://twitter.com/jeffreyneumann" class="btn btn-icon btn-secondary btn-twitter btn-lg stretched-link" aria-label="Twitter" target="_blank">
+                          <i class="bx bxl-twitter"></i>
+                        </a>
+                        <div class="pt-4">
+                          <h6 class="mb-1">Twitter</h6>
+                          <p class="fs-sm text-muted mb-0">@jeffreyneumann</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Item -->
+                    <div class="swiper-slide">
+                      <div class="position-relative text-center border-end mx-n1">
+                        <a href="https://www.tiktok.com/@jeffreyneumann" class="btn btn-icon btn-secondary btn-tiktok btn-lg stretched-link" aria-label="TikTok" target="_blank">
+                          <i class="bx bxl-tiktok"></i>
+                        </a>
+                        <div class="pt-4">
+                          <h6 class="mb-1">TikTok</h6>
+                          <p class="fs-sm text-muted mb-0">@jeffreyneumann</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Item -->
+                    <div class="swiper-slide">
+                      <div class="position-relative text-center border-end mx-n1">
+                        <a href="https://www.behance.net/jeffreyneumann" class="btn btn-icon btn-secondary btn-behance btn-lg stretched-link" aria-label="Behance" target="_blank">
+                          <i class="bx bxl-behance"></i>
+                        </a>
+                        <div class="pt-4">
+                          <h6 class="mb-1">Behance</h6>
+                          <p class="fs-sm text-muted mb-0">jeffreyneumann</p>
+                        </div>
+                      </div>
+                    </div>
+                </div>
+
+                <!-- Pagination (bullets) -->
+                <div class="swiper-pagination position-relative bottom-0 pt-3 mt-4"></div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer Section with Character, Copyright, and Scroll-to-Top - Updated 2025-08-21 -->
+    <!-- COMPLETE FOOTER WITH WHITE CURVE AND PURPLE BLOBS -->
+            <div class="sticky-footer page-transition">
+                <div class="footer-bg-pattern" style="position: absolute; top: -20px; left: -20px; width: calc(100% + 40px); height: 100%; background-image: url(assets/img/landing/saas-5/hero-bg-pattern.png); background-size: 120%; background-position: center; background-repeat: no-repeat; opacity: 0.9; z-index: 1;"></div>
+            <div class="footer-content" style="transform: translateY(60px);">
+                <span class="text-light opacity-50">© All rights reserved. Portfolio of</span>
+                <img src="assets/img/me-for-website.png" alt="JFSN" class="footer-character">
+                <a class="nav-link d-inline-block p-0" href="http://www.jfsn.com/" rel="noopener" target="_blank">Jeffrey Francis Stanley Neumann</a>
+                </div>
+                
+        <!-- Back to top button -->
+        <a href="#top" class="back-to-top btn-modern hover-lift">
+            <span>↑</span>
+        </a>
+        
+        <!-- White Curved Background at Top -->
+        <div style="position: absolute; top: -75px; left: 0; width: 100%; overflow: hidden; color: white; z-index: 5;">
+            <div style="position: relative; left: 50%; transform: translateX(-50%); width: 3774px;">
+                <svg width="3774" height="131" viewBox="0 0 3774 201" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 0C0 0 1137.52 199.815 1873.5 200.003C2614.84 200.192 3774 0 3774 0H0Z" fill="white" />
+                </svg>
+                        </div>
+                    </div>
+        
+        <!-- Purple Blob Patterns (Flipped for Bottom) -->
+        <div class="purple-blobs" style="position: absolute; right: 0; bottom: 0; z-index: 0;">
+            <svg width="300" height="300" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" style="transform: rotate(180deg);">
+                <path opacity="0.6" fill-rule="evenodd" clip-rule="evenodd" d="M150 50C200 50 250 100 250 150C250 200 200 250 150 250C100 250 50 200 50 150C50 100 100 50 150 50Z" fill="#6366f1"/>
+                <path opacity="0.6" fill-rule="evenodd" clip-rule="evenodd" d="M120 80C140 80 160 100 160 120C160 140 140 160 120 160C100 160 80 140 80 120C80 100 100 80 120 80Z" fill="#6366f1"/>
+                <path opacity="0.6" fill-rule="evenodd" clip-rule="evenodd" d="M180 120C190 120 200 130 200 140C200 150 190 160 180 160C170 160 160 150 160 140C160 130 170 120 180 120Z" fill="#6366f1"/>
+            </svg>
+        </div>
+    </div>
+    <!-- My Scroller Scripts -->
+    <script src="assets/vendor/rellax/rellax.min.js"></script>
+    <script src="assets/vendor/@lottiefiles/lottie-player/dist/lottie-player.js"></script>
+    <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <!-- Main Theme Script -->
+    <script src="assets/js/theme.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script>
+        // Initialize Swiper for social media carousel
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                if (window.Swiper) {
+                    document.querySelectorAll('.swiper').forEach(function(el) {
+                        var opts = {};
+                        var attr = el.getAttribute('data-swiper-options');
+                        if (attr) { 
+                            try { 
+                                opts = JSON.parse(attr); 
+                            } catch(e) { 
+                                console.warn('Bad swiper options JSON', e); 
+                            } 
+                        }
+                        var defaults = { 
+                            slidesPerView: 3, 
+                            spaceBetween: 24, 
+                            watchOverflow: true 
+                        };
+                        var instance = new Swiper(el, Object.assign({}, defaults, opts));
+                        (window.__swInstances = window.__swInstances || []).push(instance);
+                    });
+                }
+            } catch (e) { 
+                console.warn('Swiper init failed:', e); 
+            }
+
+            // Initialize Rellax for parallax effects
+            if (typeof Rellax !== 'undefined') {
+                new Rellax('.jarallax', {
+                    speed: 0.4,
+                    center: true,
+                    wrapper: null,
+                    round: true,
+                    vertical: true,
+                    horizontal: false
+                });
+            }
+
+            // Smooth scroll to top functionality
+            const scrollTopBtn = document.querySelector('.back-to-top');
+            if (scrollTopBtn) {
+                scrollTopBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+
+            // Enhanced step animations on scroll
+            const steps = document.querySelectorAll('.step');
+            const stepObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, index * 200);
+                        
+                        stepObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.3,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            steps.forEach((step, index) => {
+                step.style.opacity = '0';
+                step.style.transform = 'translateY(30px)';
+                step.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                stepObserver.observe(step);
+            });
+
+            // Service card animations
+            const serviceCards = document.querySelectorAll('.service-card');
+            const cardObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, index * 150);
+                        
+                        cardObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.2,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            serviceCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                cardObserver.observe(card);
+            });
+
+
+
+            // Enhanced scroller interactions
+            const scrollItems = document.querySelectorAll('.scroll-item');
+            scrollItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+
+            // Show/hide back to top button
+            window.addEventListener('scroll', function() {
+                if (scrollTopBtn) {
+                    if (window.pageYOffset > 300) {
+                        scrollTopBtn.style.display = 'flex';
+                    } else {
+                        scrollTopBtn.style.display = 'none';
+                    }
+                }
+            });
+
+            // Skills section animations
+            const skillCards = document.querySelectorAll('.skill-card');
+            const skillObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                            
+                            // Animate skill bars
+                            const skillBar = entry.target.querySelector('.skill-progress');
+                            if (skillBar) {
+                                const targetWidth = skillBar.style.width;
+                                skillBar.style.width = '0%';
+                                setTimeout(() => {
+                                    skillBar.style.width = targetWidth;
+                                }, 300);
+                            }
+                        }, index * 150);
+                        
+                        skillObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.2,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            skillCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                skillObserver.observe(card);
+            });
+        });
+    </script>
+    
+    <!-- Mobile Dropdown Script -->
+    <script>
+        // Mobile Dropdown Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Setting up mobile dropdowns...');
+            
+            const mobileDropdownToggles = document.querySelectorAll('.mobile-dropdown-toggle');
+            console.log('Found mobile dropdown toggles:', mobileDropdownToggles.length);
+            
+            // Ensure all dropdowns start closed
+            document.querySelectorAll('.mobile-dropdown-menu').forEach(menu => {
+                menu.classList.remove('show');
+                console.log('Closed dropdown:', menu.id);
+            });
+            
+            mobileDropdownToggles.forEach(toggle => {
+                console.log('Adding click listener to:', toggle.textContent.trim());
+                
+                // Add a simple test click to verify the element is clickable
+                toggle.style.cursor = 'pointer';
+                toggle.style.userSelect = 'none';
+                
+                toggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    console.log('Clicked dropdown toggle:', this.textContent.trim());
+                    
+                    const targetId = this.getAttribute('data-target');
+                    const targetMenu = document.getElementById(targetId);
+                    console.log('Target menu:', targetId, targetMenu);
+                    
+                    // Close other open dropdowns
+                    mobileDropdownToggles.forEach(otherToggle => {
+                        if (otherToggle !== this) {
+                            otherToggle.classList.remove('active');
+                            const otherTargetId = otherToggle.getAttribute('data-target');
+                            const otherTargetMenu = document.getElementById(otherTargetId);
+                            if (otherTargetMenu) {
+                                otherTargetMenu.classList.remove('show');
+                                console.log('Closed dropdown:', otherTargetId);
+                            }
+                        }
+                    });
+                    
+                    // Toggle current dropdown
+                    this.classList.toggle('active');
+                    if (targetMenu) {
+                        const isCurrentlyOpen = targetMenu.classList.contains('show');
+                        
+                        if (isCurrentlyOpen) {
+                            // Close the dropdown
+                            targetMenu.classList.remove('show');
+                            targetMenu.style.display = 'none';
+                            targetMenu.style.visibility = 'hidden';
+                            targetMenu.style.opacity = '0';
+                            targetMenu.style.maxHeight = '0';
+                            console.log('Closed dropdown:', targetId);
+                        } else {
+                            // Open the dropdown
+                            targetMenu.classList.add('show');
+                            targetMenu.style.display = 'block';
+                            targetMenu.style.visibility = 'visible';
+                            targetMenu.style.opacity = '1';
+                            targetMenu.style.maxHeight = '500px';
+                            console.log('Opened dropdown:', targetId);
+                        }
+                    } else {
+                        console.error('Target menu not found:', targetId);
+                    }
+                });
+                
+                // Also add a touch event for mobile devices
+                toggle.addEventListener('touchend', function(e) {
+                    e.preventDefault();
+                    this.click();
+                });
+            });
+            
+            // Add click outside functionality to close dropdowns
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.mobile-dropdown-toggle') && !e.target.closest('.mobile-dropdown-menu')) {
+                    // Clicked outside dropdowns, close all
+                    mobileDropdownToggles.forEach(toggle => {
+                        toggle.classList.remove('active');
+                    });
+                    document.querySelectorAll('.mobile-dropdown-menu').forEach(menu => {
+                        menu.classList.remove('show');
+                        menu.style.display = 'none';
+                        menu.style.visibility = 'hidden';
+                        menu.style.opacity = '0';
+                        menu.style.maxHeight = '0';
+                    });
+                }
+            });
+            
+            // Close dropdowns when clicking on dropdown items
+            document.querySelectorAll('.mobile-dropdown-menu .dropdown-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const parentMenu = this.closest('.mobile-dropdown-menu');
+                    const parentToggle = document.querySelector(`[data-target="${parentMenu.id}"]`);
+                    
+                    if (parentMenu && parentToggle) {
+                        parentMenu.classList.remove('show');
+                        parentMenu.style.display = 'none';
+                        parentMenu.style.visibility = 'hidden';
+                        parentMenu.style.opacity = '0';
+                        parentMenu.style.maxHeight = '0';
+                        parentToggle.classList.remove('active');
+                        console.log('Closed dropdown after item click:', parentMenu.id);
+                    }
+                });
+            });
+        });
+    </script>
+    
+    <!-- Google Analytics -->
+    <!-- TODO: Replace YOUR_GA_ID_HERE with your actual Google Analytics Measurement ID -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_GA_ID_HERE"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'YOUR_GA_ID_HERE', {
+            page_title: 'About',
+            page_location: window.location.href
+        });
+    </script>
+    
+    <!-- Performance Monitoring Script -->
+    <script>
+        // Performance & Analytics Monitoring
+        document.addEventListener('DOMContentLoaded', function() {
+            // Core Web Vitals Monitoring
+            if ('PerformanceObserver' in window) {
+                // Largest Contentful Paint (LCP)
+                const lcpObserver = new PerformanceObserver((list) => {
+                    const entries = list.getEntries();
+                    const lastEntry = entries[entries.length - 1];
+                    // LCP: Largest Contentful Paint
+                    
+                    if (window.gtag) {
+                        gtag('event', 'core_web_vital', {
+                            event_category: 'Web Vitals',
+                            event_label: 'LCP',
+                            value: Math.round(lastEntry.startTime)
+                        });
+                    }
+                });
+                lcpObserver.observe({entryTypes: ['largest-contentful-paint']});
+                
+                // First Input Delay (FID)
+                const fidObserver = new PerformanceObserver((list) => {
+                    const entries = list.getEntries();
+                    entries.forEach(entry => {
+                        // FID: First Input Delay
+                        
+                        if (window.gtag) {
+                            gtag('event', 'core_web_vital', {
+                                event_category: 'Web Vitals',
+                                event_label: 'FID',
+                                value: Math.round(entry.processingStart - entry.startTime)
+                            });
+                        }
+                    });
+                });
+                fidObserver.observe({entryTypes: ['first-input']});
+                
+                // Cumulative Layout Shift (CLS)
+                let clsValue = 0;
+                const clsObserver = new PerformanceObserver((list) => {
+                    for (const entry of list.getEntries()) {
+                        if (!entry.hadRecentInput) {
+                            clsValue += entry.value;
+                        }
+                    }
+                    // CLS: Cumulative Layout Shift
+                    
+                    if (window.gtag) {
+                        gtag('event', 'core_web_vital', {
+                            event_category: 'Web Vitals',
+                            event_label: 'CLS',
+                            value: Math.round(clsValue * 1000) / 1000
+                        });
+                    }
+                });
+                clsObserver.observe({entryTypes: ['layout-shift']});
+            }
+            
+            // Page Load Performance
+            window.addEventListener('load', function() {
+                setTimeout(() => {
+                    const perfData = performance.getEntriesByType('navigation')[0];
+                    if (perfData) {
+                        const metrics = {
+                            'DNS Lookup': perfData.domainLookupEnd - perfData.domainLookupStart,
+                            'TCP Connect': perfData.connectEnd - perfData.connectStart,
+                            'First Byte': perfData.responseStart - perfData.requestStart,
+                            'DOM Content Loaded': perfData.domContentLoadedEventEnd - perfData.navigationStart,
+                            'Page Load Complete': perfData.loadEventEnd - perfData.navigationStart
+                        };
+                        
+                                                        // Performance Metrics recorded
+                        
+                        if (window.gtag) {
+                            Object.entries(metrics).forEach(([key, value]) => {
+                                gtag('event', 'timing_complete', {
+                                    name: key,
+                                    value: Math.round(value)
+                                });
+                            });
+                        }
+                    }
+                }, 0);
+            });
+            
+            // Error Monitoring
+            window.addEventListener('error', function(e) {
+                                        // Error captured and logged
+                
+                if (window.gtag) {
+                    gtag('event', 'exception', {
+                        description: e.error?.message || 'Unknown error',
+                        fatal: false
+                    });
+                }
+            });
+            
+            // User Interaction Tracking
+            document.addEventListener('click', function(e) {
+                const target = e.target.closest('a, button, .nav-link, .mobile-dropdown-toggle');
+                if (target) {
+                    const action = target.textContent.trim() || target.className || 'unknown';
+                                                // User interaction tracked
+                    
+                    if (window.gtag) {
+                        gtag('event', 'click', {
+                            event_category: 'User Interaction',
+                            event_label: action
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
+

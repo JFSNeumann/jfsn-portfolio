@@ -1,0 +1,135 @@
+/* Ultra-Minimal Critical CSS - Only above-the-fold essentials */
+:root {
+  --bs-primary: #6366f1;
+  --bs-light: #f8f9fa;
+  --bs-dark: #212529;
+  --si-body-font-family: "Manrope", sans-serif;
+  --si-body-color: #565973;
+  --si-body-bg: #fff;
+  --si-heading-color: #0b0f19;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--si-body-font-family);
+  line-height: 1.6;
+  color: var(--si-body-color);
+  background: var(--si-body-bg);
+}
+
+/* Critical hero section only */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-content {
+  text-align: center;
+  z-index: 2;
+  position: relative;
+  max-width: 800px;
+  padding: 0 20px;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  color: var(--si-heading-color);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  color: var(--si-body-color);
+  margin-bottom: 2rem;
+  opacity: 0.9;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: var(--bs-primary);
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background: #5855eb;
+  color: white;
+  text-decoration: none;
+}
+
+.hero-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* Loading state */
+.page-loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--si-body-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease;
+}
+
+.page-loading.active {
+  opacity: 1;
+}
+
+.page-loading:not(.active) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Essential navigation */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 1rem 0;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  color: var(--si-heading-color);
+  text-decoration: none;
+  font-size: 1.5rem;
+}
+
+/* Ensure navbar container is properly structured */
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+ 

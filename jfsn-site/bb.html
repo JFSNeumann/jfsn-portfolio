@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="utf-8">
+    <title>Unilever | Brand Brain Homepage</title>
+
+    <!-- SEO Meta Tags -->
+   <meta name="description" content="Brand Brain: Revolutionizing Digital Marketing with AI-Driven Insights. Streamline your campaigns, enhance content creation, and unlock powerful analytics for strategic decision-making.">
+
+<meta name="keywords" content="Brand Brain, digital marketing, AI marketing, campaign management, content creation, marketing analytics, AI insights, marketing strategy, user engagement, marketing automation">
+
+    <meta name="author" content="Jeff Neumann & Allison Vettasserri">
+
+    <!-- Viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Theme switcher (color modes) -->
+    <script src="assets/js/theme-switcher.js"></script>
+
+
+
+    <!-- Vendor Styles -->
+    <link rel="stylesheet" media="screen" href="assets/vendor/boxicons/css/boxicons.min.css">
+    <link rel="stylesheet" media="screen" href="assets/vendor/swiper/swiper-bundle.min.css">
+
+    <!-- Main Theme Styles + Bootstrap -->
+    <link rel="stylesheet" media="screen" href="assets/css/theme.min.css">
+    
+    <!-- Modern UX/UI Enhancements -->
+    <link rel="stylesheet" href="assets/css/modern-enhancements.css">
+
+    <!-- Page loading styles -->
+    <style>
+        .page-loading {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-transition: all .4s .2s ease-in-out;
+            transition: all .4s .2s ease-in-out;
+            background-color: #fff;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 9999;
+        }
+
+        [data-bs-theme="dark"] .page-loading {
+            background-color: #0b0f19;
+        }
+
+        .page-loading.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .page-loading-inner {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            -webkit-transform: translateY(-50%);
+            transform: translateY(-50%);
+            -webkit-transition: opacity .2s ease-in-out;
+            transition: opacity .2s ease-in-out;
+            opacity: 0;
+        }
+
+        .page-loading.active>.page-loading-inner {
+            opacity: 1;
+        }
+
+        .page-loading-inner>span {
+            display: block;
+            font-size: 1rem;
+            font-weight: normal;
+            color: #9397ad;
+        }
+
+        [data-bs-theme="dark"] .page-loading-inner>span {
+            color: #fff;
+            opacity: .6;
+        }
+
+        .page-spinner {
+            display: inline-block;
+            width: 2.75rem;
+            height: 2.75rem;
+            margin-bottom: .75rem;
+            vertical-align: text-bottom;
+            border: .15em solid #b4b7c9;
+            border-right-color: transparent;
+            border-radius: 50%;
+            -webkit-animation: spinner .75s linear infinite;
+            animation: spinner .75s linear infinite;
+        }
+
+        [data-bs-theme="dark"] .page-spinner {
+            border-color: rgba(255, 255, 255, .4);
+            border-right-color: transparent;
+        }
+
+        @-webkit-keyframes spinner {
+            100% {
+                -webkit-transform: rotate(360deg);
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes spinner {
+            100% {
+                -webkit-transform: rotate(360deg);
+                transform: rotate(360deg);
+            }
+        }
+
+
+
+
+        .horizontal-timeline .items {
+            border-top: 3px solid #e9ecef;
+        }
+
+        .horizontal-timeline .items .items-list {
+            display: block;
+            position: relative;
+            text-align: center;
+            padding-top: 70px;
+            margin-right: 0;
+        }
+
+        .horizontal-timeline .items .items-list:before {
+            content: "";
+            position: absolute;
+            height: 36px;
+            border-right: 2px dashed #dee2e6;
+            top: 0;
+        }
+
+        .horizontal-timeline .items .items-list .event-date {
+            position: absolute;
+            top: 36px;
+            left: 0;
+            right: 0;
+            width: 75px;
+            margin: 0 auto;
+            font-size: 0.9rem;
+            padding-top: 8px;
+        }
+
+        @media (min-width: 1140px) {
+            .horizontal-timeline .items .items-list {
+                display: inline-block;
+                width: 24%;
+                padding-top: 45px;
+            }
+
+            .horizontal-timeline .items .items-list .event-date {
+                top: -40px;
+            }
+        }
+        
+        
+          .container.position-relative {
+        position: relative;
+    }
+    .container .rounded-circle.position-absolute {
+        top: 10px; /* Adjust as needed */
+        right: 10px; /* Adjust as needed */
+    }
+        
+        
+
+    </style>
+
+    <!-- Page loading scripts -->
+    <script>
+        (function() {
+            window.onload = function() {
+                const preloader = document.querySelector('.page-loading');
+                preloader.classList.remove('active');
+                setTimeout(function() {
+                    preloader.remove();
+                }, 1000);
+            };
+        })();
+
+    </script>
+</head>
+<!-- Body -->
+<body>
+    <!-- Page loading spinner -->
+    <div class="page-loading active">
+        <div class="page-loading-inner">
+            <div class="page-spinner"></div><span>Loading...</span>
+        </div>
+    </div>
+    <!-- Page wrapper for sticky footer -->
+    <!-- Wraps everything except footer to push footer to the bottom of the page if there is little content -->
+    <main class="page-wrapper">
+        <!-- Navbar -->
+        <!-- Remove "navbar-sticky" class to make navigation bar scrollable with the page -->
+        <header class="header navbar navbar-expand-lg bg-light navbar-sticky navbar-enhanced">
+            <div class="container px-3">
+                <a href="index.html" class="navbar-brand pe-3 hover-lift">                      <span style="font-size: 18px; margin-left: -8px;">Jeff Neumann</span>                 </a>
+                    <img src="assets/img/unilever.png" width="120" alt="Silicon">
+
+                </a>
+
+                <div id="navbarNav" class="offcanvas offcanvas-end">
+                    <div class="offcanvas-header border-bottom">
+                        <h5 class="offcanvas-title">Menu</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                         
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle hover-lift" data-bs-toggle="dropdown" aria-current="page">Quick Access</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="account-details.html" class="dropdown-item">Campaign Optimization</a></li>
+                                    <li><a href="account-security.html" class="dropdown-item">Creative Studio</a></li>
+                                    <li><a href="account-notifications.html" class="dropdown-item">Data Insights</a></li>
+                                    <li><a href="account-messages.html" class="dropdown-item">AI Enhancements</a></li>
+                                    <li><a href="account-messages.html" class="dropdown-item">Performance Tracking</a></li>
+                                    <li><a href="account-messages.html" class="dropdown-item">Collaborative Workspace</a></li>
+                                    <li><a href="account-messages.html" class="dropdown-item">Learning and Development</a></li>
+                                    <li><a href="account-messages.html" class="dropdown-item">User Engagement</a></li>
+                                    <li><a href="account-messages.html" class="dropdown-item">Project Management</a></li>
+
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle hover-lift" data-bs-toggle="dropdown" aria-current="page">Campaigns</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="account-details.html" class="dropdown-item">Create New Campaign</a></li>
+                                    <li><a href="account-security.html" class="dropdown-item">Ongoing Campaigns</a></li>
+                                    <li><a href="account-notifications.html" class="dropdown-item">Past Campaigns</a></li>
+                                    <li><a href="account-messages.html" class="dropdown-item">Campaign Calendar</a></li>
+
+                                </ul>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle hover-lift" data-bs-toggle="dropdown" aria-current="page">Content</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="account-details.html" class="dropdown-item">Text Editor</a></li>
+                                    <li><a href="account-security.html" class="dropdown-item">Image Library</a></li>
+                                    <li><a href="account-notifications.html" class="dropdown-item">Video Studio</a></li>
+                                    <li><a href="account-messages.html" class="dropdown-item">AI Content Suggestions</a></li>
+
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle hover-lift" data-bs-toggle="dropdown" aria-current="page">AI Training</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="account-details.html" class="dropdown-item">Upload Brand Guidelines</a></li>
+                                    <li><a href="account-security.html" class="dropdown-item">AI Model Training</a></li>
+                                    <li><a href="account-notifications.html" class="dropdown-item">AI Performance Insights</a></li>
+                                    <li><a href="account-messages.html" class="dropdown-item">AI Configuration</a></li>
+
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle hover-lift" data-bs-toggle="dropdown" aria-current="page">Analytics</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="account-details.html" class="dropdown-item">Dashboard</a></li>
+                                    <li><a href="account-security.html" class="dropdown-item">Custom Reports</a></li>
+                                    <li><a href="account-notifications.html" class="dropdown-item">Data Export</a></li>
+                                    <li><a href="account-messages.html" class="dropdown-item">Performance Metrics</a></li>
+
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle hover-lift" data-bs-toggle="dropdown" aria-current="page">Assets</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="account-details.html" class="dropdown-item">Brand Assets</a></li>
+                                    <li><a href="account-security.html" class="dropdown-item">Templates</a></li>
+                                    <li><a href="account-notifications.html" class="dropdown-item">Content Archive</a></li>
+                                    <li><a href="account-messages.html" class="dropdown-item">Shared Documents</a></li>
+
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle hover-lift" data-bs-toggle="dropdown" aria-current="page">Collaborate</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="account-details.html" class="dropdown-item">Team Communication</a></li>
+                                    <li><a href="account-security.html" class="dropdown-item">Project Management
+                                        </a></li>
+                                    <li><a href="account-notifications.html" class="dropdown-item">Shared Workspaces</a></li>
+                                    <li><a href="account-messages.html" class="dropdown-item">Feedback and Approval Processes</a></li>
+
+                                </ul>
+                            </li>
+
+
+                        </ul>
+                    </div>
+                    <div class="offcanvas-header border-top">
+                        <a href="https://themes.getbootstrap.com/product/silicon-business-technology-template-ui-kit/" class="btn btn-primary w-100" target="_blank" rel="noopener">
+                            <i class="bx bx-cart fs-4 lh-1 me-1"></i>
+                            &nbsp;Buy now
+                        </a>
+                    </div>
+                </div>
+                <div class="form-check form-switch mode-switch pe-lg-1 ms-auto me-4" data-bs-toggle="mode">
+                    <input type="checkbox" class="form-check-input" id="theme-mode">
+                    <label class="form-check-label d-none d-sm-block" for="theme-mode">Light</label>
+                    <label class="form-check-label d-none d-sm-block" for="theme-mode">Dark</label>
+                </div>
+                <button type="button" class="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+
+
+
+
+
+
+            </div>
+        </header>
+        <!-- Hero -->
+        <section class="position-relative jarallax pb-xl-3" data-jarallax data-speed="0.4" data-bs-theme="dark">
+
+            <!-- Parallax img -->
+            <div class="jarallax-img" style="background-image: linear-gradient(90deg, #000 -50%, rgba(0, 0, 0, 0.60) 50%, #000 150%), url(assets/img/blog/single/cover-image.jpg);"></div>
+
+
+            <!-- Overlay content -->
+            <div class="container position-relative pb-5 zindex-5">
+    <img src="assets/img/avatar/01.jpg" class="rounded-circle position-absolute top-0 end-0 mt-4 me-5" width="48" alt="Avatar">
+ 
+                <!-- Breadcrumb -->
+                <nav class="py-4" aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0 py-3">
+                        <li class="breadcrumb-item">
+                            <a href="index.html"><i class="bx bx-home-alt fs-lg me-1"></i>Home</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">Allison Neumann</li>
+                    </ol>
+                </nav>
+
+                <!-- Featured article -->
+                <div class="row mb-xxl-5 py-md-4 py-lg-5">
+                    <div class="col-lg-6 col-md-7 pb-3 pb-md-0 mb-4 mb-md-5">
+                        <div class="mb-3 fs-lg text-light">
+                            <img src="assets/img/blog/flame.svg" width="24" alt="Flame icon" class="mt-n1 me-1">
+                            Hot Topic
+                        </div>
+                        <h1 class="display-5 pb-md-3">This Long-Awaited Technology May Finally Change the World</h1>
+                        <div class="d-flex flex-wrap mb-md-5 mb-4 pb-md-2 text-white">
+                            <div class="border-end border-light h-100 mb-2 pe-3 me-3">
+                                <span class="badge bg-faded-light fs-base">Technology</span>
+                            </div>
+                            <div class="border-end border-light mb-2 pe-3 me-3 opacity-70">12 hours ago</div>
+                            <div class="d-flex align-items-center mb-2 text-nowrap">
+                                <div class="d-flex align-items-center me-3 opacity-70">
+                                    <i class="bx bx-like fs-lg me-1"></i>
+                                    <span class="fs-sm">8</span>
+                                </div>
+                                <div class="d-flex align-items-center me-3 opacity-70">
+                                    <i class="bx bx-comment fs-lg me-1"></i>
+                                    <span class="fs-sm">4</span>
+                                </div>
+                                <div class="d-flex align-items-center opacity-70">
+                                    <i class="bx bx-share-alt fs-lg me-1"></i>
+                                    <span class="fs-sm">2</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="blog-single.html" class="btn btn-lg btn-primary">
+                            Read article
+                            <i class="bx bx-right-arrow-alt ms-2 me-n1 lead"></i>
+                        </a>
+
+
+                        <h2 class="mb-0 pt-5 mt-5"> <img src="assets/img/bx-brain1.svg" width="70" alt="Brand Brain">Brand Brain</h2>
+                    </div>
+
+                    <!-- Articles slider -->
+                    <div class="col-lg-4 offset-lg-2 col-md-5">
+                        <div class="swiper overflow-hidden w-100 ms-n2 ms-md-0 pe-3 pe-sm-4" style="max-height: 405px;" data-swiper-options='{
+                "direction": "vertical",
+                "slidesPerView": "auto",
+                "freeMode": true,
+                "scrollbar": {
+                  "el": ".swiper-scrollbar"
+                },
+                "mousewheel": true
+              }'>
+                            <div class="swiper-wrapper pe-md-2">
+                                <div class="swiper-slide h-auto px-2">
+
+                                    <div class="row row-cols-md-1 row-cols-sm-2 row-cols-1 g-md-4 g-3">
+
+                                        <!-- Article -->
+                                        <div class="col">
+                                            <article class="card h-100 border-0 shadow-sm card-hover-primary">
+                                                <div class="card-body pb-0">
+                                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                                        <a href="#" class="badge fs-sm text-nav bg-white text-decoration-none position-relative zindex-2">Digital</a>
+                                                        <span class="fs-sm text-muted">1 day ago</span>
+                                                    </div>
+                                                    <h3 class="h5 mb-0">
+                                                        <a href="blog-single.html" class="stretched-link">Unilever Advances AI for Sustainable Supply Chain Innovations</a>
+                                                    </h3>
+                                                </div>
+                                                <div class="card-footer d-flex align-items-center py-4 text-muted border-top-0">
+                                                    <div class="d-flex align-items-center me-3">
+                                                        <i class="bx bx-like fs-lg me-1"></i>
+                                                        <span class="fs-sm">8</span>
+                                                    </div>
+                                                    <div class="d-flex align-items-center me-3">
+                                                        <i class="bx bx-comment fs-lg me-1"></i>
+                                                        <span class="fs-sm">4</span>
+                                                    </div>
+                                                    <div class="d-flex align-items-center">
+                                                        <i class="bx bx-share-alt fs-lg me-1"></i>
+                                                        <span class="fs-sm">2</span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </div>
+
+                                        <!-- Article -->
+                                        <div class="col">
+                                            <article class="card h-100 border-0 shadow-sm card-hover-primary">
+                                                <div class="card-body pb-0">
+                                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                                        <a href="#" class="badge fs-sm text-nav bg-white text-decoration-none position-relative zindex-2">Business</a>
+                                                        <span class="fs-sm text-muted">Feb 13, 2024</span>
+                                                    </div>
+                                                    <h3 class="h5 mb-0">
+                                                        <a href="blog-single.html" class="stretched-link">AI Revolutionizes Unilever's Product Development and Testing</a>
+                                                    </h3>
+                                                </div>
+                                                <div class="card-footer d-flex align-items-center py-4 text-muted border-top-0">
+                                                    <div class="d-flex align-items-center me-3">
+                                                        <i class="bx bx-like fs-lg me-1"></i>
+                                                        <span class="fs-sm">2</span>
+                                                    </div>
+                                                    <div class="d-flex align-items-center me-3">
+                                                        <i class="bx bx-comment fs-lg me-1"></i>
+                                                        <span class="fs-sm">0</span>
+                                                    </div>
+                                                    <div class="d-flex align-items-center">
+                                                        <i class="bx bx-share-alt fs-lg me-1"></i>
+                                                        <span class="fs-sm">3</span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </div>
+
+                                        <!-- Article -->
+                                        <div class="col">
+                                            <article class="card h-100 border-0 shadow-sm card-hover-primary">
+                                                <div class="card-body pb-0">
+                                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                                        <a href="#" class="badge fs-sm text-nav bg-white text-decoration-none position-relative zindex-2">Digital</a>
+                                                        <span class="fs-sm text-muted">Jan 25, 2024</span>
+                                                    </div>
+                                                    <h3 class="h5 mb-0">
+                                                        <a href="blog-single.html" class="stretched-link">Unilever Launches Brand "BB" AI-Powered Personalized Customer Experiences</a>
+                                                    </h3>
+                                                </div>
+                                                <div class="card-footer d-flex align-items-center py-4 text-muted border-top-0">
+                                                    <div class="d-flex align-items-center me-3">
+                                                        <i class="bx bx-like fs-lg me-1"></i>
+                                                        <span class="fs-sm">5</span>
+                                                    </div>
+                                                    <div class="d-flex align-items-center me-3">
+                                                        <i class="bx bx-comment fs-lg me-1"></i>
+                                                        <span class="fs-sm">0</span>
+                                                    </div>
+                                                    <div class="d-flex align-items-center">
+                                                        <i class="bx bx-share-alt fs-lg me-1"></i>
+                                                        <span class="fs-sm">2</span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </div>
+
+                                        <!-- Article -->
+                                        <div class="col">
+                                            <article class="card h-100 border-0 shadow-sm card-hover-primary">
+                                                <div class="card-body pb-0">
+                                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                                        <a href="#" class="badge fs-sm text-nav bg-white text-decoration-none position-relative zindex-2">Technology</a>
+                                                        <span class="fs-sm text-muted">Feb 26, 2024</span>
+                                                    </div>
+                                                    <h3 class="h5 mb-0">
+                                                        <a href="blog-single.html" class="stretched-link">Brand Brain - AI Strategy Boosts Global Brand Engagement</a>
+                                                    </h3>
+                                                </div>
+                                                <div class="card-footer d-flex align-items-center py-4 text-muted border-top-0">
+                                                    <div class="d-flex align-items-center me-3">
+                                                        <i class="bx bx-like fs-lg me-1"></i>
+                                                        <span class="fs-sm">7</span>
+                                                    </div>
+                                                    <div class="d-flex align-items-center me-3">
+                                                        <i class="bx bx-comment fs-lg me-1"></i>
+                                                        <span class="fs-sm">4</span>
+                                                    </div>
+                                                    <div class="d-flex align-items-center">
+                                                        <i class="bx bx-share-alt fs-lg me-1"></i>
+                                                        <span class="fs-sm">1</span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </div>
+
+                                        <!-- Article -->
+                                        <div class="col">
+                                            <article class="card h-100 border-0 shadow-sm card-hover-primary">
+                                                <div class="card-body pb-0">
+                                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                                        <a href="#" class="badge fs-sm text-nav bg-white text-decoration-none position-relative zindex-2">Startups</a>
+                                                        <span class="fs-sm text-muted">Jan 27, 2024</span>
+                                                    </div>
+                                                    <h3 class="h5 mb-0">
+                                                        <a href="blog-single.html" class="stretched-link">AI-Driven Marketing Transforms Unilever's Digital Presence</a>
+                                                    </h3>
+                                                </div>
+                                                <div class="card-footer d-flex align-items-center py-4 text-muted border-top-0">
+                                                    <div class="d-flex align-items-center me-3">
+                                                        <i class="bx bx-like fs-lg me-1"></i>
+                                                        <span class="fs-sm">5</span>
+                                                    </div>
+                                                    <div class="d-flex align-items-center me-3">
+                                                        <i class="bx bx-comment fs-lg me-1"></i>
+                                                        <span class="fs-sm">3</span>
+                                                    </div>
+                                                    <div class="d-flex align-items-center">
+                                                        <i class="bx bx-share-alt fs-lg me-1"></i>
+                                                        <span class="fs-sm">9</span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </div>
+
+                                        <!-- Article -->
+                                        <div class="col">
+                                            <article class="card h-100 border-0 shadow-sm card-hover-primary">
+                                                <div class="card-body pb-0">
+                                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                                        <a href="#" class="badge fs-sm text-nav bg-white text-decoration-none position-relative zindex-2">Web</a>
+                                                        <span class="fs-sm text-muted">Feb 28, 2024</span>
+                                                    </div>
+                                                    <h3 class="h5 mb-0">
+                                                        <a href="blog-single.html" class="stretched-link">Company Implements AI for Enhanced Market Analytics and Insights</a>
+                                                    </h3>
+                                                </div>
+                                                <div class="card-footer d-flex align-items-center py-4 text-muted border-top-0">
+                                                    <div class="d-flex align-items-center me-3">
+                                                        <i class="bx bx-like fs-lg me-1"></i>
+                                                        <span class="fs-sm">3</span>
+                                                    </div>
+                                                    <div class="d-flex align-items-center me-3">
+                                                        <i class="bx bx-comment fs-lg me-1"></i>
+                                                        <span class="fs-sm">5</span>
+                                                    </div>
+                                                    <div class="d-flex align-items-center">
+                                                        <i class="bx bx-share-alt fs-lg me-1"></i>
+                                                        <span class="fs-sm">2</span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-scrollbar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="alert alert-info d-flex align-items-center" role="alert">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-exclamation-triangle-fill flex-shrink-0 me-2" viewBox="0 0 16 16" role="img" aria-label="Warning:">
+                <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" />
+            </svg>
+            <div>
+                Finished Exploring? Click set up now to clear the sample data and start adding your real data. <a href="#" class="alert-link">set up now</a>.
+            </div>
+        </div>
+        <!-- Page content -->
+        <section class="container mt-4 pt-lg-2 pb-4">
+            <!-- Page title + Icons + Search form -->
+            <div class="row align-items-center">
+                <div class="col">
+                    <h4 class="mb-0 d-inline">Good Morning, Allison</h4>
+                    <!-- Icons -->
+                    <div class="d-inline-block bg-secondary text-primary rounded-circle fs-3 lh-1 p-3 mb-3 ms-3">
+                        <i class="bx bx-bell"></i>
+                    </div>
+                    <div class="d-inline-block bg-secondary text-primary rounded-circle fs-3 lh-1 p-3 mb-3 ms-3">
+                        <i class="bx bx-brain"></i>
+                    </div>
+                    <div class="d-inline-block bg-secondary text-primary rounded-circle fs-3 lh-1 p-3 mb-3 ms-3">
+                        <i class="bx bx-help-circle"></i>
+                    </div>
+                    <div class="d-inline-block bg-secondary text-primary rounded-circle fs-3 lh-1 p-3 mb-3 ms-3">
+                        <i class="bx bx-globe"></i>
+                    </div>
+                    <div class="d-inline-block bg-secondary text-primary rounded-circle fs-3 lh-1 p-3 mb-3 ms-3">
+                        <i class="bx bx-smile"></i>
+                    </div>
+
+                </div>
+                <!-- Search Form -->
+                <div class="col-auto ms-auto">
+                    <form class="input-group">
+                        <input type="text" placeholder="Search..." class="form-control form-control-lg rounded-3">
+                        <button type="submit" class="btn btn-icon btn-lg btn-primary rounded-3 ms-3" aria-label="Search">
+                            <i class="bx bx-search"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <!-- Category -->
+            <article class="mb-5 pt-4 border-top" style="background-color: #f8f9fa; padding-left: 30px; padding-right: 30px;">
+                <!-- Category header -->
+                <header class="d-flex align-items-center justify-content-between mb-4">
+                    <span class="badge bg-info shadow-info fs-base fw-normal">Brand Brain - Main Dashboard</span>
+                    <a href="#" class="btn btn-outline-primary ms-4">
+                        See all
+                        <i class="bx bx-right-arrow-alt ms-1 fs-lg"></i>
+                    </a>
+                </header>
+                <h2 class="h4 mb-0 pt-lg-2 pb-lg-3 py-1 text-left">Overview Widgets<div class="d-inline-block bg-secondary text-primary rounded-circle fs-3 lh-1 p-1 mb-3 ms-3">
+                        <i class="bx bx-slider"></i>
+                    </div></h2>
+                <!-- Blog posts slider -->
+                <div class="swiper swiper-nav-onhover mx-n2" data-swiper-options='{
+          "slidesPerView": 1,
+          "spaceBetween": 8,
+          "pagination": {
+            "el": ".swiper-pagination",
+            "clickable": true
+          },
+          "breakpoints": {
+            "0": {
+              "slidesPerView": 1
+            },
+            "560": {
+              "slidesPerView": 2
+            },
+            "992": {
+              "slidesPerView": 3
+            }
+          }
+        }'>
+                    <div class="swiper-wrapper border-top">
+
+                        <!-- Item -->
+                        <div class="swiper-slide h-auto py-3">
+                            <article class="card p-md-3 p-2 border-0 shadow-sm card-hover-primary h-100 mx-2">
+                                <div class="card-body pb-0">
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                       
+                                        <a href="#" class="badge fs-sm text-nav bg-secondary text-decoration-none position-relative zindex-2"> <i class="bx bx-brain me-2"></i>Campaign Summary</a>
+                                        <span class="fs-sm text-muted">1 day ago</span>
+                                    </div>
+                                    <h3 class="h5">
+                                        <a href="blog-single.html" class="stretched-link">Quick Campaign Overview</a>
+                                    </h3>
+                                    <div>
+                                        <ul class="mb-sm-0">
+                                            <li>Campaign: "Summer Skincare Launch"</li>
+                                            <li>Status: "Active, 3 weeks left"</li>
+                                            <li>Key Metrics: 1.2M Impressions, 3.5% Conversion</li>
+                                            <li>Budget: $15,000/$20,000 spent</li>
+                                            <li>Alert: "Approaching budget limit"</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="card-footer d-flex align-items-center py-4 text-muted border-top-0">
+                                    <div class="d-flex align-items-center me-3">
+                                        <i class="bx bx-like fs-lg me-1"></i>
+                                        <span class="fs-sm">2</span>
+                                    </div>
+                                    <div class="d-flex align-items-center me-3">
+                                        <i class="bx bx-comment fs-lg me-1"></i>
+                                        <span class="fs-sm">0</span>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <i class="bx bx-share-alt fs-lg me-1"></i>
+                                        <span class="fs-sm">3</span>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Item -->
+                        <div class="swiper-slide h-auto py-3">
+                            <article class="card p-md-3 p-2 border-0 shadow-sm card-hover-primary h-100 mx-2">
+                                <div class="card-body pb-0">
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <a href="#" class="badge fs-sm text-nav bg-secondary text-decoration-none position-relative zindex-2"><i class="bx bx-brain me-2"></i>AI Insights Section</a>
+                                        <span class="fs-sm text-muted">12 hours ago</span>
+                                    </div>
+                                    <h3 class="h5">
+                                        <a href="blog-single.html" class="stretched-link">AI Insights Section</a>
+                                    </h3>
+                                    <div>
+                                        <ul class="mb-sm-0">
+                                            <li>Shift 10% budget to social media for better engagement</li>
+                                            <li>Target content more towards Women aged 25-35 for higher interaction</li>
+                                            <li>Feedback: [👍/👎] icons for user response</li>
+
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="card-footer d-flex align-items-center py-4 text-muted border-top-0">
+                                    <div class="d-flex align-items-center me-3">
+                                        <i class="bx bx-like fs-lg me-1"></i>
+                                        <span class="fs-sm">8</span>
+                                    </div>
+                                    <div class="d-flex align-items-center me-3">
+                                        <i class="bx bx-comment fs-lg me-1"></i>
+                                        <span class="fs-sm">4</span>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <i class="bx bx-share-alt fs-lg me-1"></i>
+                                        <span class="fs-sm">2</span>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Item -->
+                        <div class="swiper-slide h-auto py-3">
+                            <article class="card p-md-3 p-2 border-0 shadow-sm card-hover-primary h-100 mx-2">
+                                <div class="card-body pb-0">
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <a href="#" class="badge fs-sm text-nav bg-secondary text-decoration-none position-relative zindex-2"><i class="bx bx-brain me-2"></i>Performance Highlights</a>
+                                        <span class="fs-sm text-muted">Feb 24, 2024</span>
+                                    </div>
+                                    <h3 class="h5">
+                                        <a href="blog-single.html" class="stretched-link"> Performance at a Glance</a>
+                                    </h3>
+                                    <div>
+                                        <ul class="mb-sm-0">
+                                            <li>Up by 0.3% this week
+                                                Conversion: Stable at 4.2%</li>
+                                            <li>Up by 0.3% this week
+                                                Conversion: Stable at 4.2%</li>
+                                            <li>Top Content: "Up by 0.3% this week</li>
+                                      
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="card-footer d-flex align-items-center py-4 text-muted border-top-0">
+                                    <div class="d-flex align-items-center me-3">
+                                        <i class="bx bx-like fs-lg me-1"></i>
+                                        <span class="fs-sm">6</span>
+                                    </div>
+                                    <div class="d-flex align-items-center me-3">
+                                        <i class="bx bx-comment fs-lg me-1"></i>
+                                        <span class="fs-sm">1</span>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <i class="bx bx-share-alt fs-lg me-1"></i>
+                                        <span class="fs-sm">5</span>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                    </div>
+
+
+                </div>
+                <!-- Category tabs -->
+
+                <h2 class="h4 mt-5 mb-1 pt-lg-2 pb-lg-3 py-1 text-left border-top">Quick Action Buttons<div class="d-inline-block bg-secondary text-primary rounded-circle fs-3 lh-1 p-1 mb-3 ms-3">
+                        <i class="bx bx-slider"></i>
+                    </div><div class="d-inline-block bg-secondary text-primary rounded-circle fs-3 lh-1 p-1 mb-3 ms-3">
+                        <i class="bx bx-sort"></i>
+                    </div><div class="d-inline-block bg-secondary text-primary rounded-circle fs-3 lh-1 p-1 mb-3 ms-3">
+                        <i class="bx bx-filter"></i>
+                    </div><div class="d-inline-block bg-secondary text-primary rounded-circle fs-3 lh-1 p-1 mb-3 ms-3">
+                        <i class="bx bx-plus"></i>
+                    </div></h2>
+
+                <ul class="nav nav-tabs justify-content-center mb-lg-5 mb-4 pb-lg-2">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active">All Topics</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">Create New Campaign</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">View Reports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">Train AI Model</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">Special Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">Technology</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">Processes &amp; Tools</a>
+                    </li>
+                </ul>
+
+                <h2 class="h4
+                           mb-1
+                           pt-lg-2 pb-lg-2 py-1 text-left border-top">Recent Activities Feed<div class="d-inline-block bg-secondary text-primary rounded-circle fs-3 lh-1 p-1 mb-3 ms-3">
+                        <i class="bx bx-slider"></i>
+                    </div><div class="d-inline-block bg-secondary text-primary rounded-circle fs-3 lh-1 p-1 mb-3 ms-3">
+                        <i class="bx bx-sort"></i>
+                    </div><div class="d-inline-block bg-secondary text-primary rounded-circle fs-3 lh-1 p-1 mb-3 ms-3">
+                        <i class="bx bx-filter"></i>
+                    </div><div class="d-inline-block bg-secondary text-primary rounded-circle fs-3 lh-1 p-1 mb-3 ms-3">
+                        <i class="bx bx-bell"></i>
+                    </div></h2>
+
+                <div class="container-fluid py-5">
+
+                    <div class="row">
+                        <div class="col-lg-12">
+
+                            <div class="horizontal-timeline">
+
+                                <ul class="list-inline items">
+                                    <li class="list-inline-item items-list">
+                                        <div class="px-4">
+                                            <div class="event-date badge bg-info">2 June</div>
+                                            <h5 class="pt-2">Event One</h5>
+                                            <p class="text-muted">It will be as simple as occidental in fact it will be Occidental Cambridge
+                                                friend</p>
+                                            <div>
+                                                <a href="#" class="btn btn-primary btn-sm">Read more</a>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="list-inline-item items-list">
+                                        <div class="px-4">
+                                            <div class="event-date badge bg-success">5 June</div>
+                                            <h5 class="pt-2">Event Two</h5>
+                                            <p class="text-muted">Everyone realizes why a new common language one could refuse translators.
+                                            </p>
+                                            <div>
+                                                <a href="#" class="btn btn-primary btn-sm">Read more</a>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="list-inline-item items-list">
+                                        <div class="px-4">
+                                            <div class="event-date badge bg-danger">7 June</div>
+                                            <h5 class="pt-2">Event Three</h5>
+                                            <p class="text-muted">If several languages coalesce the grammar of the resulting simple and
+                                                regular</p>
+                                            <div>
+                                                <a href="#" class="btn btn-primary btn-sm">Read more</a>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="list-inline-item items-list">
+                                        <div class="px-4">
+                                            <div class="event-date badge bg-warning">8 June</div>
+                                            <h5 class="pt-2">Event Four</h5>
+                                            <p class="text-muted">Languages only differ in their pronunciation and their most common words.
+                                            </p>
+                                            <div>
+                                                <a href="#" class="btn btn-primary btn-sm">Read more</a>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+
+
+            </article>
+                <!-- Category header -->
+                <header class="d-flex align-items-center justify-content-between mb-4">
+                    <span class="badge bg-success shadow-success fs-base fw-normal">Bottom Section</span>
+                    <a href="#" class="btn btn-outline-primary ms-4">
+                        See all
+                        <i class="bx bx-right-arrow-alt ms-1 me-n1 fs-lg"></i>
+                    </a>
+                </header>
+                <!-- Category feed -->
+          <div class="row justify-content-center pb-lg-4 pb-xl-5">
+            <div class="col-xl-12 col-lg-9 col-md-10 pb-md-2">
+              <div class="accordion" id="faq">
+
+                <!-- Item -->
+                <div class="accordion-item border-0 rounded-3 shadow-sm mb-3">
+                  <h3 class="accordion-header">
+                    <button class="accordion-button shadow-none rounded-3 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-1" aria-expanded="false" aria-controls="q-1">Analytics Overview</button>
+                      <!-- Success badge -->
+
+                  </h3>
+                  <div class="accordion-collapse collapse" id="q-1" data-bs-parent="#faq">
+                    <div class="accordion-body fs-sm pt-0">
+
+<div class="tab-pane fade show active" id="preview10" role="tabpanel">
+              <dl class="mb-0">
+                <dt>Interactive Mini-Dashboards:</dt>
+                <dd> <ul class="mb-sm-0">
+                                            <li>Include hover-over effects on charts for detailed metric explanations.</li>
+                                            <li>Implement clickable elements in dashboards that lead to more in-depth analytics pages.</li>
+                                          
+                                        </ul></dd>
+                <dt>Customizable Views:<!-- Success badge -->
+<span class="badge bg-success rounded-pill ms-2">New</span></dt>
+                <dd> <ul class="mb-sm-0">
+                                            <li>Allow users to customize which key metrics are displayed in the miniature dashboards.</li>
+                                            <li>Offer different dashboard templates focusing on various aspects like traffic, engagement, or ROI.</li>
+                                          
+                                        </ul></dd>
+               <dt>Real-Time Data Updates</dt>
+                <dd> <ul class="mb-sm-0">
+                                            <li>Ensure that the data in the mini-dashboards is updated in real-time or near real-time for accurate tracking.</li>
+                                         
+                                          
+                                        </ul></dd>
+                   <dt>Visual Highlights:</dt>
+                <dd> <ul class="mb-sm-0">
+                                            <li>Use color coding or visual indicators to highlight significant changes or trends in the data.</li>
+                                         
+                                          
+                                        </ul></dd>
+              </dl>
+            </div>
+
+                   
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Item -->
+                <div class="accordion-item border-0 rounded-3 shadow-sm mb-3">
+                  <h3 class="accordion-header">
+                    <button class="accordion-button shadow-none rounded-3 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-2" aria-expanded="false" aria-controls="q-2">Notifications and Alerts Panel</button>
+                  </h3>
+                  <div class="accordion-collapse collapse" id="q-2" data-bs-parent="#faq">
+                    <div class="accordion-body fs-sm pt-0">
+                     <div class="tab-pane fade show active" id="preview10" role="tabpanel">
+              <dl class="mb-0">
+                <dt>Categorization of Notifications:</dt>
+                <dd> <ul class="mb-sm-0">
+                                            <li>Organize notifications into categories such as 'Urgent', 'Reminders', and 'Updates' for easier navigation.</li>
+                                          
+                                        </ul></dd>
+                <dt>Custom Notification Settings:</dt>
+                <dd> <ul class="mb-sm-0">
+                                            <li>Provide options for users to set preferences for the types of notifications they want to receive.</li>
+                                          
+                                        </ul></dd>
+               <dt>Direct Action Links:</dt>
+                <dd> <ul class="mb-sm-0">
+                                            <li>Include actionable links in notifications, allowing users to address the alert directly from the panel.</li>
+                                         
+                                          
+                                        </ul></dd>
+                   <dt>Notification History:</dt>
+                <dd> <ul class="mb-sm-0">
+                                            <li>Offer access to a log or history of past notifications for reference.</li>
+                                         
+                                          
+                                        </ul></dd>
+              </dl>
+            </div>
+
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Item -->
+                <div class="accordion-item border-0 rounded-3 shadow-sm mb-3">
+                  <h3 class="accordion-header">
+                    <button class="accordion-button shadow-none rounded-3 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q-3" aria-expanded="false" aria-controls="q-3">Resource Center</button>
+                  </h3>
+                  <div class="accordion-collapse collapse" id="q-3" data-bs-parent="#faq">
+                    <div class="accordion-body fs-sm pt-0">
+                           <dl class="mb-0">
+                <dt>Searchable Knowledge Base:</dt>
+                <dd> <ul class="mb-sm-0">
+                                            <li>Implement a search function to help users quickly find specific tutorials or resources.</li>
+                                          
+                                        </ul></dd>
+                <dt>Regularly Updated Content:</dt>
+                <dd> <ul class="mb-sm-0">
+                                            <li>Ensure that the content, especially tutorials and guides, is regularly updated to reflect the latest platform features and best practices.</li>
+                                          
+                                        </ul></dd>
+               <dt>User Guides and Video Tutorials:</dt>
+                <dd> <ul class="mb-sm-0">
+                                            <li>Provide a mix of written guides and video tutorials catering to different learning preferences.</li>
+                                         
+                                          
+                                        </ul></dd>
+                   <dt>Community Forum Link:
+                <dd> <ul class="mb-sm-0">
+                                            <li>Include a link to a community forum or user group where users can share tips and seek advice from peers.</li>
+                                         
+                                          
+                                        </ul></dd>
+              </dl>
+       
+                  </div>
+                </div>
+
+                 </div>
+            </div>
+          </div>
+      
+
+        </section>
+    <section class="container">
+      </section>
+    </main>
+    <!-- Footer -->
+    <footer class="footer bg-dark pt-5 pb-4 pb-lg-5" data-bs-theme="dark">
+        <div class="container pt-lg-4">
+         
+            <p class="nav d-block fs-xs text-center text-md-start pb-2 pb-lg-0 mb-0">
+                <span class="text-light opacity-50"> <!-- Inline list -->
+<ul class="list-inline">
+  <li class="list-inline-item">Lorem ipsum dolor</li>
+  <li class="list-inline-item">Consectetur adipiscing</li>
+  <li class="list-inline-item">Integer molestie</li>
+</ul></span>
+                <a class="nav-link d-inline-block p-0" href="https://www.jfsn.com/" target="_blank" rel="noopener">Brand Brain</a>
+            </p>
+        </div>
+    </footer>
+
+
+    <!-- Back to top button -->
+    <a href="#top" class="btn-scroll-top" data-scroll>
+        <span class="btn-scroll-top-tooltip text-muted fs-sm me-2">Top</span>
+        <i class="btn-scroll-top-icon bx bx-chevron-up"></i>
+    </a>
+
+
+    <!-- Vendor Scripts -->
+    <script src="assets/vendor/jarallax/dist/jarallax.min.js"></script>
+    <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+    <!-- Main Theme Script -->
+    <script src="assets/js/theme.min.js"></script>
+    
+    <!-- Modern UX/UI Enhancements -->
+    <script src="assets/js/modern-enhancements.js"></script>
+</body>
+
+</html>

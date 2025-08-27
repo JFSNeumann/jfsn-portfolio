@@ -1,0 +1,122 @@
+# 🎨 JFSN Portfolio - Professional .gitignore
+
+# ===== NODE MODULES & DEPENDENCIES =====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ===== NEXT.JS BUILD OUTPUTS =====
+jfsn-art-gallery/jfsn-art-gallery/.next/
+jfsn-art-gallery/jfsn-art-gallery/out/
+jfsn-art-gallery/jfsn-art-gallery/build/
+jfsn-art-gallery/jfsn-art-gallery/dist/
+
+# ===== STATIC SITE DEPLOYMENT =====
+deploy/
+deploy-full/
+deploy-minimal/
+deploy-comprehensive/
+deploy-backup/
+
+# ===== DEVELOPMENT & CACHE FILES =====
+.DS_Store
+*.log
+.cache/
+.parcel-cache/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ===== ENVIRONMENT VARIABLES =====
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ===== TEMPORARY FILES =====
+*.tmp
+*.temp
+.tmp/
+.temp/
+
+# ===== BACKUP FILES =====
+*.bak
+*.backup
+*_backup/
+backup-*/
+
+# ===== LARGE MEDIA FILES (OPTIONAL) =====
+# Uncomment if you want to exclude large media files from git
+# jfsn-site/artworks/*.avif
+# jfsn-site/assets/images/*.jpg
+# jfsn-site/assets/images/*.png
+
+# ===== METADATA BACKUPS =====
+# Keep your metadata but exclude large backups
+metadata-chunks/
+!metadata/metadata.json
+!metadata/metadata-minimal.json
+
+# ===== SERVICE WORKER CACHE =====
+sw.js.map
+sw-mobile.js.map
+
+# ===== PERFORMANCE REPORTS =====
+lighthouse-report.json
+performance-report.json
+
+# ===== TEST FILES =====
+test-*/
+test_*/
+*.test.html
+*.test.js
+
+# ===== OLD VERSIONS =====
+old/
+legacy/
+deprecated/
+
+# ===== CLEANUP SCRIPTS =====
+cleanup-*.sh
+fix-*.sh
+start-*.sh
+
+# ===== PYTHON CACHE =====
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# ===== MAC SPECIFIC =====
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+
+# ===== WINDOWS SPECIFIC =====
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ===== LINUX SPECIFIC =====
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ===== KEEP IMPORTANT FILES =====
+!README.md
+!WORKFLOW_README.txt
+!GETTING_STARTED.md
+!package.json
+!package-lock.json
+!.gitignore

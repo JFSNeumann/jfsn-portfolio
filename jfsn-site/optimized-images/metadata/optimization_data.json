@@ -1,0 +1,2852 @@
+{
+  "01": {
+    "original_file": "gallery-built/web50/01.avif",
+    "original_size_bytes": 856532,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/01_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 12664,
+        "compression_ratio": 98.5,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/01_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 40092,
+        "compression_ratio": 95.3,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/01_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 136434,
+        "compression_ratio": 84.1,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/01_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 448752,
+        "compression_ratio": 47.6,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/01_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 1233174,
+        "compression_ratio": -44.0,
+        "format": "WebP"
+      }
+    }
+  },
+  "40": {
+    "original_file": "gallery-built/web50/40.avif",
+    "original_size_bytes": 53667,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/40_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 3764,
+        "compression_ratio": 93.0,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/40_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 8750,
+        "compression_ratio": 83.7,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/40_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 22222,
+        "compression_ratio": 58.6,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/40_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 56980,
+        "compression_ratio": -6.2,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/40_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 140542,
+        "compression_ratio": -161.9,
+        "format": "WebP"
+      }
+    }
+  },
+  "17": {
+    "original_file": "gallery-built/web50/17.avif",
+    "original_size_bytes": 106025,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/17_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 4834,
+        "compression_ratio": 95.4,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/17_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 12382,
+        "compression_ratio": 88.3,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/17_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 30876,
+        "compression_ratio": 70.9,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/17_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 78944,
+        "compression_ratio": 25.5,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/17_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 188934,
+        "compression_ratio": -78.2,
+        "format": "WebP"
+      }
+    }
+  },
+  "37": {
+    "original_file": "gallery-built/web50/37.avif",
+    "original_size_bytes": 230092,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/37_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 4538,
+        "compression_ratio": 98.0,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/37_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 14482,
+        "compression_ratio": 93.7,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/37_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 50882,
+        "compression_ratio": 77.9,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/37_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 196140,
+        "compression_ratio": 14.8,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/37_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 477746,
+        "compression_ratio": -107.6,
+        "format": "WebP"
+      }
+    }
+  },
+  "21": {
+    "original_file": "gallery-built/web50/21.avif",
+    "original_size_bytes": 232808,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/21_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 10176,
+        "compression_ratio": 95.6,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/21_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 25358,
+        "compression_ratio": 89.1,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/21_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 80320,
+        "compression_ratio": 65.5,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/21_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 221444,
+        "compression_ratio": 4.9,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/21_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 452322,
+        "compression_ratio": -94.3,
+        "format": "WebP"
+      }
+    }
+  },
+  "20": {
+    "original_file": "gallery-built/web50/20.avif",
+    "original_size_bytes": 126482,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/20_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 4550,
+        "compression_ratio": 96.4,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/20_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 11708,
+        "compression_ratio": 90.7,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/20_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 31444,
+        "compression_ratio": 75.1,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/20_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 88164,
+        "compression_ratio": 30.3,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/20_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 192440,
+        "compression_ratio": -52.1,
+        "format": "WebP"
+      }
+    }
+  },
+  "36": {
+    "original_file": "gallery-built/web50/36.avif",
+    "original_size_bytes": 129816,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/36_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 5756,
+        "compression_ratio": 95.6,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/36_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 15396,
+        "compression_ratio": 88.1,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/36_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 49622,
+        "compression_ratio": 61.8,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/36_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 136684,
+        "compression_ratio": -5.3,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/36_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 306666,
+        "compression_ratio": -136.2,
+        "format": "WebP"
+      }
+    }
+  },
+  "16": {
+    "original_file": "gallery-built/web50/16.avif",
+    "original_size_bytes": 129704,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/16_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 3818,
+        "compression_ratio": 97.1,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/16_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 9540,
+        "compression_ratio": 92.6,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/16_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 26672,
+        "compression_ratio": 79.4,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/16_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 78024,
+        "compression_ratio": 39.8,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/16_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 220248,
+        "compression_ratio": -69.8,
+        "format": "WebP"
+      }
+    }
+  },
+  "41": {
+    "original_file": "gallery-built/web50/41.avif",
+    "original_size_bytes": 242229,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/41_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 9918,
+        "compression_ratio": 95.9,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/41_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 30462,
+        "compression_ratio": 87.4,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/41_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 93028,
+        "compression_ratio": 61.6,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/41_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 251302,
+        "compression_ratio": -3.7,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/41_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 514334,
+        "compression_ratio": -112.3,
+        "format": "WebP"
+      }
+    }
+  },
+  "31": {
+    "original_file": "gallery-built/web50/31.avif",
+    "original_size_bytes": 607284,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/31_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 12886,
+        "compression_ratio": 97.9,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/31_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 40926,
+        "compression_ratio": 93.3,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/31_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 135764,
+        "compression_ratio": 77.6,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/31_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 431996,
+        "compression_ratio": 28.9,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/31_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 1057954,
+        "compression_ratio": -74.2,
+        "format": "WebP"
+      }
+    }
+  },
+  "27": {
+    "original_file": "gallery-built/web50/27.avif",
+    "original_size_bytes": 100302,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/27_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 4330,
+        "compression_ratio": 95.7,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/27_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 11130,
+        "compression_ratio": 88.9,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/27_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 30496,
+        "compression_ratio": 69.6,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/27_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 82082,
+        "compression_ratio": 18.2,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/27_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 181508,
+        "compression_ratio": -81.0,
+        "format": "WebP"
+      }
+    }
+  },
+  "07": {
+    "original_file": "gallery-built/web50/07.avif",
+    "original_size_bytes": 144304,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/07_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 6062,
+        "compression_ratio": 95.8,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/07_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 17782,
+        "compression_ratio": 87.7,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/07_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 52226,
+        "compression_ratio": 63.8,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/07_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 138944,
+        "compression_ratio": 3.7,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/07_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 274292,
+        "compression_ratio": -90.1,
+        "format": "WebP"
+      }
+    }
+  },
+  "50": {
+    "original_file": "gallery-built/web50/50.avif",
+    "original_size_bytes": 663903,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/50_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 11028,
+        "compression_ratio": 98.3,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/50_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 36730,
+        "compression_ratio": 94.5,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/50_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 120902,
+        "compression_ratio": 81.8,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/50_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 353776,
+        "compression_ratio": 46.7,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/50_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 808316,
+        "compression_ratio": -21.8,
+        "format": "WebP"
+      }
+    }
+  },
+  "46": {
+    "original_file": "gallery-built/web50/46.avif",
+    "original_size_bytes": 391692,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/46_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 9860,
+        "compression_ratio": 97.5,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/46_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 28672,
+        "compression_ratio": 92.7,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/46_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 81900,
+        "compression_ratio": 79.1,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/46_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 225252,
+        "compression_ratio": 42.5,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/46_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 543266,
+        "compression_ratio": -38.7,
+        "format": "WebP"
+      }
+    }
+  },
+  "11": {
+    "original_file": "gallery-built/web50/11.avif",
+    "original_size_bytes": 575522,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/11_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 10704,
+        "compression_ratio": 98.1,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/11_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 35388,
+        "compression_ratio": 93.9,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/11_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 124450,
+        "compression_ratio": 78.4,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/11_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 359658,
+        "compression_ratio": 37.5,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/11_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 780488,
+        "compression_ratio": -35.6,
+        "format": "WebP"
+      }
+    }
+  },
+  "10": {
+    "original_file": "gallery-built/web50/10.avif",
+    "original_size_bytes": 366240,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/10_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 6514,
+        "compression_ratio": 98.2,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/10_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 17442,
+        "compression_ratio": 95.2,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/10_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 50544,
+        "compression_ratio": 86.2,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/10_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 137566,
+        "compression_ratio": 62.4,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/10_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 262836,
+        "compression_ratio": 28.2,
+        "format": "WebP"
+      }
+    }
+  },
+  "47": {
+    "original_file": "gallery-built/web50/47.avif",
+    "original_size_bytes": 312970,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/47_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 8200,
+        "compression_ratio": 97.4,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/47_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 25302,
+        "compression_ratio": 91.9,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/47_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 73434,
+        "compression_ratio": 76.5,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/47_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 192320,
+        "compression_ratio": 38.6,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/47_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 454748,
+        "compression_ratio": -45.3,
+        "format": "WebP"
+      }
+    }
+  },
+  "06": {
+    "original_file": "gallery-built/web50/06.avif",
+    "original_size_bytes": 295939,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/06_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 7258,
+        "compression_ratio": 97.5,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/06_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 23642,
+        "compression_ratio": 92.0,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/06_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 80356,
+        "compression_ratio": 72.8,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/06_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 237942,
+        "compression_ratio": 19.6,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/06_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 447616,
+        "compression_ratio": -51.3,
+        "format": "WebP"
+      }
+    }
+  },
+  "26": {
+    "original_file": "gallery-built/web50/26.avif",
+    "original_size_bytes": 643914,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/26_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 13740,
+        "compression_ratio": 97.9,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/26_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 38046,
+        "compression_ratio": 94.1,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/26_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 121884,
+        "compression_ratio": 81.1,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/26_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 396606,
+        "compression_ratio": 38.4,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/26_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 873194,
+        "compression_ratio": -35.6,
+        "format": "WebP"
+      }
+    }
+  },
+  "30": {
+    "original_file": "gallery-built/web50/30.avif",
+    "original_size_bytes": 321432,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/30_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 9936,
+        "compression_ratio": 96.9,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/30_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 27330,
+        "compression_ratio": 91.5,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/30_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 78996,
+        "compression_ratio": 75.4,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/30_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 209498,
+        "compression_ratio": 34.8,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/30_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 452898,
+        "compression_ratio": -40.9,
+        "format": "WebP"
+      }
+    }
+  },
+  "25": {
+    "original_file": "gallery-built/web50/25.avif",
+    "original_size_bytes": 761932,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/25_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 12650,
+        "compression_ratio": 98.3,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/25_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 38662,
+        "compression_ratio": 94.9,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/25_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 117560,
+        "compression_ratio": 84.6,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/25_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 359242,
+        "compression_ratio": 52.9,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/25_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 905794,
+        "compression_ratio": -18.9,
+        "format": "WebP"
+      }
+    }
+  },
+  "33": {
+    "original_file": "gallery-built/web50/33.avif",
+    "original_size_bytes": 521560,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/33_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 14014,
+        "compression_ratio": 97.3,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/33_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 45418,
+        "compression_ratio": 91.3,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/33_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 148084,
+        "compression_ratio": 71.6,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/33_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 342946,
+        "compression_ratio": 34.2,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/33_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 697842,
+        "compression_ratio": -33.8,
+        "format": "WebP"
+      }
+    }
+  },
+  "48": {
+    "original_file": "gallery-built/web50/48.avif",
+    "original_size_bytes": 305361,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/48_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 14436,
+        "compression_ratio": 95.3,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/48_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 34534,
+        "compression_ratio": 88.7,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/48_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 85840,
+        "compression_ratio": 71.9,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/48_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 214186,
+        "compression_ratio": 29.9,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/48_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 466454,
+        "compression_ratio": -52.8,
+        "format": "WebP"
+      }
+    }
+  },
+  "09": {
+    "original_file": "gallery-built/web50/09.avif",
+    "original_size_bytes": 432669,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/09_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 13112,
+        "compression_ratio": 97.0,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/09_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 38498,
+        "compression_ratio": 91.1,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/09_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 109862,
+        "compression_ratio": 74.6,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/09_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 260210,
+        "compression_ratio": 39.9,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/09_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 538128,
+        "compression_ratio": -24.4,
+        "format": "WebP"
+      }
+    }
+  },
+  "29": {
+    "original_file": "gallery-built/web50/29.avif",
+    "original_size_bytes": 24923,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/29_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 6112,
+        "compression_ratio": 75.5,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/29_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 15068,
+        "compression_ratio": 39.5,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/29_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 38962,
+        "compression_ratio": -56.3,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/29_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 75440,
+        "compression_ratio": -202.7,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/29_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 168156,
+        "compression_ratio": -574.7,
+        "format": "WebP"
+      }
+    }
+  },
+  "13": {
+    "original_file": "gallery-built/web50/13.avif",
+    "original_size_bytes": 747446,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/13_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 10520,
+        "compression_ratio": 98.6,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/13_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 34124,
+        "compression_ratio": 95.4,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/13_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 114180,
+        "compression_ratio": 84.7,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/13_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 351240,
+        "compression_ratio": 53.0,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/13_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 780938,
+        "compression_ratio": -4.5,
+        "format": "WebP"
+      }
+    }
+  },
+  "44": {
+    "original_file": "gallery-built/web50/44.avif",
+    "original_size_bytes": 1103563,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/44_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 12490,
+        "compression_ratio": 98.9,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/44_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 45878,
+        "compression_ratio": 95.8,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/44_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 167580,
+        "compression_ratio": 84.8,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/44_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 571832,
+        "compression_ratio": 48.2,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/44_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 1348826,
+        "compression_ratio": -22.2,
+        "format": "WebP"
+      }
+    }
+  },
+  "05": {
+    "original_file": "gallery-built/web50/05.avif",
+    "original_size_bytes": 145771,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/05_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 6328,
+        "compression_ratio": 95.7,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/05_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 15796,
+        "compression_ratio": 89.2,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/05_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 43770,
+        "compression_ratio": 70.0,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/05_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 126688,
+        "compression_ratio": 13.1,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/05_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 278300,
+        "compression_ratio": -90.9,
+        "format": "WebP"
+      }
+    }
+  },
+  "04": {
+    "original_file": "gallery-built/web50/04.avif",
+    "original_size_bytes": 164343,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/04_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 5614,
+        "compression_ratio": 96.6,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/04_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 14984,
+        "compression_ratio": 90.9,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/04_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 39808,
+        "compression_ratio": 75.8,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/04_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 104128,
+        "compression_ratio": 36.6,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/04_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 241492,
+        "compression_ratio": -46.9,
+        "format": "WebP"
+      }
+    }
+  },
+  "45": {
+    "original_file": "gallery-built/web50/45.avif",
+    "original_size_bytes": 347480,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/45_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 6066,
+        "compression_ratio": 98.3,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/45_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 17290,
+        "compression_ratio": 95.0,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/45_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 51762,
+        "compression_ratio": 85.1,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/45_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 159466,
+        "compression_ratio": 54.1,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/45_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 438518,
+        "compression_ratio": -26.2,
+        "format": "WebP"
+      }
+    }
+  },
+  "12": {
+    "original_file": "gallery-built/web50/12.avif",
+    "original_size_bytes": 432669,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/12_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 13112,
+        "compression_ratio": 97.0,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/12_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 38498,
+        "compression_ratio": 91.1,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/12_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 109862,
+        "compression_ratio": 74.6,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/12_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 260210,
+        "compression_ratio": 39.9,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/12_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 538128,
+        "compression_ratio": -24.4,
+        "format": "WebP"
+      }
+    }
+  },
+  "28": {
+    "original_file": "gallery-built/web50/28.avif",
+    "original_size_bytes": 343387,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/28_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 10704,
+        "compression_ratio": 96.9,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/28_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 30780,
+        "compression_ratio": 91.0,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/28_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 91112,
+        "compression_ratio": 73.5,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/28_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 248368,
+        "compression_ratio": 27.7,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/28_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 541090,
+        "compression_ratio": -57.6,
+        "format": "WebP"
+      }
+    }
+  },
+  "08": {
+    "original_file": "gallery-built/web50/08.avif",
+    "original_size_bytes": 161895,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/08_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 3650,
+        "compression_ratio": 97.7,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/08_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 8248,
+        "compression_ratio": 94.9,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/08_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 23788,
+        "compression_ratio": 85.3,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/08_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 84324,
+        "compression_ratio": 47.9,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/08_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 260022,
+        "compression_ratio": -60.6,
+        "format": "WebP"
+      }
+    }
+  },
+  "49": {
+    "original_file": "gallery-built/web50/49.avif",
+    "original_size_bytes": 589399,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/49_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 11836,
+        "compression_ratio": 98.0,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/49_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 35490,
+        "compression_ratio": 94.0,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/49_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 116584,
+        "compression_ratio": 80.2,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/49_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 345694,
+        "compression_ratio": 41.3,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/49_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 733358,
+        "compression_ratio": -24.4,
+        "format": "WebP"
+      }
+    }
+  },
+  "32": {
+    "original_file": "gallery-built/web50/32.avif",
+    "original_size_bytes": 211752,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/32_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 6674,
+        "compression_ratio": 96.8,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/32_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 17696,
+        "compression_ratio": 91.6,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/32_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 50318,
+        "compression_ratio": 76.2,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/32_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 143832,
+        "compression_ratio": 32.1,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/32_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 287734,
+        "compression_ratio": -35.9,
+        "format": "WebP"
+      }
+    }
+  },
+  "24": {
+    "original_file": "gallery-built/web50/24.avif",
+    "original_size_bytes": 44188,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/24_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 3292,
+        "compression_ratio": 92.6,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/24_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 7090,
+        "compression_ratio": 84.0,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/24_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 16570,
+        "compression_ratio": 62.5,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/24_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 42532,
+        "compression_ratio": 3.7,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/24_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 92638,
+        "compression_ratio": -109.6,
+        "format": "WebP"
+      }
+    }
+  },
+  "39": {
+    "original_file": "gallery-built/web50/39.avif",
+    "original_size_bytes": 395904,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/39_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 10298,
+        "compression_ratio": 97.4,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/39_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 31768,
+        "compression_ratio": 92.0,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/39_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 110810,
+        "compression_ratio": 72.0,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/39_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 343904,
+        "compression_ratio": 13.1,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/39_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 819364,
+        "compression_ratio": -107.0,
+        "format": "WebP"
+      }
+    }
+  },
+  "15": {
+    "original_file": "gallery-built/web50/15.avif",
+    "original_size_bytes": 320165,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/15_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 8856,
+        "compression_ratio": 97.2,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/15_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 30640,
+        "compression_ratio": 90.4,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/15_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 108772,
+        "compression_ratio": 66.0,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/15_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 322508,
+        "compression_ratio": -0.7,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/15_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 643254,
+        "compression_ratio": -100.9,
+        "format": "WebP"
+      }
+    }
+  },
+  "42": {
+    "original_file": "gallery-built/web50/42.avif",
+    "original_size_bytes": 158185,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/42_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 6060,
+        "compression_ratio": 96.2,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/42_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 18122,
+        "compression_ratio": 88.5,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/42_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 54310,
+        "compression_ratio": 65.7,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/42_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 145636,
+        "compression_ratio": 7.9,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/42_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 282996,
+        "compression_ratio": -78.9,
+        "format": "WebP"
+      }
+    }
+  },
+  "03": {
+    "original_file": "gallery-built/web50/03.avif",
+    "original_size_bytes": 275723,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/03_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 6400,
+        "compression_ratio": 97.7,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/03_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 22346,
+        "compression_ratio": 91.9,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/03_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 72630,
+        "compression_ratio": 73.7,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/03_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 199732,
+        "compression_ratio": 27.6,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/03_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 441678,
+        "compression_ratio": -60.2,
+        "format": "WebP"
+      }
+    }
+  },
+  "23": {
+    "original_file": "gallery-built/web50/23.avif",
+    "original_size_bytes": 346396,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/23_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 7042,
+        "compression_ratio": 98.0,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/23_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 22322,
+        "compression_ratio": 93.6,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/23_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 75556,
+        "compression_ratio": 78.2,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/23_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 210684,
+        "compression_ratio": 39.2,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/23_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 405680,
+        "compression_ratio": -17.1,
+        "format": "WebP"
+      }
+    }
+  },
+  "35": {
+    "original_file": "gallery-built/web50/35.avif",
+    "original_size_bytes": 151451,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/35_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 8978,
+        "compression_ratio": 94.1,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/35_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 25478,
+        "compression_ratio": 83.2,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/35_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 64410,
+        "compression_ratio": 57.5,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/35_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 148324,
+        "compression_ratio": 2.1,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/35_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 321828,
+        "compression_ratio": -112.5,
+        "format": "WebP"
+      }
+    }
+  },
+  "19": {
+    "original_file": "gallery-built/web50/19.avif",
+    "original_size_bytes": 545908,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/19_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 11778,
+        "compression_ratio": 97.8,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/19_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 37016,
+        "compression_ratio": 93.2,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/19_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 105316,
+        "compression_ratio": 80.7,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/19_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 289220,
+        "compression_ratio": 47.0,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/19_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 774306,
+        "compression_ratio": -41.8,
+        "format": "WebP"
+      }
+    }
+  },
+  "18": {
+    "original_file": "gallery-built/web50/18.avif",
+    "original_size_bytes": 54387,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/18_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 3096,
+        "compression_ratio": 94.3,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/18_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 7384,
+        "compression_ratio": 86.4,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/18_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 19754,
+        "compression_ratio": 63.7,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/18_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 52384,
+        "compression_ratio": 3.7,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/18_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 117802,
+        "compression_ratio": -116.6,
+        "format": "WebP"
+      }
+    }
+  },
+  "34": {
+    "original_file": "gallery-built/web50/34.avif",
+    "original_size_bytes": 133176,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/34_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 6086,
+        "compression_ratio": 95.4,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/34_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 14406,
+        "compression_ratio": 89.2,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/34_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 35480,
+        "compression_ratio": 73.4,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/34_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 93620,
+        "compression_ratio": 29.7,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/34_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 199422,
+        "compression_ratio": -49.7,
+        "format": "WebP"
+      }
+    }
+  },
+  "22": {
+    "original_file": "gallery-built/web50/22.avif",
+    "original_size_bytes": 539003,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/22_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 8892,
+        "compression_ratio": 98.4,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/22_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 27390,
+        "compression_ratio": 94.9,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/22_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 87364,
+        "compression_ratio": 83.8,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/22_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 267964,
+        "compression_ratio": 50.3,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/22_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 692938,
+        "compression_ratio": -28.6,
+        "format": "WebP"
+      }
+    }
+  },
+  "02": {
+    "original_file": "gallery-built/web50/02.avif",
+    "original_size_bytes": 446600,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/02_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 9160,
+        "compression_ratio": 97.9,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/02_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 28530,
+        "compression_ratio": 93.6,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/02_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 85740,
+        "compression_ratio": 80.8,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/02_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 248206,
+        "compression_ratio": 44.4,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/02_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 621786,
+        "compression_ratio": -39.2,
+        "format": "WebP"
+      }
+    }
+  },
+  "43": {
+    "original_file": "gallery-built/web50/43.avif",
+    "original_size_bytes": 111902,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/43_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 7072,
+        "compression_ratio": 93.7,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/43_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 20894,
+        "compression_ratio": 81.3,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/43_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 62234,
+        "compression_ratio": 44.4,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/43_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 148924,
+        "compression_ratio": -33.1,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/43_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 316050,
+        "compression_ratio": -182.4,
+        "format": "WebP"
+      }
+    }
+  },
+  "14": {
+    "original_file": "gallery-built/web50/14.avif",
+    "original_size_bytes": 265811,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/14_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 10406,
+        "compression_ratio": 96.1,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/14_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 25168,
+        "compression_ratio": 90.5,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/14_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 73860,
+        "compression_ratio": 72.2,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/14_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 216314,
+        "compression_ratio": 18.6,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/14_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 451188,
+        "compression_ratio": -69.7,
+        "format": "WebP"
+      }
+    }
+  },
+  "38": {
+    "original_file": "gallery-built/web50/38.avif",
+    "original_size_bytes": 290741,
+    "original_format": "AVIF",
+    "optimized_versions": {
+      "thumbnail": {
+        "file": "optimized-images/thumbnail/webp/38_thumbnail.webp",
+        "dimensions": [
+          150,
+          150
+        ],
+        "size_bytes": 5260,
+        "compression_ratio": 98.2,
+        "format": "WebP"
+      },
+      "small": {
+        "file": "optimized-images/small/webp/38_small.webp",
+        "dimensions": [
+          300,
+          300
+        ],
+        "size_bytes": 14012,
+        "compression_ratio": 95.2,
+        "format": "WebP"
+      },
+      "medium": {
+        "file": "optimized-images/medium/webp/38_medium.webp",
+        "dimensions": [
+          600,
+          600
+        ],
+        "size_bytes": 43712,
+        "compression_ratio": 85.0,
+        "format": "WebP"
+      },
+      "large": {
+        "file": "optimized-images/large/webp/38_large.webp",
+        "dimensions": [
+          1200,
+          1200
+        ],
+        "size_bytes": 184782,
+        "compression_ratio": 36.4,
+        "format": "WebP"
+      },
+      "xlarge": {
+        "file": "optimized-images/xlarge/webp/38_xlarge.webp",
+        "dimensions": [
+          2400,
+          2400
+        ],
+        "size_bytes": 557446,
+        "compression_ratio": -91.7,
+        "format": "WebP"
+      }
+    }
+  }
+}

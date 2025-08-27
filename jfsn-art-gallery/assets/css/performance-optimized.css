@@ -1,0 +1,171 @@
+/* Performance Optimized CSS - Removes unused styles */
+
+/* Remove unused CSS variables */
+:root {
+  --bs-primary: #6366f1;
+  --bs-secondary: #9397ad;
+  --bs-success: #22c55e;
+  --bs-info: #06b6d4;
+  --bs-warning: #f59e0b;
+  --bs-danger: #ef4444;
+  --bs-light: #f8f9fa;
+  --bs-dark: #212529;
+  --si-body-font-family: "Manrope", sans-serif;
+  --si-body-color: #565973;
+  --si-body-bg: #fff;
+  --si-heading-color: #0b0f19;
+  --si-border-color: #e2e5f1;
+  --si-border-radius: 0.375rem;
+  --si-box-shadow: 0 0.275rem 1.25rem rgba(11, 15, 25, 0.05);
+}
+
+/* Essential layout only */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--si-body-font-family);
+  line-height: 1.6;
+  color: var(--si-body-color);
+  background-color: var(--si-body-bg);
+}
+
+/* Critical hero section */
+.hero-section {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.hero-slide.active {
+  opacity: 1;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-content {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  text-align: center !important;
+  color: #fff !important;
+  z-index: 2 !important;
+  max-width: 800px !important;
+  width: 90% !important;
+  padding: 2rem !important;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-description {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Essential button styles */
+.btn {
+  display: inline-block;
+  padding: 0.625rem 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--si-border-radius);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-lg {
+  padding: 0.785rem 2rem;
+  font-size: 1rem;
+}
+
+.btn-warning {
+  background-color: var(--bs-warning);
+  color: #000;
+}
+
+.btn-warning:hover {
+  background-color: #f59e0b;
+  transform: translateY(-2px);
+}
+
+/* Loading states */
+.page-loading {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 9999;
+  transition: all 0.4s 0.2s ease-in-out;
+}
+
+.page-loading.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Essential gallery styles */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--si-border-radius);
+  box-shadow: var(--si-box-shadow);
+}
+
+.artwork-image {
+  width: 100%;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.artwork-image.loaded {
+  opacity: 1;
+}
+
+
+
+/* Dark mode support */
+[data-bs-theme="dark"] {
+  --si-body-color: rgba(255, 255, 255, 0.7);
+  --si-body-bg: #0b0f19;
+  --si-heading-color: #fff;
+  --si-border-color: rgba(255, 255, 255, 0.14);
+}
+
+[data-bs-theme="dark"] .page-loading {
+  background-color: #0b0f19;
+} 

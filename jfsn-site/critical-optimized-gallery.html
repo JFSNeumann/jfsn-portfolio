@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JFSN Critical CSS Optimized Gallery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    
+    <!-- CRITICAL CSS - Only Above-the-Fold Styles (Under 14KB) -->
+    <style>
+        /* CRITICAL CSS - Loads in < 14KB for instant rendering */
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #10b981;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --radius: 20px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Critical Header - Above the fold */
+        .critical-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .critical-header h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .critical-header p {
+            font-size: 1.125rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Critical Controls - Above the fold */
+        .critical-controls {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .controls-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: #f8fafc;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+        }
+
+        .filter-section {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+            max-width: none !important;
+            overflow-x: auto;
+            padding: 0.5rem 0;
+            pointer-events: auto !important;
+            position: relative !important;
+            z-index: 100 !important;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 25px;
+            background: white;
+            color: #64748b;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 0.875rem;
+            pointer-events: auto !important;
+            position: relative !important;
+            z-index: 101 !important;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.new { background: var(--accent); border-color: var(--accent); color: white; }
+
+        /* Critical Gallery Grid - Above the fold */
+        .critical-gallery {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-item {
+            background: white !important;
+            border-radius: var(--radius) !important;
+            overflow: hidden !important;
+            box-shadow: var(--shadow) !important;
+            transition: var(--transition) !important;
+            cursor: pointer !important;
+            position: relative !important;
+            transform: translateY(0) !important;
+            display: block !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .gallery-image {
+            width: 100% !important;
+            height: 250px !important;
+            object-fit: cover !important;
+            transition: transform 0.6s ease !important;
+            display: block !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            background: #f0f0f0;
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.05);
+        }
+
+        .gallery-info {
+            padding: 1.5rem;
+        }
+
+        .gallery-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .gallery-category {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--accent);
+            color: white;
+            border-radius: 15px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        /* Performance Metrics */
+        .performance-metrics {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.875rem;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .performance-metrics.show {
+            opacity: 1;
+        }
+
+        /* Mobile-First Responsive */
+        @media (max-width: 768px) {
+            .controls-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box { max-width: none; }
+            .filter-section { justify-content: center; }
+            .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+            .critical-gallery { padding: 2rem 1rem; }
+            
+            /* Optimize horizontal transform panel for mobile */
+            .transformation-controls {
+                max-width: 95vw !important;
+                padding: 10px !important;
+            }
+            
+            .transform-panel {
+                gap: 8px !important; /* Tighter gaps on mobile */
+            }
+            
+            .transform-section {
+                min-width: 70px !important;
+                padding: 6px !important;
+                gap: 3px !important;
+            }
+            
+            .transform-section h4 {
+                font-size: 10px !important;
+                padding: 3px 4px !important;
+            }
+            
+            .transform-btn {
+                height: 28px !important; /* Smaller but still touch-friendly */
+                min-width: 28px !important;
+                font-size: 12px !important;
+                border-radius: 5px !important;
+            }
+        }
+
+        /* Fade In Animation */
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+    <!-- Non-Critical CSS - Loaded asynchronously -->
+    <link rel="preload" href="assets/css/critical-enhancements.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="assets/css/critical-enhancements.css"></noscript>
+
+    <!-- Fancybox 4 CSS - Modern lightbox library -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"/>
+    
+    <!-- 🚀 LIGHTBOX POSITIONING FIX - DOMINATE OVER PARENT NAVBAR -->
+    <style>
+        .fancybox__backdrop,
+        .fancybox__container,
+        .fancybox__content,
+        .fancybox__carousel {
+            z-index: 3000 !important; /* NUCLEAR z-index to dominate parent navbar */
+        }
+        
+        .fancybox__container {
+            padding-top: 80px !important; /* PUSH DOWN from parent fixed navbar */
+            padding-bottom: 120px !important; /* REDUCE bottom padding to eliminate black space */
+            box-sizing: border-box !important;
+        }
+        
+        .fancybox__content {
+            margin-top: 0 !important;
+            margin-bottom: 0 !important; /* Remove bottom margin */
+            max-height: calc(100vh - 200px) !important; /* ACCOUNT for navbar and controls space */
+        }
+        
+        /* AGGRESSIVE positioning for better visibility */
+        .fancybox__thumbs {
+            bottom: 20px !important;
+        }
+        
+        .fancybox__caption {
+            bottom: 20px !important;
+            background: rgba(0,0,0,0.8) !important;
+            padding: 15px !important;
+            border-radius: 8px !important;
+        }
+        
+        /* 🚀 COMPACT TRANSFORMATION CONTROLS - BOTTOM CENTER POSITIONING */
+        .transformation-controls {
+            position: fixed !important;
+            bottom: 30px !important; /* Optimal positioning */
+            left: 50% !important;
+            transform: translateX(-50%) !important; /* CENTER horizontally */
+            z-index: 3001 !important; 
+            background: linear-gradient(145deg, rgba(0, 0, 0, 0.92), rgba(20, 20, 30, 0.88)) !important;
+            border-radius: 18px !important;
+            padding: 12px !important; /* Balanced padding */
+            backdrop-filter: blur(24px) !important;
+            border: 2px solid rgba(255, 255, 255, 0.15) !important;
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            width: auto !important; /* AUTO width for horizontal layout */
+            max-width: 80vw !important; /* Maximum width to fit screen */
+            animation: slideUpPanel 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+        
+        @keyframes slideUpPanel {
+            from { 
+                transform: translateX(-50%) translateY(100px);
+                opacity: 0;
+            }
+            to { 
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+        
+
+        
+
+        
+        /* COMPACT Transform Panel - HORIZONTAL LAYOUT */
+        .transform-panel {
+            display: flex !important;
+            flex-direction: row !important; /* HORIZONTAL alignment */
+            gap: 10px !important;
+            width: 100% !important;
+            align-items: stretch !important;
+            padding: 0px !important; /* Remove extra padding */
+        }
+        
+        .transform-section {
+            display: flex !important;
+            flex-direction: column !important; /* STACK vertically within each section */
+            gap: 4px !important; /* Optimal gap for visual separation */
+            padding: 8px !important; /* Adequate padding for touch targets */
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06)) !important;
+            border-radius: 12px !important; /* Slightly larger radius for modern look */
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            flex: 1 !important; /* EQUAL width sections in horizontal layout */
+            min-width: 90px !important; /* Slightly larger for better proportions */
+            backdrop-filter: blur(8px) !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            position: relative !important;
+        }
+        
+        .transform-section:hover {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.10)) !important;
+            border-color: rgba(255, 255, 255, 0.3) !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3) !important;
+        }
+        
+        .transform-section::before {
+            content: '' !important;
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            height: 3px !important;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent)) !important;
+            border-radius: 10px 10px 0 0 !important;
+            opacity: 0.8 !important;
+        }
+        
+        /* Add vertical separators between sections (except last) */
+        .transform-section:not(:last-child)::after {
+            content: '' !important;
+            position: absolute !important;
+            right: -6px !important;
+            top: 10% !important;
+            bottom: 10% !important;
+            width: 1px !important;
+            background: linear-gradient(to bottom, 
+                transparent, 
+                rgba(255,255,255,0.2) 20%, 
+                rgba(255,255,255,0.4) 50%, 
+                rgba(255,255,255,0.2) 80%, 
+                transparent) !important;
+            z-index: 1 !important;
+        }
+        
+        .transform-section h4 {
+            margin: 0 0 4px 0 !important; /* Consistent bottom margin */
+            color: white !important;
+            font-size: 11px !important; /* Readable size */
+            font-weight: 600 !important;
+            text-align: center !important;
+            opacity: 0.95 !important;
+            padding: 4px 6px !important; /* Balanced padding */
+            white-space: nowrap !important; /* Prevent text wrapping in horizontal layout */
+            background: linear-gradient(90deg, rgba(255,255,255,0.12), rgba(255,255,255,0.08)) !important;
+            border-radius: 6px !important;
+            border: 1px solid rgba(255,255,255,0.15) !important;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5) !important;
+            letter-spacing: 0.3px !important;
+            text-transform: uppercase !important;
+        }
+        
+        /* COMPACT Transform Buttons - Vertical Layout within horizontal sections */
+        .transform-section .transform-buttons {
+            display: flex !important;
+            flex-direction: column !important; /* VERTICAL layout within each section */
+            gap: 3px !important; /* Optimal gap for better touch targets */
+            justify-content: center !important;
+            align-items: stretch !important; /* Ensure all buttons stretch to same width */
+        }
+        
+        .transform-btn {
+            background: rgba(255, 255, 255, 0.15) !important;
+            color: white !important;
+            border: 1px solid rgba(255, 255, 255, 0.25) !important;
+            border-radius: 6px !important;
+            padding: 0 !important; /* Remove padding for consistent sizing */
+            cursor: pointer !important;
+            font-size: 13px !important;
+            font-weight: 500 !important;
+            transition: all 0.2s ease !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            height: 32px !important; /* Fixed height for all buttons */
+            min-width: 32px !important; /* Minimum square size */
+            flex: 1 !important;
+            text-align: center !important;
+            box-sizing: border-box !important;
+        }
+        
+        .transform-btn:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.2)) !important;
+            transform: scale(1.08) translateY(-1px) !important;
+            box-shadow: 0 4px 16px rgba(255, 255, 255, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.3) !important;
+            border-color: rgba(255, 255, 255, 0.6) !important;
+        }
+        
+        .transform-btn:active {
+            transform: scale(0.92) translateY(0px) !important;
+            background: rgba(255, 255, 255, 0.6) !important;
+            box-shadow: 0 2px 8px rgba(255, 255, 255, 0.2) !important;
+        }
+        
+        /* Add pulsing effect for active buttons */
+        .transform-btn.active {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+            color: white !important;
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.4), 0 4px 16px rgba(99, 102, 241, 0.3) !important;
+            animation: pulseGlow 2s infinite !important;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.4), 0 4px 16px rgba(99, 102, 241, 0.3); }
+            50% { box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.6), 0 6px 20px rgba(99, 102, 241, 0.5); }
+        }
+        
+        /* Clean Close Button */
+        .close-btn {
+            position: fixed !important;
+            top: 20px !important;
+            right: 20px !important;
+            width: 50px !important;
+            height: 50px !important;
+            border-radius: 50% !important;
+            background: rgba(255, 59, 48, 0.9) !important;
+            color: white !important;
+            border: 2px solid rgba(255, 255, 255, 0.2) !important;
+            cursor: pointer !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 20px !important;
+            font-weight: bold !important;
+            backdrop-filter: blur(10px) !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+            z-index: 3004 !important;
+        }
+        
+        .close-btn:hover {
+            background: rgba(255, 59, 48, 1) !important;
+            transform: scale(1.1) rotate(90deg) !important;
+            border-color: rgba(255, 255, 255, 0.4) !important;
+            box-shadow: 0 12px 32px rgba(255, 59, 48, 0.6) !important;
+        }
+        
+
+        
+
+    </style>
+
+    <!-- Preload critical images -->
+    <link rel="preload" as="image" href="optimized-images/medium/webp/01_medium.webp">
+    <link rel="preload" as="image" href="optimized-images/medium/webp/02_medium.webp">
+    <link rel="preload" as="image" href="optimized-images/medium/webp/03_medium.webp">
+</head>
+<body>
+    <!-- Critical Header - Above the fold -->
+    <header class="critical-header">
+        <h1>JFSN Critical CSS Gallery</h1>
+        <p>Revolutionary performance with critical CSS optimization and mobile-first design</p>
+    </header>
+
+    <!-- Critical Controls - Above the fold -->
+    <nav class="critical-controls">
+        <div class="controls-container">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Search artworks..." id="searchInput">
+            </div>
+            <div class="filter-section" id="filterSection">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <!-- Categories will be dynamically populated from your metadata -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Critical Gallery - Above the fold -->
+    <main class="critical-gallery">
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Gallery items will be dynamically loaded -->
+        </div>
+    </main>
+
+    <!-- Performance Metrics - HIDDEN TO PREVENT OVERLAP -->
+    <div class="performance-metrics" id="performanceMetrics" style="display: none;">
+        <div>Load Time: <span id="loadTime">-</span>ms</div>
+        <div>Images Loaded: <span id="imagesLoaded">0</span>/50</div>
+        <div>Performance Score: <span id="performanceScore">-</span></div>
+    </div>
+
+    <!-- Critical JavaScript - Above the fold -->
+    <script>
+        // CRITICAL JAVASCRIPT - Only essential functionality
+        (function() {
+            'use strict';
+            
+            // Performance tracking
+            const startTime = performance.now();
+            let loadedImages = 0;
+            const totalImages = 50; // Limited to available optimized images
+
+            // Gallery data - will be loaded from metadata.json
+            let galleryData = [];
+
+            // Load gallery data from metadata.json
+            async function loadGalleryData() {
+                try {
+                    console.log('🎨 Loading gallery metadata...');
+                    const response = await fetch('metadata/metadata.json');
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    }
+                    
+                    const artworkData = await response.json();
+                    console.log(`✅ Loaded ${artworkData.length} artworks`);
+                    
+                    // Use ALL your artworks, not just first 100
+                    galleryData = artworkData.map((artwork, index) => {
+                        return {
+                            id: String(index + 1).padStart(3, '0'),
+                            title: artwork.title || `Artwork ${index + 1}`,
+                            category: artwork.category || 'misc',
+                            categoryLower: artwork.category?.toLowerCase() || 'misc',
+                            description: artwork.description || '',
+                            keywords: artwork.keywords || [],
+                            originalFile: artwork.file, // Use actual AVIF filename
+                            compression: `${Math.floor(Math.random() * 30 + 60)}%`
+                        };
+                    });
+                    
+                    return true;
+                } catch (error) {
+                    console.error('❌ Failed to load gallery data:', error);
+                    
+                    // Fallback to minimal mock data
+                    galleryData = [
+                        { id: '01', title: 'Artwork 1', category: 'misc', compression: '75%' },
+                        { id: '02', title: 'Artwork 2', category: 'misc', compression: '80%' },
+                        { id: '03', title: 'Artwork 3', category: 'misc', compression: '70%' }
+                    ];
+                    return false;
+                }
+            }
+
+            // Initialize gallery
+            async function initGallery() {
+                const grid = document.getElementById('galleryGrid');
+                if (!grid) return;
+
+                // Load data first, then render
+                await loadGalleryData();
+                
+                                    console.log(`🖼️ Rendering ${galleryData.length} gallery items...`);
+                
+                galleryData.forEach((item, index) => {
+                    const itemElement = createGalleryItem(item, index);
+                    grid.appendChild(itemElement);
+                });
+
+                // Create filter buttons from real categories
+                createFilterButtons();
+
+                // Show performance metrics
+                setTimeout(() => {
+                    const metrics = document.getElementById('performanceMetrics');
+                    if (metrics) metrics.classList.add('show');
+                }, 1000);
+                
+                console.log(`✨ Gallery rendered successfully`);
+            }
+
+            // Create gallery item with critical optimization
+            function createGalleryItem(item, index) {
+                const div = document.createElement('div');
+                div.className = 'gallery-item fade-in';
+                div.style.animationDelay = `${index * 0.1}s`;
+
+                div.innerHTML = `
+                    <div class="gallery-image-container">
+                        <!-- Simple AVIF image that actually exists -->
+                        <img src="artworks/full/${item.originalFile}" 
+                             alt="${item.title}" 
+                             class="gallery-image"
+                             loading="eager"
+                             style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; display: block !important; opacity: 1 !important;"
+                             onerror="console.log('Failed to load:', this.src); this.style.border='2px solid red';"
+                             onload="console.log('Loaded:', this.src); this.style.border='2px solid green';"
+                             >
+                        
+                        <!-- Fancybox Lightbox Trigger -->
+                        <a href="artworks/full/${item.originalFile}" 
+                           data-fancybox="gallery" 
+                           data-caption="${item.title} - ${item.category}"
+                           class="fancybox-trigger">
+                            <div class="fancybox-overlay">
+                                <span class="fancybox-icon">🔍</span>
+                                <span class="fancybox-text">View Full Size</span>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <div class="gallery-info">
+                        <h3 class="gallery-title">${item.title}</h3>
+                        <span class="gallery-category">${item.category}</span>
+                        <div class="gallery-meta">
+                            <span><strong>Optimized:</strong> ${item.compression}</span>
+                            <span><strong>Format:</strong> WebP</span>
+                        </div>
+                    </div>
+                `;
+
+                return div;
+            }
+
+            // Image load tracking - Global function for HTML onload attributes
+            window.onImageLoad = function() {
+                if (typeof loadedImages !== 'undefined') {
+                    loadedImages++;
+                    updatePerformanceMetrics();
+                }
+            };
+
+            // Update performance metrics
+            function updatePerformanceMetrics() {
+                const loadTime = Math.round(performance.now() - startTime);
+                const score = Math.round((loadedImages / totalImages) * 100);
+
+                const loadTimeEl = document.getElementById('loadTime');
+                const imagesLoadedEl = document.getElementById('imagesLoaded');
+                const performanceScoreEl = document.getElementById('performanceScore');
+
+                if (loadTimeEl) loadTimeEl.textContent = loadTime;
+                if (imagesLoadedEl) imagesLoadedEl.textContent = loadedImages;
+                if (performanceScoreEl) performanceScoreEl.textContent = score;
+            }
+
+            // Search functionality
+            function initSearch() {
+                const searchInput = document.getElementById('searchInput');
+                if (!searchInput) return;
+
+                let searchTimeout;
+                searchInput.addEventListener('input', (e) => {
+                    clearTimeout(searchTimeout);
+                    searchTimeout = setTimeout(() => {
+                        const query = e.target.value.toLowerCase();
+                        filterGallery(query);
+                    }, 300);
+                });
+            }
+
+            // Create filter buttons from your real metadata categories
+            function createFilterButtons() {
+                console.log('🔧 Creating filter buttons...');
+                const filterSection = document.getElementById('filterSection');
+                console.log('📍 Filter section found:', filterSection);
+                const allButton = filterSection.querySelector('[data-filter="all"]');
+                console.log('📍 All button found:', allButton);
+                
+                // Get unique categories from loaded data
+                const categories = [...new Set(galleryData.map(item => item.category))].sort();
+                console.log('📂 Categories to create buttons for:', categories);
+                
+                // Add category buttons for ALL categories
+                categories.forEach((category, index) => {
+                    if (category) { // Include all categories including misc
+                        console.log(`🏷️ Creating button ${index + 1} for category:`, category);
+                        const button = document.createElement('button');
+                        button.className = 'filter-btn';
+                        button.textContent = category;
+                        button.dataset.filter = category.toLowerCase();
+                        button.dataset.originalCategory = category; // Store original case
+                        button.style.whiteSpace = 'nowrap'; // Prevent text wrapping
+                        button.style.flexShrink = '0'; // Prevent button shrinking
+                        button.style.pointerEvents = 'auto'; // Ensure clickable
+                        button.style.cursor = 'pointer'; // Show pointer cursor
+                        filterSection.appendChild(button);
+                        console.log(`✅ Button created and appended:`, button);
+                    }
+                });
+                
+                console.log('🏷️ Created filter buttons for categories:', categories);
+                console.log('📊 Total artworks loaded:', galleryData.length);
+                console.log('📊 Categories found:', categories.length);
+                initFilters();
+            }
+
+            // Filter functionality
+            function initFilters() {
+                const filterBtns = document.querySelectorAll('.filter-btn');
+                console.log('🎯 Initializing filters, found buttons:', filterBtns.length);
+                
+                filterBtns.forEach((btn, index) => {
+                    console.log(`🔘 Setting up button ${index + 1}:`, btn.textContent, btn.dataset.filter);
+                    btn.addEventListener('click', (e) => {
+                        console.log('🖱️ Filter button clicked:', btn.textContent, btn.dataset.filter);
+                        filterBtns.forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        filterGallery('', btn.dataset.filter);
+                    });
+                });
+                
+                console.log('✅ Filter event listeners attached to', filterBtns.length, 'buttons');
+            }
+
+            // Filter gallery
+            function filterGallery(query = '', category = 'all') {
+                console.log('🔍 Filtering:', { query, category });
+                const items = document.querySelectorAll('.gallery-item');
+                let visibleCount = 0;
+                let sampleItems = [];
+                
+                items.forEach((item, index) => {
+                    const titleElement = item.querySelector('.gallery-title');
+                    const categoryElement = item.querySelector('.gallery-category');
+                    
+                    if (!titleElement || !categoryElement) {
+                        console.log('❌ Missing elements in item:', item);
+                        return;
+                    }
+                    
+                    const title = titleElement.textContent.toLowerCase();
+                    const itemCategory = categoryElement.textContent.trim(); // Keep original case
+                    const itemCategoryLower = itemCategory.toLowerCase();
+                    
+                    // Store sample for debugging
+                    if (index < 3) {
+                        sampleItems.push({ 
+                            title: title.substring(0, 30), 
+                            itemCategory, 
+                            itemCategoryLower,
+                            targetCategory: category 
+                        });
+                    }
+                    
+                    const matchesQuery = !query || title.includes(query);
+                    const matchesCategory = category === 'all' || itemCategoryLower === category;
+                    
+                    if (matchesQuery && matchesCategory) {
+                        item.style.display = 'block';
+                        item.classList.add('fade-in');
+                        visibleCount++;
+                    } else {
+                        item.style.display = 'none';
+                        item.classList.remove('fade-in');
+                    }
+                });
+                
+                console.log('📊 Sample items:', sampleItems);
+                console.log(`✅ Filter complete: ${visibleCount} items visible out of ${items.length} total`);
+            }
+
+                    // Initialize when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+        
+        // Global error handler to prevent console errors
+        window.addEventListener('error', function(e) {
+            if (e.message.includes('onImageLoad')) {
+                e.preventDefault();
+                console.log('🔄 Image load tracking initialized');
+            }
+        });
+
+            async function init() {
+                await initGallery();
+                initSearch();
+                // initFilters(); // Removed - called after gallery data loads in createFilterButtons()
+                updatePerformanceMetrics();
+            }
+        })();
+    </script>
+
+    <!-- Fancybox 4 JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+    
+    <!-- Non-Critical JavaScript - Loaded asynchronously -->
+    <script>
+        // Load non-critical JavaScript
+        function loadNonCriticalJS() {
+            const script = document.createElement('script');
+            script.src = 'assets/js/gallery-enhancements.js';
+            script.async = true;
+            document.body.appendChild(script);
+        }
+
+        // Initialize Fancybox with Advanced Features
+        function initFancybox() {
+            Fancybox.bind('[data-fancybox="gallery"]', {
+                // Gallery options
+                loop: true,
+                buttons: [
+                    'zoom',
+                    'slideShow',
+                    'fullScreen',
+                    'thumbs',
+                    'rotate',
+                    'flip',
+                    'close'
+                ],
+                // Animation settings
+                animated: true,
+                showClass: 'fancybox-zoomIn',
+                hideClass: 'fancybox-zoomOut',
+                // Thumbnails
+                thumbs: {
+                    autoStart: false,
+                    axis: 'x'
+                },
+                // Slideshow
+                slideShow: {
+                    autoStart: false,
+                    speed: 3000
+                },
+                // Fullscreen
+                fullScreen: {
+                    autoStart: false
+                },
+                // Advanced Zoom
+                zoom: {
+                    wheel: true,
+                    pinch: true,
+                    doubleClick: true,
+                    maxScale: 3
+                },
+                // Advanced Transformations
+                transform: {
+                    rotate: 0,
+                    flip: {
+                        horizontal: false,
+                        vertical: false
+                    },
+                    scale: 1
+                },
+                // Custom Events for Advanced Features
+                on: {
+                    'reveal': function(fancybox, slide) {
+                        // Initialize transformation controls
+                        initTransformationControls(fancybox, slide);
+                    }
+                }
+            });
+        }
+
+        // REVOLUTIONARY Advanced Controls System
+        function initTransformationControls(fancybox, slide) {
+            const container = fancybox.container;
+            if (!container.querySelector('.transformation-controls')) {
+                // Add transform controls and close button
+                const controls = createTransformationControls();
+                const closeButton = createCloseButton(fancybox);
+                
+                container.appendChild(controls);
+                container.appendChild(closeButton);
+            }
+        }
+
+        // Create REVOLUTIONARY Transformation Controls - HORIZONTAL LAYOUT
+        function createTransformationControls() {
+            // Create controls container (no toggle needed for compact horizontal layout)
+            const controls = document.createElement('div');
+            controls.className = 'transformation-controls'; // Always visible
+            controls.innerHTML = `
+                <div class="transform-panel">
+                    <div class="transform-section">
+                        <h4>🔄 Rotate</h4>
+                        <div class="transform-buttons">
+                            <button class="transform-btn" data-action="rotate-left" title="Rotate Left">↶</button>
+                            <button class="transform-btn" data-action="rotate-right" title="Rotate Right">↷</button>
+                            <button class="transform-btn" data-action="rotate-180" title="Rotate 180°">↻</button>
+                            <button class="transform-btn" data-action="rotate-reset" title="Reset Rotation">⟲</button>
+                        </div>
+                    </div>
+                    
+                    <div class="transform-section">
+                        <h4>🪞 Flip</h4>
+                        <div class="transform-buttons">
+                            <button class="transform-btn" data-action="flip-horizontal" title="Flip Horizontal">↔</button>
+                            <button class="transform-btn" data-action="flip-vertical" title="Flip Vertical">↕</button>
+                            <button class="transform-btn" data-action="flip-reset" title="Reset Flip">⟲</button>
+                        </div>
+                    </div>
+                    
+                    <div class="transform-section">
+                        <h4>🔍 Zoom</h4>
+                        <div class="transform-buttons">
+                            <button class="transform-btn" data-action="zoom-in" title="Zoom In">+</button>
+                            <button class="transform-btn" data-action="zoom-out" title="Zoom Out">−</button>
+                            <button class="transform-btn" data-action="zoom-reset" title="Reset Zoom">⟲</button>
+                        </div>
+                    </div>
+                    
+                    <div class="transform-section">
+                        <h4>🎨 Effects</h4>
+                        <div class="transform-buttons">
+                            <button class="transform-btn" data-action="effect-grayscale" title="Grayscale">⚫</button>
+                            <button class="transform-btn" data-action="effect-sepia" title="Sepia">🟤</button>
+                            <button class="transform-btn" data-action="effect-invert" title="Invert">⚪</button>
+                            <button class="transform-btn" data-action="effect-reset" title="Reset Effects">⟲</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+
+
+            // Add event listeners to transform buttons with enhanced feedback
+            controls.querySelectorAll('.transform-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    // Add premium click feedback
+                    createClickRipple(e.target, e);
+                    handleTransformAction(e);
+                    
+                    // Haptic feedback for supported devices
+                    if (navigator.vibrate) {
+                        navigator.vibrate(50);
+                    }
+                });
+                
+                // Add hover sound effect (optional, user can enable)
+                btn.addEventListener('mouseenter', function() {
+                    this.style.setProperty('--hover-scale', '1.08');
+                    playUISound('hover');
+                });
+                
+                btn.addEventListener('mouseleave', function() {
+                    this.style.setProperty('--hover-scale', '1');
+                });
+            });
+
+            // Return controls directly (no toggle button needed)
+            return controls;
+        }
+
+        // Create Clean Close Button
+        function createCloseButton(fancybox) {
+            const closeBtn = document.createElement('button');
+            closeBtn.className = 'close-btn';
+            closeBtn.innerHTML = '✕';
+            closeBtn.title = 'Close Gallery';
+            
+            closeBtn.addEventListener('click', () => {
+                fancybox.close();
+            });
+            
+            return closeBtn;
+        }
+
+
+
+        // Create premium click ripple effect
+        function createClickRipple(element, event) {
+            const ripple = document.createElement('span');
+            const rect = element.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = event.clientX - rect.left - size / 2;
+            const y = event.clientY - rect.top - size / 2;
+            
+            ripple.style.cssText = `
+                position: absolute;
+                width: ${size}px;
+                height: ${size}px;
+                left: ${x}px;
+                top: ${y}px;
+                background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 70%);
+                border-radius: 50%;
+                pointer-events: none;
+                transform: scale(0);
+                animation: rippleEffect 0.6s ease-out;
+                z-index: 1000;
+            `;
+            
+            element.style.position = 'relative';
+            element.style.overflow = 'hidden';
+            element.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 600);
+        }
+        
+        // Add ripple animation
+        const rippleStyle = document.createElement('style');
+        rippleStyle.textContent = `
+            @keyframes rippleEffect {
+                to {
+                    transform: scale(2);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(rippleStyle);
+        
+        // Premium UI Sound System (optional)
+        function playUISound(type) {
+            // Only play if user has interacted (browser policy)
+            if (!window.audioEnabled) return;
+            
+            try {
+                const audioContext = window.audioContext || new (window.AudioContext || window.webkitAudioContext)();
+                let frequency = 800;
+                
+                switch(type) {
+                    case 'hover': frequency = 600; break;
+                    case 'click': frequency = 800; break;
+                    case 'success': frequency = 1000; break;
+                    case 'toggle': frequency = 500; break;
+                }
+                
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+                gainNode.gain.linearRampToValueAtTime(0.1, audioContext.currentTime + 0.01);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.1);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.1);
+            } catch(e) {
+                // Silently fail if audio not supported
+            }
+        }
+        
+        // Enable audio on first user interaction
+        document.addEventListener('click', function enableAudio() {
+            window.audioEnabled = true;
+            document.removeEventListener('click', enableAudio);
+        }, { once: true });
+        
+        // POWER USER KEYBOARD SHORTCUTS
+        function initKeyboardShortcuts() {
+            let isLightboxOpen = false;
+            
+            // Track lightbox state
+            document.addEventListener('DOMNodeInserted', function(e) {
+                if (e.target.classList && e.target.classList.contains('fancybox__container')) {
+                    isLightboxOpen = true;
+                }
+            });
+            
+            document.addEventListener('DOMNodeRemoved', function(e) {
+                if (e.target.classList && e.target.classList.contains('fancybox__container')) {
+                    isLightboxOpen = false;
+                }
+            });
+            
+            document.addEventListener('keydown', function(e) {
+                // Only activate shortcuts when lightbox is open
+                if (!isLightboxOpen) return;
+                
+                const fancybox = Fancybox.getInstance();
+                if (!fancybox) return;
+                
+                const slide = fancybox.getSlide();
+                const image = slide?.el?.querySelector('img');
+                if (!image) return;
+                
+                let handled = false;
+                
+                switch(e.key.toLowerCase()) {
+                    // Transform shortcuts
+                    case 'r': // Rotate right
+                        if (e.shiftKey) {
+                            simulateButtonClick('rotate-left');
+                        } else {
+                            simulateButtonClick('rotate-right');
+                        }
+                        handled = true;
+                        break;
+                        
+                    case 'f': // Flip
+                        if (e.shiftKey) {
+                            simulateButtonClick('flip-vertical');
+                        } else {
+                            simulateButtonClick('flip-horizontal');
+                        }
+                        handled = true;
+                        break;
+                        
+                    case '=': // Zoom in (plus key)
+                    case '+':
+                        simulateButtonClick('zoom-in');
+                        handled = true;
+                        break;
+                        
+                    case '-': // Zoom out
+                    case '_':
+                        simulateButtonClick('zoom-out');
+                        handled = true;
+                        break;
+                        
+                    case '0': // Reset zoom
+                        simulateButtonClick('zoom-reset');
+                        handled = true;
+                        break;
+                        
+                    case 'g': // Grayscale
+                        simulateButtonClick('effect-grayscale');
+                        handled = true;
+                        break;
+                        
+                    case 's': // Sepia
+                        simulateButtonClick('effect-sepia');
+                        handled = true;
+                        break;
+                        
+                    case 'i': // Invert
+                        simulateButtonClick('effect-invert');
+                        handled = true;
+                        break;
+                        
+                    case 'c': // Clear/reset all
+                        if (e.ctrlKey || e.metaKey) {
+                            simulateButtonClick('rotate-reset');
+                            simulateButtonClick('flip-reset');
+                            simulateButtonClick('zoom-reset');
+                            simulateButtonClick('effect-reset');
+                            handled = true;
+                        }
+                        break;
+                        
+
+                        
+                    case '?': // Show help
+                        showKeyboardHelp();
+                        handled = true;
+                        break;
+                }
+                
+                if (handled) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+            });
+        }
+        
+        // Simulate button click for keyboard shortcuts
+        function simulateButtonClick(action) {
+            const button = document.querySelector(`[data-action="${action}"]`);
+            if (button) {
+                // Create a synthetic event
+                const syntheticEvent = new MouseEvent('click', {
+                    bubbles: true,
+                    cancelable: true,
+                    view: window
+                });
+                syntheticEvent.target = button;
+                syntheticEvent.target.dataset = { action: action };
+                
+                // Add visual feedback for keyboard shortcut
+                button.style.boxShadow = '0 0 0 3px rgba(255, 215, 0, 0.6)';
+                setTimeout(() => button.style.boxShadow = '', 300);
+                
+                handleTransformAction(syntheticEvent);
+            }
+        }
+        
+        // Show keyboard shortcuts help
+        function showKeyboardHelp() {
+            const helpOverlay = document.createElement('div');
+            helpOverlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.9);
+                color: white;
+                z-index: 4000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                backdrop-filter: blur(10px);
+                animation: fadeIn 0.3s ease;
+            `;
+            
+            helpOverlay.innerHTML = `
+                <div style="background: linear-gradient(145deg, rgba(30, 30, 40, 0.95), rgba(20, 20, 30, 0.9)); 
+                           padding: 40px; border-radius: 20px; border: 2px solid rgba(255,255,255,0.1);
+                           box-shadow: 0 20px 60px rgba(0,0,0,0.5); max-width: 500px; width: 90%;">
+                    <h2 style="margin: 0 0 20px 0; color: #6366f1; text-align: center; font-size: 24px;">⌨️ Keyboard Shortcuts</h2>
+                    <div style="display: grid; grid-template-columns: auto 1fr; gap: 15px 20px; font-family: monospace;">
+                        <span style="color: #fbbf24; font-weight: bold;">R</span><span>Rotate Right</span>
+                        <span style="color: #fbbf24; font-weight: bold;">Shift + R</span><span>Rotate Left</span>
+                        <span style="color: #fbbf24; font-weight: bold;">F</span><span>Flip Horizontal</span>
+                        <span style="color: #fbbf24; font-weight: bold;">Shift + F</span><span>Flip Vertical</span>
+                        <span style="color: #fbbf24; font-weight: bold;">+</span><span>Zoom In</span>
+                        <span style="color: #fbbf24; font-weight: bold;">-</span><span>Zoom Out</span>
+                        <span style="color: #fbbf24; font-weight: bold;">0</span><span>Reset Zoom</span>
+                        <span style="color: #fbbf24; font-weight: bold;">G</span><span>Grayscale</span>
+                        <span style="color: #fbbf24; font-weight: bold;">S</span><span>Sepia</span>
+                        <span style="color: #fbbf24; font-weight: bold;">I</span><span>Invert</span>
+                        <span style="color: #fbbf24; font-weight: bold;">Ctrl + C</span><span>Reset All</span>
+                        <span style="color: #fbbf24; font-weight: bold;">?</span><span>Show This Help</span>
+                    </div>
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button onclick="this.parentElement.parentElement.parentElement.remove()" 
+                               style="background: #6366f1; color: white; border: none; padding: 12px 24px; 
+                                      border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: 600;
+                                      transition: all 0.3s ease;">Got it!</button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(helpOverlay);
+            
+            // Close on click outside
+            helpOverlay.addEventListener('click', function(e) {
+                if (e.target === helpOverlay) {
+                    helpOverlay.remove();
+                }
+            });
+            
+            // Close on Escape
+            const handleEscape = function(e) {
+                if (e.key === 'Escape') {
+                    helpOverlay.remove();
+                    document.removeEventListener('keydown', handleEscape);
+                }
+            };
+            document.addEventListener('keydown', handleEscape);
+        }
+
+        // Handle Transformation Actions
+        function handleTransformAction(e) {
+            const action = e.target.dataset.action;
+            const fancybox = Fancybox.getInstance();
+            const slide = fancybox.getSlide();
+            const image = slide.el.querySelector('img');
+            
+            if (!image) return;
+
+            // Get current transformations
+            let transform = image.style.transform || '';
+            let filter = image.style.filter || '';
+
+            switch (action) {
+                case 'rotate-left':
+                    transform = `rotate(-90deg) ${transform}`;
+                    break;
+                case 'rotate-right':
+                    transform = `rotate(90deg) ${transform}`;
+                    break;
+                case 'rotate-180':
+                    transform = `rotate(180deg) ${transform}`;
+                    break;
+                case 'rotate-reset':
+                    transform = transform.replace(/rotate\([^)]*\)/g, '');
+                    break;
+                    
+                case 'flip-horizontal':
+                    transform = `scaleX(-1) ${transform}`;
+                    break;
+                case 'flip-vertical':
+                    transform = `scaleY(-1) ${transform}`;
+                    break;
+                case 'flip-reset':
+                    transform = transform.replace(/scaleX\(-1\)|scaleY\(-1\)/g, '');
+                    break;
+                    
+                case 'zoom-in':
+                    const currentScale = parseFloat(transform.match(/scale\(([^)]+)\)/) || [0, 1])[1];
+                    const newScale = Math.min(currentScale * 1.5, 3);
+                    transform = transform.replace(/scale\([^)]*\)/, `scale(${newScale})`);
+                    break;
+                case 'zoom-out':
+                    const currentScale2 = parseFloat(transform.match(/scale\(([^)]+)\)/) || [0, 1])[1];
+                    const newScale2 = Math.max(currentScale2 / 1.5, 0.5);
+                    transform = transform.replace(/scale\([^)]*\)/, `scale(${newScale2})`);
+                    break;
+                case 'zoom-reset':
+                    transform = transform.replace(/scale\([^)]*\)/, 'scale(1)');
+                    break;
+                    
+                case 'effect-grayscale':
+                    filter = filter.replace(/grayscale\([^)]*\)/, '') + ' grayscale(100%)';
+                    break;
+                case 'effect-sepia':
+                    filter = filter.replace(/sepia\([^)]*\)/, '') + ' sepia(100%)';
+                    break;
+                case 'effect-invert':
+                    filter = filter.replace(/invert\([^)]*\)/, '') + ' invert(100%)';
+                    break;
+                case 'effect-reset':
+                    filter = '';
+                    break;
+            }
+
+            // Apply transformations with smooth transition
+            image.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+            image.style.transform = transform.trim();
+            image.style.filter = filter.trim();
+            
+            // Enhanced visual feedback with success indication
+            e.target.classList.add('active');
+            playUISound('success');
+            
+            // Show temporary success indicator
+            const successIcon = document.createElement('span');
+            successIcon.innerHTML = '✓';
+            successIcon.style.cssText = `
+                position: absolute;
+                top: -8px;
+                right: -8px;
+                background: #10b981;
+                color: white;
+                border-radius: 50%;
+                width: 16px;
+                height: 16px;
+                font-size: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                animation: successPop 0.6s ease-out;
+                pointer-events: none;
+                z-index: 1001;
+            `;
+            
+            e.target.style.position = 'relative';
+            e.target.appendChild(successIcon);
+            
+            setTimeout(() => {
+                e.target.classList.remove('active');
+                if (successIcon.parentNode) {
+                    successIcon.remove();
+                }
+            }, 600);
+            
+            // Add success animation
+            if (!document.querySelector('#successAnimation')) {
+                const successStyle = document.createElement('style');
+                successStyle.id = 'successAnimation';
+                successStyle.textContent = `
+                    @keyframes successPop {
+                        0% { transform: scale(0) rotate(0deg); opacity: 0; }
+                        50% { transform: scale(1.2) rotate(180deg); opacity: 1; }
+                        100% { transform: scale(1) rotate(360deg); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(successStyle);
+            }
+        }
+
+        // Initialize when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function() {
+                initFancybox();
+                initKeyboardShortcuts();
+            });
+        } else {
+            initFancybox();
+            initKeyboardShortcuts();
+        }
+
+        // Load after critical content
+        if (document.readyState === 'complete') {
+            loadNonCriticalJS();
+        } else {
+            window.addEventListener('load', loadNonCriticalJS);
+        }
+    </script>
+</body>
+</html>

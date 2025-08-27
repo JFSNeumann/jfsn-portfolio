@@ -1,0 +1,1170 @@
+/**
+ * Hero Section Styles
+ * Clean, organized styles for the hero section
+ */
+
+/* CSS Variables for consistent theming */
+:root {
+    --primary-orange: #ff6b35;
+    --primary-orange-light: #ff8c42;
+    --primary-orange-dark: #e55a2b;
+    --accent-purple: #6f42c1;
+    --accent-blue: #0d6efd;
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --text-light: #f8f9fa;
+    --text-muted: rgba(255, 255, 255, 0.8);
+    --bg-dark: #000000;
+    --bg-light: #f8f9fa;
+    --shadow-primary: rgba(255, 107, 53, 0.3);
+    --shadow-secondary: rgba(0, 0, 0, 0.1);
+    --border-light: rgba(255, 255, 255, 0.2);
+    
+    /* Seasonal Color Schemes */
+    --seasonal-primary: #ff8c00;
+    --seasonal-secondary: #ff9500;
+    --seasonal-accent: #ff6b35;
+    --seasonal-text: #ffffff;
+    --seasonal-shadow: rgba(0,0,0,0.5);
+}
+
+/* Seasonal Color Schemes */
+[data-season="spring"] {
+    --seasonal-primary: #ff6b9d;
+    --seasonal-secondary: #ff8e9e;
+    --seasonal-accent: #ffb3d9;
+    --seasonal-text: #ffffff;
+    --seasonal-shadow: rgba(0,0,0,0.4);
+}
+
+[data-season="summer"] {
+    --seasonal-primary: #ff8c00;
+    --seasonal-secondary: #ff9500;
+    --seasonal-accent: #ff6b35;
+    --seasonal-text: #ffffff;
+    --seasonal-shadow: rgba(0,0,0,0.5);
+}
+
+[data-season="autumn"] {
+    --seasonal-primary: #d2691e;
+    --seasonal-secondary: #cd853f;
+    --seasonal-accent: #daa520;
+    --seasonal-text: #ffffff;
+    --seasonal-shadow: rgba(0,0,0,0.6);
+}
+
+[data-season="winter"] {
+    --seasonal-primary: #87ceeb;
+    --seasonal-secondary: #b0e0e6;
+    --seasonal-accent: #4682b4;
+    --seasonal-text: #ffffff;
+    --seasonal-shadow: rgba(0,0,0,0.7);
+}
+
+/* Hero Section Base Styles */
+.hero-section {
+    height: 100vh;
+    position: relative;
+    overflow: visible;
+    transition: all 0.3s ease;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+/* Hero Slide Styles */
+.hero-slide {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    transition: all 0.3s ease;
+}
+
+.hero-slide.active {
+    opacity: 1;
+    z-index: 50;
+}
+
+/* Hero Image Styles */
+.hero-image {
+    width: 100% !important;
+    height: 100vh !important;
+    object-fit: cover !important;
+    display: block !important;
+    min-height: 600px !important;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transform: scale(1.05);
+    filter: brightness(1.3) contrast(1.1);
+    will-change: opacity, transform;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.hero-image:hover {
+    transform: scale(1.08);
+    filter: brightness(1.4) contrast(1.15);
+}
+
+.hero-image.transitioning {
+    pointer-events: none;
+    transition: opacity 0.6s ease-out !important;
+}
+
+.hero-image.transitioning:hover {
+    transform: scale(1.05);
+    filter: brightness(1.3) contrast(1.1);
+}
+
+.hero-image.loading {
+    opacity: 0.7;
+    transform: scale(1.02);
+}
+
+.hero-image.loaded {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.hero-slide picture {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    position: relative !important;
+}
+
+/* Bottom fade overlay for hero image */
+.hero-slide::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 10%;
+    background: linear-gradient(to top, var(--fade-color) 0%, var(--fade-color-mid) 50%, transparent 100%);
+    pointer-events: none;
+    z-index: 50;
+}
+
+/* Bottom Fade Overlay */
+.bottom-fade-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 12%;
+    background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.8) 20%, rgba(0,0,0,0.6) 40%, rgba(0,0,0,0.3) 70%, transparent 100%);
+    z-index: 50;
+    pointer-events: none;
+    opacity: 1 !important;
+    display: block !important;
+    animation: fadeSlideUp 1.5s ease-out 0.5s both;
+}
+
+/* Secondary Bottom Fade Overlay - Half Height */
+.bottom-fade-overlay-secondary {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 17.5%; /* Half of 35% */
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 30%, rgba(0,0,0,0.4) 60%, transparent 100%);
+    z-index: 50;
+    pointer-events: none;
+    opacity: 1 !important;
+    display: block !important;
+    animation: fadeSlideUp 1.5s ease-out 0.7s both;
+}
+
+/* Allow JavaScript to override the background */
+.bottom-fade-overlay[style*="background"] {
+    background: inherit !important;
+}
+
+/* Ensure JavaScript can override the background */
+.bottom-fade-overlay {
+    background: var(--dynamic-fade-color, var(--js-background, linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.8) 20%, rgba(0,0,0,0.6) 40%, rgba(0,0,0,0.3) 70%, transparent 100%))) !important;
+}
+
+/* Hero Content Backdrop - Dark Circle Fade */
+.hero-text-backdrop {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* Constrain circle to always fit fully on screen with margin */
+    --circle-margin: max(4vw, 4vh);
+    --circle-size: min(70vmin, calc(100vw - (2 * var(--circle-margin))), calc(100vh - (2 * var(--circle-margin))));
+    width: var(--circle-size);
+    height: var(--circle-size);
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.7) 15%, rgba(0, 0, 0, 0.4) 30%, rgba(0, 0, 0, 0.1) 50%, transparent 70%);
+    border-radius: 50%;
+    z-index: 5;
+    pointer-events: none;
+    backdrop-filter: blur(2px);
+    opacity: 1;
+    animation: fadeInBackdrop 1.5s ease-out 0.3s both;
+}
+
+@keyframes fadeInBackdrop {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Hero Typography */
+.hero-title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    color: var(--text-light);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 4px 8px rgba(0, 0, 0, 0.5), 0 8px 16px rgba(0, 0, 0, 0.7);
+    text-align: center;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+    position: relative;
+    z-index: 10;
+}
+
+.hero-description {
+    font-size: clamp(1.125rem, 2.5vw, 1.25rem);
+    font-weight: 400;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    color: var(--text-light);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    z-index: 10;
+}
+
+/* Hero Content Container */
+.hero-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+/* Hero Subtitle */
+.hero-subtitle {
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+    color: var(--text-light);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+/* Hero Buttons Container */
+.hero-buttons {
+    position: relative;
+    z-index: 10;
+    margin-top: 100px;
+}
+
+/* Enhanced CTA Button */
+.enhanced-cta {
+    background: linear-gradient(135deg, var(--primary-orange) 0%, var(--primary-orange-light) 100%) !important;
+    border: none !important;
+    color: var(--text-light) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    margin: 0 auto !important;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    transform: translateY(0) !important;
+    font-weight: 600 !important;
+    border-radius: 50px !important;
+    padding: 1rem 2rem !important;
+    min-height: 60px !important;
+    box-shadow: 0 8px 25px var(--shadow-primary), 0 4px 15px rgba(0, 0, 0, 0.3) !important;
+    font-size: 1.125rem !important;
+    letter-spacing: 0.5px !important;
+    text-decoration: none !important;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4)) !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5) !important;
+    z-index: 60;
+}
+
+.enhanced-cta::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.enhanced-cta:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.enhanced-cta:hover {
+    transform: translateY(-8px) scale(1.05) !important;
+    box-shadow: 0 20px 40px var(--shadow-primary) !important;
+    background: linear-gradient(135deg, var(--primary-orange-light) 0%, var(--primary-orange) 100%) !important;
+    letter-spacing: 1px !important;
+}
+
+.enhanced-cta:active {
+    transform: translateY(-2px) scale(0.98) !important;
+    transition: all 0.1s ease !important;
+}
+
+.btn-hover-effect {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.enhanced-cta:hover .btn-hover-effect {
+    left: 100%;
+}
+
+.cta-preview {
+    margin-top: 8px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+.cta-container:hover .cta-preview {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cta-preview small {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: var(--text-light);
+    z-index: 55;
+    animation: bounce 2s infinite;
+    pointer-events: none;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 0.75rem 1.25rem;
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-light);
+    transition: all 0.3s ease;
+}
+
+.scroll-indicator:hover {
+    background: rgba(0, 0, 0, 0.5);
+    transform: translateX(-50%) scale(1.05);
+    border-color: var(--primary-orange);
+}
+
+.scroll-text {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+}
+
+.scroll-arrow {
+    font-size: 1.2rem;
+}
+
+/* Interactive Story Elements */
+.hero-story {
+    position: relative;
+    margin-bottom: 1.5rem;
+    width: 100%;
+    max-width: 900px;
+}
+
+.story-progress {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 0.5rem;
+    flex-direction: row;
+}
+
+.progress-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.progress-dot:hover {
+    background: rgba(255, 255, 255, 0.6);
+    transform: scale(1.2);
+}
+
+.progress-dot.active {
+    background: var(--seasonal-primary);
+    box-shadow: 0 0 10px var(--seasonal-primary);
+    transform: scale(1.3);
+}
+
+.progress-dot::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.progress-dot.active::after {
+    border-color: var(--seasonal-primary);
+    animation: pulse 2s infinite;
+}
+
+.story-content {
+    position: relative;
+    min-height: 60px;
+    max-height: 60px;
+    overflow: hidden;
+    width: 100%;
+    max-width: 800px;
+}
+
+.story-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+    line-height: 1.4;
+    margin: 0;
+    text-align: center;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    display: none;
+}
+
+.story-line.active {
+    opacity: 1;
+    transform: translateY(0);
+    display: block;
+}
+
+/* Scroll progress indicator */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 1000;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--seasonal-primary), var(--seasonal-secondary));
+    width: 0%;
+    transition: width 0.1s ease;
+    box-shadow: 0 0 10px var(--seasonal-primary);
+}
+
+/* Interactive Background Elements */
+.interactive-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.floating-shape {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 140, 0, 0.1);
+    border: 1px solid rgba(255, 140, 0, 0.2);
+    animation: float 6s ease-in-out infinite;
+}
+
+.shape-1 {
+    width: 80px;
+    height: 80px;
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.shape-2 {
+    width: 120px;
+    height: 120px;
+    top: 60%;
+    right: 15%;
+    animation-delay: 2s;
+}
+
+.shape-3 {
+    width: 60px;
+    height: 60px;
+    bottom: 30%;
+    left: 20%;
+    animation-delay: 4s;
+}
+
+.floating-shape:hover {
+    background: rgba(255, 140, 0, 0.2);
+    transform: scale(1.2);
+    animation-play-state: paused;
+}
+
+/* Floating Airplane Styles */
+.floating-airplane {
+    position: absolute;
+    z-index: 1;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    pointer-events: none;
+    user-select: none;
+    display: block !important;
+    opacity: 1 !important;
+}
+
+.floating-airplane:hover {
+    transform: scale(1.1);
+}
+
+.airplane-image {
+    width: 160px;
+    height: 160px;
+    transition: all 0.3s ease;
+}
+
+.floating-airplane:hover .airplane-image {
+    transform: scale(1.05);
+}
+
+/* Enhanced Hero Controls - REMOVED */
+
+/* Hero Controls Styles - REMOVED */
+
+/* Section Spacing Utilities */
+.section-spacing {
+    padding: 4rem 0;
+}
+
+.section-spacing-sm {
+    padding: 2rem 0;
+}
+
+.section-spacing-lg {
+    padding: 6rem 0;
+}
+
+/* Animations */
+@keyframes slideUpFade {
+    0% {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes slideDownFade {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100%);
+        opacity: 1;
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    40% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+    60% {
+        transform: translateX(-50%) translateY(-5px);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes fadeSlideUp {
+    0% {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Airplane animation keyframes - fly down and off screen */
+@keyframes flyDown {
+    0% {
+        transform: translateY(-200px);
+        opacity: 1;
+    }
+    20% {
+        transform: translateY(20vh);
+        opacity: 1;
+    }
+    40% {
+        transform: translateY(40vh);
+        opacity: 1;
+    }
+    60% {
+        transform: translateY(60vh);
+        opacity: 0.8;
+    }
+    80% {
+        transform: translateY(80vh);
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(calc(100vh + 200px));
+        opacity: 0;
+    }
+}
+
+/* Airplane hover animation */
+@keyframes airplaneHover {
+    0% {
+        transform: scale(1) rotate(0deg);
+    }
+    50% {
+        transform: scale(1.1) rotate(5deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* Ensure airplanes start animating immediately with 8 second cycle */
+.floating-airplane {
+    position: absolute;
+    top: -200px;
+    left: 50%;
+    animation: flyDown 8s linear infinite !important;
+    animation-delay: 0s !important;
+    animation-fill-mode: forwards !important;
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* Group airplanes in groups of 3 - synchronized timing with different positions */
+#floating-airplane-1 {
+    animation-delay: 0s !important;
+    left: 20% !important;
+}
+
+#floating-airplane-2 {
+    animation-delay: 2.67s !important;
+    left: 50% !important;
+}
+
+#floating-airplane-3 {
+    animation-delay: 5.33s !important;
+    left: 80% !important;
+}
+
+/* Hover effect for airplanes */
+.floating-airplane:hover {
+    animation: airplaneHover 2s ease-in-out infinite !important;
+}
+
+/* Responsive hero image scaling */
+@media (min-width: 1200px) {
+    .hero-section {
+        height: 100vh;
+    }
+    .hero-slide {
+        height: 100vh;
+    }
+    .hero-image {
+        height: 120vh !important;
+        min-height: 800px !important;
+    }
+}
+
+@media (min-width: 1400px) {
+    .hero-section {
+        height: 100vh;
+    }
+    .hero-slide {
+        height: 100vh;
+    }
+    .hero-image {
+        height: 140vh !important;
+        min-height: 900px !important;
+    }
+}
+
+@media (min-width: 1600px) {
+    .hero-section {
+        height: 100vh;
+    }
+    .hero-slide {
+        height: 100vh;
+    }
+    .hero-image {
+        height: 160vh !important;
+        min-height: 1000px !important;
+    }
+}
+
+@media (min-width: 1920px) {
+    .hero-section {
+        height: 100vh;
+    }
+    .hero-slide {
+        height: 100vh;
+    }
+    .hero-image {
+        height: 180vh !important;
+        min-height: 1200px !important;
+    }
+}
+
+/* Enhanced Mobile UX/UI Optimizations */
+@media (max-width: 768px) {
+    /* Hero Section Mobile Enhancements */
+    .hero-section {
+        min-height: 100vh;
+        padding: 0;
+    }
+    
+    .hero-slide {
+        height: 100vh;
+    }
+    
+    .hero-image {
+        height: 100vh !important;
+        min-height: 600px !important;
+        object-fit: cover;
+    }
+    
+    /* Typography Mobile Optimizations */
+    .hero-title {
+        font-size: clamp(2.5rem, 8vw, 3.5rem) !important;
+        line-height: 1.1 !important;
+        margin-bottom: 1rem !important;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+    
+    .hero-description {
+        font-size: clamp(1.1rem, 3vw, 1.25rem) !important;
+        line-height: 1.4 !important;
+        margin-bottom: 1.5rem !important;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+    
+    /* CTA Buttons Mobile Enhancement */
+    .enhanced-cta {
+        padding: 1rem 2rem !important;
+        font-size: 1.1rem !important;
+        min-height: 56px !important;
+        border-radius: 28px !important;
+        font-weight: 600 !important;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2) !important;
+    }
+    
+    .cta-container {
+        flex-direction: column !important;
+        gap: 1rem !important;
+        width: 100% !important;
+        max-width: 300px !important;
+    }
+    
+    /* Mobile Touch Optimizations */
+    .hero-nav-btn {
+        width: 48px !important;
+        height: 48px !important;
+        min-height: 48px !important;
+        border-radius: 50% !important;
+        background: rgba(255, 255, 255, 0.9) !important;
+        backdrop-filter: blur(10px) !important;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2) !important;
+    }
+    
+    .hero-nav-btn.play-pause-btn {
+        width: 56px !important;
+        height: 56px !important;
+        min-height: 56px !important;
+    }
+    
+    /* Mobile Controls Layout */
+    .hero-controls-overlay {
+        bottom: 2rem !important;
+        padding: 1rem !important;
+        width: 95% !important;
+        max-width: 400px !important;
+        border-radius: 20px !important;
+        background: rgba(255, 255, 255, 0.15) !important;
+        backdrop-filter: blur(15px) !important;
+    }
+    
+    .hero-controls-wrapper {
+        gap: 1rem !important;
+    }
+    
+    /* Mobile Scroll Indicator */
+    .scroll-indicator {
+        bottom: 1.5rem !important;
+        padding: 0.75rem 1.5rem !important;
+        border-radius: 25px !important;
+        background: rgba(255, 255, 255, 0.2) !important;
+        backdrop-filter: blur(10px) !important;
+    }
+    
+    /* Mobile Image Info */
+    .image-title {
+        font-size: 1.2rem !important;
+        font-weight: 600 !important;
+    }
+    
+    .image-description {
+        font-size: 0.9rem !important;
+        line-height: 1.3 !important;
+    }
+    
+    /* Mobile Stats Enhancement */
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 1rem !important;
+        padding: 1rem !important;
+    }
+    
+    .stat-item-award-winning {
+        padding: 1.5rem 1rem !important;
+        border-radius: 15px !important;
+        min-height: 80px !important;
+    }
+    
+    .stat-number-award-winning {
+        font-size: 1.8rem !important;
+    }
+    
+    .stat-label-award-winning {
+        font-size: 0.8rem !important;
+    }
+    
+    /* Mobile Filter Enhancements */
+    .filter-tabs-container {
+        padding: 0.5rem !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+    
+    .filter-tab-award-winning {
+        min-width: 120px !important;
+        min-height: 60px !important;
+        padding: 0.75rem 1rem !important;
+        border-radius: 12px !important;
+        font-size: 0.9rem !important;
+        white-space: nowrap !important;
+    }
+    
+    .tab-icon-award-winning {
+        font-size: 1.5rem !important;
+    }
+    
+    .tab-text-award-winning {
+        font-size: 0.8rem !important;
+    }
+    
+    /* Mobile Gallery Enhancements */
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 1rem !important;
+        padding: 1rem !important;
+    }
+    
+    .gallery-item {
+        border-radius: 12px !important;
+        overflow: hidden !important;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;
+    }
+    
+    .gallery-item img {
+        height: 200px !important;
+        object-fit: cover !important;
+    }
+    
+    /* Mobile Performance Optimizations */
+    .floating-airplane {
+        display: none !important;
+    }
+    
+    /* Mobile Touch Feedback */
+    .hero-nav-btn:active,
+    .enhanced-cta:active,
+    .filter-tab-award-winning:active {
+        transform: scale(0.95) !important;
+        transition: transform 0.1s ease !important;
+    }
+    
+    /* Mobile Accessibility */
+    .hero-nav-btn:focus,
+    .enhanced-cta:focus,
+    .filter-tab-award-winning:focus {
+        outline: 2px solid #007bff !important;
+        outline-offset: 2px !important;
+    }
+}
+
+/* Small Mobile Devices - Enhanced UX */
+@media (max-width: 480px) {
+    /* Hero Section Small Mobile */
+    .hero-section {
+        min-height: 100vh;
+        padding: 0;
+    }
+    
+    .hero-slide {
+        height: 100vh;
+    }
+    
+    .hero-image {
+        height: 100vh !important;
+        min-height: 500px !important;
+    }
+    
+    /* Typography Small Mobile */
+    .hero-title {
+        font-size: clamp(2rem, 7vw, 3rem) !important;
+        line-height: 1.1 !important;
+        margin-bottom: 0.75rem !important;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+    }
+    
+    .hero-description {
+        font-size: clamp(1rem, 2.5vw, 1.2rem) !important;
+        line-height: 1.3 !important;
+        margin-bottom: 1.25rem !important;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+    }
+    
+    /* CTA Small Mobile */
+    .enhanced-cta {
+        padding: 0.875rem 1.75rem !important;
+        font-size: 1rem !important;
+        min-height: 52px !important;
+        border-radius: 26px !important;
+        font-weight: 600 !important;
+    }
+    
+    .cta-container {
+        flex-direction: column !important;
+        gap: 0.75rem !important;
+        width: 100% !important;
+        max-width: 280px !important;
+    }
+    
+    /* Controls Small Mobile */
+    .hero-nav-btn {
+        width: 44px !important;
+        height: 44px !important;
+        min-height: 44px !important;
+    }
+    
+    .hero-nav-btn.play-pause-btn {
+        width: 52px !important;
+        height: 52px !important;
+        min-height: 52px !important;
+    }
+    
+    .hero-controls-overlay {
+        bottom: 1.5rem !important;
+        padding: 0.875rem !important;
+        width: 92% !important;
+        max-width: 350px !important;
+    }
+    
+    /* Stats Small Mobile */
+    .stats-container {
+        grid-template-columns: 1fr !important;
+        gap: 0.75rem !important;
+        padding: 0.75rem !important;
+    }
+    
+    .stat-item-award-winning {
+        padding: 1.25rem 0.875rem !important;
+        min-height: 70px !important;
+    }
+    
+    .stat-number-award-winning {
+        font-size: 1.6rem !important;
+    }
+    
+    .stat-label-award-winning {
+        font-size: 0.75rem !important;
+    }
+    
+    /* Filters Small Mobile */
+    .filter-tab-award-winning {
+        min-width: 100px !important;
+        min-height: 56px !important;
+        padding: 0.625rem 0.875rem !important;
+        font-size: 0.8rem !important;
+    }
+    
+    .tab-icon-award-winning {
+        font-size: 1.3rem !important;
+    }
+    
+    .tab-text-award-winning {
+        font-size: 0.7rem !important;
+    }
+    
+    /* Gallery Small Mobile */
+    .gallery-grid {
+        grid-template-columns: 1fr !important;
+        gap: 0.875rem !important;
+        padding: 0.875rem !important;
+    }
+    
+    .gallery-item img {
+        height: 180px !important;
+    }
+    
+    /* Scroll Indicator Small Mobile */
+    .scroll-indicator {
+        bottom: 1.25rem !important;
+        padding: 0.625rem 1.25rem !important;
+        font-size: 0.875rem !important;
+    }
+    
+    /* Image Info Small Mobile */
+    .image-title {
+        font-size: 1.1rem !important;
+    }
+    
+    .image-description {
+        font-size: 0.8rem !important;
+    }
+    
+    .hero-actions .btn {
+        font-size: 0.9rem !important;
+        padding: 0.5rem 1rem !important;
+    }
+    
+    .scroll-indicator {
+        bottom: 20px;
+    }
+    
+    .scroll-text {
+        font-size: 0.8rem;
+    }
+}
+
+/* Dynamic text styling */
+.dynamic-text-container {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.dynamic-text {
+    color: #6c757d;
+    font-style: italic;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+    display: block;
+    text-align: center;
+}
+
+.gallery-item:hover .dynamic-text,
+.card:hover .dynamic-text {
+    color: #495057;
+    opacity: 1;
+    transform: translateY(-1px);
+}
+
+[data-bs-theme="dark"] .dynamic-text {
+    color: #adb5bd;
+}
+
+[data-bs-theme="dark"] .gallery-item:hover .dynamic-text,
+[data-bs-theme="dark"] .card:hover .dynamic-text {
+    color: #dee2e6;
+}
+
+[data-bs-theme="dark"] .dynamic-text-container {
+    border-top-color: rgba(255, 255, 255, 0.1);
+} 

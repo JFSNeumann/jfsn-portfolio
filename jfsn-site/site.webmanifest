@@ -1,0 +1,16 @@
+{
+  "name": "Jeffrey F. S. Neumann - Fine Art Gallery",
+  "short_name": "JFSN Art",
+  "description": "Fine Art Gallery and Portfolio of Jeffrey F. S. Neumann",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}

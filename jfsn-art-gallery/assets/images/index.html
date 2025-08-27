@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <title>Jeffrey F. S. Neumann - Experienced Digital Designer</title>
+    <!-- Viewport-->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Theme switcher (color modes) -->
+    <script src="assets/js/theme-switcher.js"></script>
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <!-- Favicon and Touch Icons-->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#6366f1">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <meta name="msapplication-TileColor" content="#080032">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+    <!-- Vendor Styles-->
+    <link rel="stylesheet" media="screen" href="assets/vendor/boxicons/css/boxicons.min.css">
+    <link rel="stylesheet" media="screen" href="assets/vendor/swiper/swiper-bundle.min.css">
+    <!-- Your styles... -->
+
+
+
+    <!-- Main Theme Styles + Bootstrap-->
+    <link rel="stylesheet" media="screen" href="assets/css/theme.min.css">
+
+    <!-- Page loading styles -->
+    <style>
+        .page-loading {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-transition: all .4s .2s ease-in-out;
+            transition: all .4s .2s ease-in-out;
+            background-color: #fff;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 9999;
+        }
+
+        [data-bs-theme="dark"] .page-loading {
+            background-color: #0b0f19;
+        }
+
+        .page-loading.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .page-loading-inner {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            -webkit-transform: translateY(-50%);
+            transform: translateY(-50%);
+            -webkit-transition: opacity .2s ease-in-out;
+            transition: opacity .2s ease-in-out;
+            opacity: 0;
+        }
+
+        .page-loading.active>.page-loading-inner {
+            opacity: 1;
+        }
+
+        .page-loading-inner>span {
+            display: block;
+            font-size: 1rem;
+            font-weight: normal;
+            color: #9397ad;
+        }
+
+        [data-bs-theme="dark"] .page-loading-inner>span {
+            color: #fff;
+            opacity: .6;
+        }
+
+        .page-spinner {
+            display: inline-block;
+            width: 2.75rem;
+            height: 2.75rem;
+            margin-bottom: .75rem;
+            vertical-align: text-bottom;
+            border: .15em solid #b4b7c9;
+            border-right-color: transparent;
+            border-radius: 50%;
+            -webkit-animation: spinner .75s linear infinite;
+            animation: spinner .75s linear infinite;
+        }
+
+        [data-bs-theme="dark"] .page-spinner {
+            border-color: rgba(255, 255, 255, .4);
+            border-right-color: transparent;
+        }
+
+        @-webkit-keyframes spinner {
+            100% {
+                -webkit-transform: rotate(360deg);
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes spinner {
+            100% {
+                -webkit-transform: rotate(360deg);
+                transform: rotate(360deg);
+            }
+        }
+
+
+        #scroller-container {
+            margin: 0;
+            padding: 0;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        #scroller-container {
+            width: 100%;
+            height: 300px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+        }
+
+        #scroller {
+            display: inline-block;
+            white-space: nowrap;
+            padding-top: 50px;
+            animation: scrolling 40s linear infinite;
+        }
+
+        .scroll-item {
+            display: inline-block;
+            vertical-align: top;
+        }
+
+        @keyframes scrolling {
+            0% {
+                transform: translateX(0%);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .scroll-item img.special-image {
+            height: 300px;
+            object-fit: contain;
+        }
+
+        .square-video {
+            height: 300px;
+            object-fit: contain;
+        }
+
+        .swiper-flex-container {
+            display: flex;
+            flex-wrap: nowrap;
+
+            align-items: stretch;
+
+        }
+
+        .swiper-slide {
+            display: flex;
+
+            flex-direction: column;
+
+        }
+
+        .portfolio-image {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1), 0 6px 20px rgba(0, 0, 0, 0.1);
+            transition: box-shadow .3s ease-in-out
+        }
+
+        .portfolio-image:hover {
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.4)
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            transition: transform .2s
+        }
+
+        #portfolio {
+            scroll-margin-top: 75px;
+            /* Adjust the value as needed */
+        }
+
+        #design {
+            scroll-margin-top: 50px;
+            /* Adjust the value as needed */
+        }
+
+        #offer {
+            scroll-margin-top: 100px;
+            /* Adjust the value as needed */
+        }
+
+        #work {
+            scroll-margin-top: 100px;
+            /* Adjust the value as needed */
+        }
+
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            opacity: 0;
+            animation-name: fadeIn;
+            animation-fill-mode: forwards;
+            animation-duration: 1s;
+            animation-delay: 0.5s;
+            visibility: hidden;
+        }
+
+        .animate-fade-in:in-viewport {
+            visibility: visible;
+        }
+
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .footer p {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .footer-social-links {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .footer-social-links li {
+            margin: 0 10px;
+        }
+
+        .footer-social-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+        }
+
+        .footer-social-links a:hover {
+            color: #0275d8;
+        }
+
+        .vh-100 {
+            position: relative;
+        }
+
+        .star-icon {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+        }
+
+        .vh-100 {
+            position: relative;
+        }
+
+        .vh-100 {
+            position: relative;
+        }
+
+        .star-icon {
+            position: absolute;
+            top: 0;
+            right: 0;
+            font-size: 100px;
+            /* Adjust the size of the icon */
+            color: rgba(0, 0, 0, 0.45);
+            /* Black with 25% transparency */
+        }
+
+        .star-icon {
+            padding-right: 100px;
+            padding-top: 100px;
+            /* Adjust the value as needed */
+            /* Other styling properties */
+        }
+
+        .custom-container {
+            padding-left: 0 !important;
+            margin-left: 20px !important;
+        }
+
+        .star-icon {
+            font-size: 100px;
+            /* Adjust the size of the icon */
+            color: rgba(0, 0, 0, 0.45);
+            /* Black with 45% transparency */
+            margin-right: 820px;
+            /* Adds margin to the right of each icon */
+            display: inline-block;
+            /* Ensures icons are in a line */
+        }
+
+ .gradient-background::before {
+    content: '';
+    position: absolute;
+    top: 70%; /* Adjust these to position the gradient as needed */
+    left: 50%;
+    transform: translate(-55%, -50%);
+    width: 1000px;
+    height: 1000px;
+    background: radial-gradient(circle, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 50%);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.gradient-background {
+    position: relative;
+    z-index: 1;
+}
+  .text-above-gradient {
+    position: relative;
+    z-index: 2; /* Ensure this is higher than the z-index of the gradient */
+}
+     
+        
+        
+    </style>
+
+    <!-- Page loading scripts -->
+    <script>
+        (function() {
+            window.onload = function() {
+                const preloader = document.querySelector('.page-loading');
+                preloader.classList.remove('active');
+                setTimeout(function() {
+                    preloader.remove();
+                }, 1000);
+            };
+        })();
+
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.8.1/font/bootstrap-icons.min.css">
+
+
+</head>
+<!-- Body -->
+
+<body>
+    <!-- Page loading spinner -->
+    <div class="page-loading active">
+        <div class="page-loading-inner">
+            <div class="page-spinner"></div><span>Loading...</span>
+        </div>
+    </div>
+    <!-- Page wrapper for sticky footer -->
+    <!-- Wraps everything except footer to push footer to the bottom of the page if there is little content -->
+    <main class="page-wrapper">
+        <!-- Navbar -->
+        <!-- Remove "fixed-top" class to make navigation bar scrollable with the page -->
+        <header class="header navbar navbar-expand-lg bg-light shadow-sm fixed-top pt-0 pb-0">
+            <div class="container custom-container">
+                <a href="index.html" class="navbar-brand pe-3">                      <span style="font-size: 18px; margin-left: -8px;">Jeff Neumann</span>                 </a>
+                    <img alt="JFSN" src="assets/img/jef-neumann-hats-animation-1.gif" width="77" class="rounded-circle pe-">
+                    <span style="font-size: 18px; color: rgb(99, 102, 241);">Jeff Neumann</span>
+                </a>
+
+
+
+                <div id="navbarNav" class="offcanvas offcanvas-end">
+                    <div class="offcanvas-header border-bottom">
+                        <h5 class="offcanvas-title">Menu</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle " data-bs-toggle="dropdown" aria-current="page">About</a>
+                                <div class="dropdown-menu p-0">
+                                    <div class="d-lg-flex">
+                                        <div class="mega-dropdown-column d-flex justify-content-center align-items-center rounded-3 rounded-end-0 px-0" style="margin: -1px; background-color: #f3f6ff;">
+                                            <img src="assets/img/landings.jpg" alt="Landings">
+                                        </div>
+                                        <div class="mega-dropdown-column pt-lg-3 pb-lg-4" style="--si-mega-dropdown-column-width: 12rem;">
+                                            <ul class="list-unstyled mb-0">
+                                                <!-- <h6 class="px-3 mb-2">About Me</h6>-->
+                                                <li><a href="about.html" class="dropdown-item">About Me</a></li>
+                                                <!-- <p class="fw-bold px-3 mb-1 mt-2">Some Older Websites</p>-->
+                                                <li><a href="index.html#design" class="dropdown-item">Design & innovation</a></li>
+                                                <li><a href="index.html#offer" class="dropdown-item">What I Have to Offer</a></li>
+                                                <li><a href="index.html#work" class="dropdown-item d-flex align-items-center">How I work</a></li>
+                                                <li><a href="websites.html" class="dropdown-item">My Website Evolution</a></li>
+                                                <li><a href="#" class="dropdown-item"></a>
+                                                    <hr>
+                                                </li>
+
+                                                <li><a href="websites.html#art" class="dropdown-item d-flex align-items-center">Fine Art</a></li>
+
+
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Portfolio</a>
+                                <div class="dropdown-menu">
+                                    <div class="d-lg-flex pt-lg-3">
+                                        <div class="mega-dropdown-column">
+
+                                            <ul class="list-unstyled mb-3">
+                                                <li><a href="https://showspace.so/s/jeffrey-neumann-46" class="dropdown-item py-1" target="_blank">Case Study<span class="badge bg-success ms-2">NEW</span></a>
+                                                </li>
+                                                <li><a href="index.html#portfolio" class="dropdown-item">Featured Work</a></li>
+                                                <li><a href="portfolio.html" class="dropdown-item">Legacy Systems Migration</a></li>
+                                                <li><a href="portfolio.html" class="dropdown-item">Mobile Applications</a></li>
+                                                <li><a href="portfolio.html" class="dropdown-item">Websites & Applications</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="nav-item">
+                                <a href="studies.html" class="nav-link">Projects</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="ai.html" class="nav-link">AI & UX<span class="badge bg-success ms-2">NEW</span></a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="contact.html" class="nav-link">Contact</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+                <div class="form-check form-switch mode-switch pe-lg-1 ms-auto me-4" data-bs-toggle="mode">
+                    <input type="checkbox" class="form-check-input" id="theme-mode">
+                    <label class="form-check-label d-none d-sm-block" for="theme-mode">Light</label>
+                    <label class="form-check-label d-none d-sm-block" for="theme-mode">Dark</label>
+                </div>
+                <button type="button" class="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+            </div>
+        </header>
+
+        <!-- Hero -->
+        <section class="vh-100 bg-repeat-0 bg-position-center bg-size-cover overflow-hidden" data-bs-theme="dark" style="background: linear-gradient(to bottom, rgba(99, 102, 241, .9) 30%, rgba(99, 102, 241, 0) 60%), url(assets/img/landing/intro/hero/zzzzbg2A.jpg); background-size: cover;">
+
+            <div class="container vh-100">
+                <div class="row flex-nowrap vh-100">
+                    <div class="col-lg-4 col-md-5 d-flex flex-column text-center text-md-start py-5">
+                     <h2 class="display-3 pt-5 mt-auto mb-4 shadow-lgv  opacity-99 bolder text-above-gradient">I Build Beautiful Products</h2>
+
+
+                       <p class="lead text-light opacity-85 pb-5 mb-0 mb-md-3 shadow-lg gradient-background">Experienced UX/UI Designer<br class="d-none d-md-inline">with a Focus on Innovation</p>
+<!-- Replacing the light/dark switcher with a button -->
+                        <a class="btn btn-primary d-block mx-auto mx-md-0 fs-4 shadow-lg text-above-gradient" href="https://showspace.so/s/jeffrey-neumann-46" target="_blank">View Case Studies</a>
+                        <div class="position-relative d-flex align-items-center justify-content-center justify-content-md-start mb-md-4 mb-lg-5 mt-auto">
+                            <div class="btn btn-icon btn-secondary rounded-circle  mt-5">
+                                <i class="bx bx-chevron-down"></i>
+                            </div><a class="nav-link stretched-link text-light fw-normal opacity-80 py-2 px-0 mt-5" data-scroll="" data-scroll-offset="70" href="#about-me ">View More</a>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start"><img alt="Screens" class="rellax img-fluid d-block mt-n5" data-disable-parallax-down="md" data-rellax-speed="4" height="1390" src="assets/img/landing/intro/hero/screens01.png" width="486"> <img alt="Screens" class="rellax img-fluid d-block mt-5" data-disable-parallax-down="md" data-rellax-speed="-4" height="1470" src="assets/img/landing/intro/hero/screens02.png" width="486"> <img alt="Screens" class="rellax img-fluid d-block" data-disable-parallax-down="md" data-rellax-speed="4" height="1480" src="assets/img/landing/intro/hero/screens03.png" width="486"></div>
+                </div>
+            </div>
+        </section>
+        <div class="container custom-container">
+
+            <div class="row">
+                <div class="col">
+                    <i class="bi bi-asterisk star-icon"></i>
+                </div>
+
+            </div>
+        </div>
+
+
+
+        <!-- Main features (Slider on narrow scrreens) -->
+        <section class="container pt-1 ">
+            <div class="swiper mt-n3 mt-md-0 pt-md-4 pt-lg-5 mx-n2" data-swiper-options='{ "slidesPerView": 1, "spaceBetween": 8, "pagination": { "el": ".swiper-pagination", "clickable": true }, "navigation": { "prevEl": "#prev-news", "nextEl": "#next-news" }, "breakpoints": { "500": { "slidesPerView": 2 }, "700": { "slidesPerView": 3 }, "1000": { "slidesPerView": 4 } } }'>
+                <div class="swiper-wrapper">
+
+                    <!-- Item -->
+                    <div class="swiper-slide h-auto pb-3">
+                        <div class="card card-hover bg-light border-0 animation-on-hover h-100 mx-2">
+                            <!-- Keeping the Lottie animation -->
+                            <lottie-player class="d-dark-mode-none mx-auto mt-2 mb-1" src="assets/json/Animation - 1698370131921.json" background="transparent" speed="1.25" loop style="width: 280px;"></lottie-player>
+                            <div class="card-body fs-lg fw-semibold text-center">User-Centric Design</div>
+                        </div>
+                    </div>
+
+                    <!-- Item -->
+                    <div class="swiper-slide h-auto pb-3">
+                        <div class="card card-hover bg-light border-0 animation-on-hover h-100 mx-2">
+                            <!-- Keeping the Lottie animation -->
+                            <lottie-player class="d-dark-mode-none mx-auto mt-4 mb-2" src="assets/json/business-salesman.json" background="transparent" speed="1.25" loop style="width: 180px;"></lottie-player>
+                            <div class="card-body fs-lg fw-semibold text-center">AI-Driven Innovation</div>
+                        </div>
+                    </div>
+
+                    <!-- Item -->
+                    <div class="swiper-slide h-auto pb-3">
+                        <div class="card card-hover bg-light border-0 animation-on-hover h-100 mx-2">
+                            <!-- Keeping the Lottie animation -->
+                            <lottie-player class="d-dark-mode-none mx-auto mt-4 mb-2" src="assets/json/Animation%20-%201698415702053.json" background="transparent" speed="1.25" loop style="width: 180px;"></lottie-player>
+                            <div class="card-body fs-lg fw-semibold text-center">Digital Animation</div>
+                        </div>
+                    </div>
+
+                    <!-- Item -->
+                    <div class="swiper-slide h-auto pb-3">
+                        <div class="card card-hover bg-light border-0 animation-on-hover h-100 mx-2">
+                            <!-- Keeping the Lottie animation -->
+                            <lottie-player class="d-dark-mode-none mx-auto mt-4 mb-2" src="assets/json/Animation%20-%201698416184680.json" background="transparent" speed="1.25" loop style="width: 180px;"></lottie-player>
+                            <div class="card-body fs-lg fw-semibold text-center"> Product Consulting</div>
+                        </div>
+                    </div>
+
+
+                    <!-- Item -->
+                    <div class="swiper-slide h-auto pb-3">
+                        <div class="card card-hover bg-light border-0 animation-on-hover h-100 mx-2">
+                            <lottie-player class="d-dark-mode-none mx-auto mt-4 mb-2" src="assets/json/animation-feature-4-light.json" background="transparent" speed="1.25" loop style="width: 180px;"></lottie-player>
+                            <lottie-player class="d-none d-dark-mode-block mx-auto mt-4 mb-2" src="assets/json/animation-feature-4-dark.json" background="transparent" speed="1.25" loop style="width: 180px;"></lottie-player>
+                            <div class="card-body fs-lg fw-semibold text-center">Interaction Desiign</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-pagination position-relative bottom-0 mt-2"></div>
+            </div>
+        </section>
+
+        <!-- My Scroller -->
+        <div id=scroller-container class="shadow-lg">
+            <div id=scroller>
+                <div class=scroll-item><img src=assets/img/ai/23.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=assets/img/ai/cool%20ux%20copy.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class="scroll-item horizontal-video-container">
+                    <video class=square-video autoplay loop muted>
+                        <source src=assets/videos/red-shoes.mp4 type=video/mp4> Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class=scroll-item><img src=images/Frame%2048095435.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=images/cool-screens.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=assets/img/ai/04.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class="scroll-item square-container">
+                    <video class=square-video autoplay loop muted>
+                        <source src=assets/videos/Untitled_video.mp4 type=video/mp4> Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class=scroll-item><img src=assets/img/ai/shoes-glowing.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=assets/img/ai/supercar.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=assets/img/ai/888.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=assets/img/ai/666.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=assets/img/ai/111.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=images/Frame%2048095435.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class="scroll-item square-container">
+                    <video class=square-video autoplay loop muted>
+                        <source src=assets/videos/ML-video.mp4 type=video/mp4> Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class=scroll-item><img src=assets/img/ai/30.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=assets/img/ai/shoes-2.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=assets/img/ai/08.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=assets/img/ai/1111.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=assets/img/ai/art%20mobile%20screens.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=assets/img/ai/25.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class="scroll-item square-container">
+                    <video class=square-video autoplay loop muted>
+                        <source src=assets/videos/jump-rope2.mp4 type=video/mp4> Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class=scroll-item><img src=assets/img/ai/24.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=assets/img/ai/777.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=assets/img/ai/29.jpeg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=assets/img/ai/555.jpg alt="Image 1" class="img-fluid special-image"></div>
+                <div class=scroll-item><img src=assets/img/ai/23.jpg alt="Image 1" class="img-fluid special-image"></div>
+            </div>
+        </div>
+
+        <!-- Page title -->
+        <section id=design class="container pb-0 mb-md-2 mb-lg-4 mb-xl-0">
+            <div class="row pb-5 pt-5 mb-md-2 mb-lg-4 mb-xl-5">
+                <div class="col-lg-5">
+                    <h1 class="display-2 mb-0 mt-4">Design & Innovation</h1>
+                </div>
+                <div class="col-lg-6 col-xl-5 offset-xl-1 pt-3 pt-sm-4 pt-lg-3">
+                    <p class="fs-xl pb-4 mb-1 mb-md-2 mb-xl-3">With years of experience in digital design, I bring a unique blend of artistic flair and AI-driven innovation to each project. My expertise is in delivering user-centric designs that excel both aesthetically and functionally. Every creation is a step toward the future, meticulously tailored to fulfill the distinct needs and goals of your venture.</p><a class="btn btn-lg btn-primary shadow-primary" href="contact.html">Begin your project with me</a>
+                </div>
+            </div>
+
+        </section>
+
+
+        <section id=portfolio class="text-center py-5">
+
+
+
+            <div class=container>
+
+                <div class=row>
+                    <h2 class="h1 pb-3 mb-2 mb-md-3">Featured Work</h2>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class=card>
+                            <img src=assets/img/ai/supercar.jpg class=portfolio-image alt="Project 1">
+                            <div class=card-body>
+                                <h5 class=card-title>AI-Driven Car Design</h5>
+                                <p class=card-text>Futuristic Concepts for the Next Generation of Mobility</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class=card>
+                            <video class="square-video portfolio-image" autoplay loop muted>
+                                <source src=assets/videos/Untitled_video.mp4 type=video/mp4> Your browser does not support the video tag.
+                            </video>
+                            <div class=card-body>
+                                <h5 class=card-title>Promotional Video</h5>
+                                <p class=card-text>Showcasing the Future of User-Centered Design</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class=card>
+                            <img src=assets/img/ai/08.jpg class=portfolio-image alt="Project 1">
+                            <div class=card-body>
+                                <h5 class=card-title>Digital Platforms</h5>
+                                <p class=card-text>Seamless User Interactions Across Devices</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class=card>
+                            <img src=assets/img/ai/cats-city.jpg class=portfolio-image alt="New Project">
+                            <div class=card-body>
+                                <h5 class=card-title>HUD PBCA Screen</h5>
+                                <p class=card-text>AI-Enhanced User Interface for Streamlined Services </p>
+                            </div>
+                        </div>
+                    </div>
+                </div><br>
+                <div class=row>
+                    <div class="col-lg-3 col-md-6">
+                        <div class=card>
+                            <img src=assets/img/cats/CATS2.jpg class=portfolio-image alt="Project 1">
+                            <div class=card-body>
+                                <h5 class=card-title>Legacy Transformation</h5>
+                                <p class=card-text>Modernizing Legacy Systems for Today's Needs</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class=card>
+                            <img src=assets/img/ai/07.jpg class=portfolio-image alt="New Project 1">
+                            <div class=card-body>
+                                <h5 class=card-title>Data-Driven Dashboards</h5>
+                                <p class=card-text>Visualizing Complex Data for Easy Interpretation</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class=card>
+                            <img src=assets/img/mobile/mobile%20screens.jpg class=portfolio-image alt="Project 1">
+                            <div class=card-body>
+                                <h5 class=card-title>Cross-Platform Apps</h5>
+                                <p class=card-text>iOS & Android Solutions for Diverse User Needs</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class=card>
+                            <img src=assets/img/web2/pbcany.jpg class=portfolio-image alt="Project 1">
+                            <div class=card-body>
+                                <h5 class=card-title>Web Applications<br></h5>
+                                <p class=card-text>Scalable and Responsive Designs for All Devices</p>
+                            </div>
+                        </div>
+                    </div>
+                </div><br>
+                <div class=row>
+                    <div class="col-lg-3 col-md-6">
+                        <div class=card>
+                            <img src=assets/img/ai/4screens.jpg class=portfolio-image alt="Project 1">
+                            <div class=card-body>
+                                <h5 class=card-title>UX/AI Analytics</h5>
+                                <p class=card-text>Mobile UI for Personalized Shopping</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class=card>
+                            <img src=assets/img/ai/2%20shoe%20screens.jpg class=portfolio-image alt="Project 1">
+                            <div class=card-body>
+                                <h5 class=card-title>Shoe Comparision</h5>
+                                <p class=card-text>Streamlining Mobile Transactions for Enhanced UX</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class=card>
+                            <video class="square-video portfolio-image" autoplay loop muted>
+                                <source src=assets/videos/ML-video.mp4 type=video/mp4> Your browser does not support the video tag.
+                            </video>
+                            <div class=card-body>
+                                <h5 class=card-title>Learning-Enhanced UX</h5>
+                                <p class=card-text>Navigating the Intersection of AI and User Experience</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class=card>
+                            <img src=assets/img/ai/cool%20ux%20copy.jpg class=portfolio-image alt="Project 1">
+                            <div class=card-body>
+                                <h5 class=card-title>UX/UI AI-Powered (UCD) </h5>
+                                <p class=card-text> A Unique Catalyst for User Engagement</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- What we offer -->
+
+        <section id=offer class="container pb-5 mb-md-2 mb-lg-4 mb-xl-5">
+            <div class="container">
+                <h2 class="h1 pb-3 mb-2 mb-md-3">What I Have to Offer</h2>
+                <div class="d-flex flex-column flex-md-row flex-md-nowrap align-items-start">
+
+
+
+                    <div class="row row-cols-1 row-cols-sm-2 gx-lg-5 g-4">
+                        <div class="col pt-1 pt-sm-2 pt-lg-3">
+                            <i class="bx bx-rocket d-block fs-2 text-primary mb-2 mb-sm-3"></i>
+                            <h3 class="h5 pb-sm-1 mb-2">Innovative Design</h3>
+                            <p class="mb-0">With a rich background in industrial design, I merge creativity with technical expertise to produce revolutionary designs that captivate and connect with your audience.</p>
+                        </div>
+                        <div class="col pt-1 pt-sm-2 pt-lg-3">
+                            <i class="bx bx-like d-block fs-2 text-primary mb-2 mb-sm-3"></i>
+                            <h3 class="h5 pb-sm-1 mb-2">Success Guarantee</h3>
+                            <p class="mb-0">My career is marked by a consistent record of client satisfaction and project triumphs. Your design objectives are my mission.</p>
+                        </div>
+                        <div class="col pt-1 pt-sm-2 pt-lg-3">
+                            <i class="bx bx-group d-block fs-2 text-primary mb-2 mb-sm-3"></i>
+                            <h3 class="h5 pb-sm-1 mb-2">Expertise in Industrial Design</h3>
+                            <p class="mb-0">With a fine arts degree in industrial design, I bring a rare perspective that fuses beauty with practicality, ensuring designs that are not only striking but also supremely user-friendly.</p>
+                        </div>
+                        <div class="col pt-1 pt-sm-2 pt-lg-3">
+                            <i class="bx bx-time-five d-block fs-2 text-primary mb-2 mb-sm-3"></i>
+                            <h3 class="h5 pb-sm-1 mb-2">On Time Service</h3>
+                            <p class="mb-0"> In today's fast-paced world, I deliver exceptional designs promptly, honoring both time and the integrity of the creative vision.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- How it works (Slider) -->
+        <section class="position-relative bg-secondary py-5">
+            <div class="container mt-3 pt-md-2 pt-lg-4 pb-2 pb-md-4 pb-lg-5">
+                <h2 class="h1 text-center pb-2 pb-md-0 mb-4 mb-md-5">Mobile Screens Samples</h2>
+                <div class="position-relative mx-5">
+
+                    <!-- Slider prev/next buttons -->
+                    <button type="button" id="prev-screen" class="btn btn-prev btn-icon position-absolute top-50 start-0 ms-n5 translate-middle-y" aria-label="Previous">
+                        <i class="bx bx-chevron-left"></i>
+                    </button>
+                    <button type="button" id="next-screen" class="btn btn-next btn-icon position-absolute top-50 end-0 me-n5 translate-middle-y" aria-label="Next">
+                        <i class="bx bx-chevron-right"></i>
+                    </button>
+
+                    <!-- Phone frame -->
+                    <div class="position-absolute top-0 start-50 translate-middle-x h-100 w-100 w-md-33 zindex-5">
+                        <div class="d-flex bg-repeat-0 bg-size-cover w-100 h-100 mx-auto" style="max-width: 328px; background-image: url(assets/img/landing/app-showcase-1/screens/phone-frame.png);"></div>
+                    </div>
+
+                    <!-- Phone screen -->
+                    <div class="position-absolute top-0 start-50 translate-middle-x h-100 w-100 w-md-33">
+                        <div class="d-flex bg-repeat-0 bg-size-cover w-100 h-100 mx-auto" style="max-width: 328px; background-image: url(assets/img/landing/app-showcase-1/screens/phone-screen.png);"></div>
+                    </div>
+
+
+
+                    <!-- Swiper slider -->
+                    <div class="swiper mobile-app-slider" data-swiper-options='{
+              "slidesPerView": 1,
+              "centeredSlides": true,
+              "loop": true,
+              "tabs": true,
+              "pagination": {
+                "el": "#swiper-progress",
+                "type": "progressbar"
+              },
+              "navigation": {
+                "prevEl": "#prev-screen",
+                "nextEl": "#next-screen"
+              },
+              "breakpoints": {
+                "768": { "slidesPerView": 3 }
+              }
+            }'>
+                        <div class="swiper-wrapper">
+
+                            <!-- Item -->
+                            <div class="swiper-slide" data-swiper-tab="#text-1">
+                                <img src="assets/img/landing/app-showcase-1/screens/01.png" class="d-block mx-auto" width="328" alt="Screen">
+                            </div>
+
+                            <!-- Item -->
+                            <div class="swiper-slide" data-swiper-tab="#text-2">
+                                <img src="assets/img/landing/app-showcase-1/screens/02.png" class="d-block mx-auto" width="328" alt="Screen">
+                            </div>
+
+                            <!-- Item -->
+                            <div class="swiper-slide" data-swiper-tab="#text-3">
+                                <img src="assets/img/landing/app-showcase-1/screens/13.png" class="d-block mx-auto" width="328" alt="Screen">
+                            </div>
+
+                            <!-- Item -->
+                            <div class="swiper-slide" data-swiper-tab="#text-3">
+                                <img src="assets/img/landing/app-showcase-1/screens/03.png" class="d-block mx-auto" width="328" alt="Screen">
+                            </div>
+
+                            <!-- Item -->
+                            <div class="swiper-slide" data-swiper-tab="#text-4">
+                                <img src="assets/img/landing/app-showcase-1/screens/04.png" class="d-block mx-auto" width="328" alt="Screen">
+                            </div>
+
+                            <!-- Item -->
+                            <div class="swiper-slide" data-swiper-tab="#text-3">
+                                <img src="assets/img/landing/app-showcase-1/screens/05.png" class="d-block mx-auto" width="328" alt="Screen">
+                            </div>
+
+                            <!-- Item -->
+                            <div class="swiper-slide" data-swiper-tab="#text-4">
+                                <img src="assets/img/landing/app-showcase-1/screens/06.png" class="d-block mx-auto" width="328" alt="Screen">
+                            </div>
+
+                            <!-- Item -->
+                            <div class="swiper-slide" data-swiper-tab="#text-4">
+                                <img src="assets/img/landing/app-showcase-1/screens/14.png" class="d-block mx-auto" width="328" alt="Screen">
+                            </div>
+
+
+                            <!-- Item -->
+                            <div class="swiper-slide" data-swiper-tab="#text-2">
+                                <img src="assets/img/landing/app-showcase-1/screens/07.png" class="d-block mx-auto" width="328" alt="Screen">
+                            </div>
+
+                            <!-- Item -->
+                            <div class="swiper-slide" data-swiper-tab="#text-3">
+                                <img src="assets/img/landing/app-showcase-1/screens/08.png" class="d-block mx-auto" width="328" alt="Screen">
+                            </div>
+
+                            <!-- Item -->
+                            <div class="swiper-slide" data-swiper-tab="#text-4">
+                                <img src="assets/img/landing/app-showcase-1/screens/09.png" class="d-block mx-auto" width="328" alt="Screen">
+                            </div>
+
+                            <!-- Item -->
+                            <div class="swiper-slide" data-swiper-tab="#text-3">
+                                <img src="assets/img/landing/app-showcase-1/screens/10.png" class="d-block mx-auto" width="328" alt="Screen">
+                            </div>
+
+                            <!-- Item -->
+                            <div class="swiper-slide" data-swiper-tab="#text-4">
+                                <img src="assets/img/landing/app-showcase-1/screens/11.png" class="d-block mx-auto" width="328" alt="Screen">
+                            </div>
+                            <!-- Item -->
+                            <div class="swiper-slide" data-swiper-tab="#text-4">
+                                <img src="assets/img/landing/app-showcase-1/screens/12.png" class="d-block mx-auto" width="328" alt="Screen">
+                            </div>
+
+
+
+
+                            <!-- Item -->
+                            <div class="swiper-slide" data-swiper-tab="#text-2">
+                                <img src="assets/img/landing/app-showcase-1/screens/15.png" class="d-block mx-auto" width="328" alt="Screen">
+                            </div>
+
+                            <!-- Item -->
+                            <div class="swiper-slide" data-swiper-tab="#text-3">
+                                <img src="assets/img/landing/app-showcase-1/screens/16.png" class="d-block mx-auto" width="328" alt="Screen">
+                            </div>
+
+
+
+                            <!-- Item -->
+                            <div class="swiper-slide" data-swiper-tab="#text-3">
+                                <img src="assets/img/landing/app-showcase-1/screens/18.png" class="d-block mx-auto" width="328" alt="Screen">
+                            </div>
+
+                            <!-- Item -->
+                            <div class="swiper-slide" data-swiper-tab="#text-4">
+                                <img src="assets/img/landing/app-showcase-1/screens/19.png" class="d-block mx-auto" width="328" alt="Screen">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Swiper tabs (Description text) -->
+
+            </div>
+
+            <!-- Slider progress -->
+            <div id="swiper-progress" class="swiper-pagination bottom-0" style="top: auto;"></div>
+        </section>
+
+        <section>
+
+            <img alt="JFSN" src="assets/img/mobile/mobile-screens-1.jpg" width="100%">
+
+
+        </section>
+
+        <!-- How we work (Steps) -->
+        <section id=work class="container pb-5 mb-md-2 mb-lg-4 mb-xl-5">
+
+
+
+            <h2 class="h1 pb-2 pb-md-0 mb-4 mb-md-5 mt-5 ">How I Work</h2>
+            <div class="steps steps-sm steps-horizontal-md pb-2 pb-sm-3">
+                <div class="step">
+                    <div class="step-number">
+                        <div class="step-number-inner">
+                            1
+                        </div>
+                    </div>
+                    <div class="step-body">
+                        <h3 class="h4 mb-3">Problem Identification</h3>
+                        <p class="mb-0"> I delve deep to uncover the core design challenges, setting the stage for impactful solutions.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">
+                        <div class="step-number-inner">
+                            2
+                        </div>
+                    </div>
+                    <div class="step-body">
+                        <h3 class="h4 mb-3">User research</h3>
+                        <p class="mb-0"> Employing both qualitative and quantitative approaches, I decode user needs, behaviors, and pain points.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">
+                        <div class="step-number-inner">
+                            3
+                        </div>
+                    </div>
+                    <div class="step-body">
+                        <h3 class="h4 mb-3"> Prototyping</h3>
+                        <p class="mb-0"> Wireframes and mockups bring the user interface to life, facilitating usability testing from the get-go.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">
+                        <div class="step-number-inner">
+                            4
+                        </div>
+                    </div>
+                    <div class="step-body">
+                        <h3 class="h4 mb-3">Design & Development</h3>
+                        <p class="mb-0">Crafting a Minimum Viable Product, I validate design concepts and refine them based on user feedback.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brands (Carousel) -->
+        <section class="container pb-5 mb-xl-4">
+            <h2 class="text-center pb-md-2">A Trusted Collaborator for Industry Innovators</h2>
+            <div class="swiper mx-n2" data-swiper-options='{ "slidesPerView": 2, "pagination": { "el": ".swiper-pagination", "clickable": true }, "breakpoints": { "500": { "slidesPerView": 3, "spaceBetween": 8 }, "650": { "slidesPerView": 4, "spaceBetween": 8 }, "900": { "slidesPerView": 5, "spaceBetween": 8 }, "1100": { "slidesPerView": 6, "spaceBetween": 8 } } }'>
+                <div class="swiper-wrapper swiper-flex-container">
+                    <!-- Item -->
+                    <div class="swiper-slide py-3">
+                        <a class="card card-body card-hover px-2 mx-2" href="#"><img alt="Brand" class="d-block mx-auto my-2" src="assets/img/logos/med.jpeg" width="100"></a>
+                    </div><!-- Item -->
+                    <div class="swiper-slide py-3">
+                        <a class="card card-body card-hover px-2 mx-2" href="#"><img alt="Brand" class="d-block mx-auto my-2" src="assets/img/logos/ge.png" width="100"></a>
+                    </div><!-- Item -->
+                    <div class="swiper-slide py-3">
+                        <a class="card card-body card-hover px-2 mx-2" href="#"><img alt="Brand" class="d-block mx-auto my-2" src="assets/img/logos/kent.png" width="100"></a>
+                    </div><!-- Item -->
+                    <div class="swiper-slide py-3">
+                        <a class="card card-body card-hover px-2 mx-2" href="#"><img alt="Brand" class="d-block mx-auto my-2" src="assets/img/logos/gm.png" width="100"></a>
+                    </div><!-- Item -->
+                    <div class="swiper-slide py-3">
+                        <a class="card card-body card-hover px-2 mx-2" href="#"><img alt="Brand" class="d-block mx-auto my-2" src="assets/img/logos/HBS.jpg" width="100"></a>
+                    </div>
+                    <!-- Item -->
+                    <div class="swiper-slide py-3">
+                        <a class="card card-body card-hover px-2 mx-2" href="#"><img alt="Brand" class="d-block mx-auto my-2" src="assets/img/logos/tri-c.png" width="100"></a>
+                    </div>
+                    <!-- Item -->
+                    <div class="swiper-slide py-3">
+                        <a class="card card-body card-hover px-2 mx-2" href="#"><img alt="Brand" class="d-block mx-auto my-2" src="assets/img/logos/EY_logo_2019.svg.png" width="100"></a>
+                    </div>
+                </div><!-- Pagination (bullets) -->
+                <div class="swiper-pagination position-relative pt-2 mt-4"></div>
+            </div>
+        </section>
+        <!-- Image + Text sections -->
+        <section class="container pb-sm-1 pb-md-3">
+            <!-- Row 1 -->
+            <div class="row align-items-lg-center pb-5 mb-2 mb-lg-4 mb-xl-5">
+                <div class="col-md-6 mb-4 mb-md-0"><img alt="Image" class="rounded-3" src="assets/img/services/single/vvvvv.png"></div>
+                <div class="col-md-6">
+                    <div class="ps-xl-5 ms-md-2 ms-lg-4">
+                        <h2 class="h1 mb-3 mb-sm-4">Tailored Solutions for Your Project</h2>
+                        <p class="mb-4 mb-lg-5">My design process is adaptable, ensuring a collaboration that is both seamless and effective.</p><a class="btn btn-lg btn-primary shadow-primary" href="contact.html">Begin Your Project</a>
+                    </div>
+                </div>
+            </div><!-- Row 2 -->
+            <div class="row align-items-lg-center pt-md-3 pb-5 mb-2 mb-lg-4 mb-xl-5">
+                <div class="col-md-6 order-md-2 mb-4 mb-md-0"><img alt="Image" class="rounded-3" src="assets/img/services/single/image02%202.jpg"></div>
+                <div class="col-md-6 order-md-1">
+                    <div class="pe-xl-5 me-md-2 me-lg-4">
+                        <h2 class="h1 mb-3 mb-sm-4">Personalized Product Development</h2>
+                        <p class="mb-3 mb-sm-4">I deliver bespoke web and mobile solutions that align with your business objectives, guaranteeing quality and exceptional service.</p>
+                        <ul class="list-unstyled mb-0">
+                            <li class="d-flex mb-2"><i class="bx bx-check text-primary lead me-2"></i> Focused Design Approach</li>
+                            <li class="d-flex mb-2"><i class="bx bx-check text-primary lead me-2"></i> Art Meets Technology</li>
+                            <li class="d-flex"><i class="bx bx-check text-primary lead me-2"></i> Consistent Excellence</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section><!-- CTA -->
+
+
+    </main>
+    <!-- Footer -->
+    <section class="position-relative bg-dark py-5">
+        <span class="position-absolute top-0 start-0 w-100 h-100" style="background-color: rgba(255, 255, 255, .05)"></span>
+        <div class="container position-relative zindex-5 text-center my-xl-3 py-1 py-md-4 py-lg-5">
+            <p class="lead text-light opacity-70 mb-3">Ready to get started?</p>
+            <h2 class="h1 text-light pb-3 pb-lg-0 mb-lg-5">Launch Your Project with Me</h2><a class="btn btn-primary shadow-primary btn-lg" href="contact.html">Work with me</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p style="position: relative; right: -90px;">&copy; &copy; All rights reserved. Portfolio of<img alt="JFSN" src="assets/img/me-for-website.png" width="107"><a class="nav-link d-inline-block p-0" href="http://www.jfsn.com/" rel="noopener" target="_blank">Jeffrey Francis Stanley Neumann</a><span class="text-light opacity-50"> &nbsp;A man who wears many hats.</span></p>
+            <!--  <ul class="footer-social-links">
+                <li><a href="https://linkedin.com/in/yourprofile">LinkedIn</a></li>
+                <li><a href="https://twitter.com/yourprofile">Twitter</a></li>
+                <li><a href="https://github.com/yourprofile">GitHub</a></li>
+            </ul>-->
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <a href="#top" class="btn-scroll-top" data-scroll>
+        <span class="btn-scroll-top-tooltip text-muted fs-sm me-2">Top</span>
+        <i class="btn-scroll-top-icon bx bx-chevron-up"></i>
+    </a>
+
+    <!-- My Scroller Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js">
+    </script>
+
+    <!-- Vendor Scripts -->
+    <script src="assets/vendor/rellax/rellax.min.js"></script>
+    <script src="assets/vendor/@lottiefiles/lottie-player/dist/lottie-player.js"></script>
+    <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+    <!-- Main Theme Script -->
+    <script src="assets/js/theme.min.js"></script>
+</body>
+
+</html>

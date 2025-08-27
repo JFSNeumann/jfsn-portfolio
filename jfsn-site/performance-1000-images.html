@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JFSN Gallery - 1000+ Images Performance Test</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!-- Performance monitoring for large-scale gallery -->
+    <style>
+        /* Critical CSS for 1000+ images */
+        .performance-dashboard {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 12px;
+            z-index: 10000;
+            min-width: 250px;
+        }
+        
+        .perf-metric {
+            margin: 5px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .perf-value.good { color: #10b981; }
+        .perf-value.warning { color: #f59e0b; }
+        .perf-value.critical { color: #ef4444; }
+        
+        .virtual-stats {
+            border-top: 1px solid #333;
+            margin-top: 10px;
+            padding-top: 10px;
+        }
+        
+        /* Minimal gallery styles for testing */
+        #galleryGrid {
+            max-width: 1400px;
+            margin: 100px auto 0;
+            padding: 2rem;
+            background: #f8fafc;
+        }
+        
+        .gallery-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .gallery-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-image.loaded {
+            opacity: 1;
+        }
+        
+        .gallery-info {
+            padding: 10px 0;
+        }
+        
+        .gallery-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 5px 0;
+        }
+        
+        .gallery-category {
+            background: #6366f1;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 15px;
+            font-size: 12px;
+            display: inline-block;
+        }
+        
+        .gallery-meta {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        /* Loading indicators */
+        .loading-indicator {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .chunk-loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #6366f1;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Performance Dashboard -->
+    <div class="performance-dashboard" id="perfDashboard">
+        <h4>🚀 1000+ Images Performance</h4>
+        
+        <div class="perf-metric">
+            <span>Images Loaded:</span>
+            <span class="perf-value" id="imagesLoaded">0</span>
+        </div>
+        
+        <div class="perf-metric">
+            <span>Chunks Cached:</span>
+            <span class="perf-value" id="chunksCached">0</span>
+        </div>
+        
+        <div class="perf-metric">
+            <span>Memory Usage:</span>
+            <span class="perf-value" id="memoryUsage">0KB</span>
+        </div>
+        
+        <div class="perf-metric">
+            <span>FPS:</span>
+            <span class="perf-value" id="fps">60</span>
+        </div>
+        
+        <div class="virtual-stats">
+            <div class="perf-metric">
+                <span>Rendered Items:</span>
+                <span class="perf-value" id="renderedItems">0</span>
+            </div>
+            
+            <div class="perf-metric">
+                <span>Total Items:</span>
+                <span class="perf-value" id="totalItems">0</span>
+            </div>
+            
+            <div class="perf-metric">
+                <span>Scroll Position:</span>
+                <span class="perf-value" id="scrollPos">0px</span>
+            </div>
+        </div>
+        
+        <div style="margin-top: 10px; font-size: 10px; opacity: 0.7;">
+            Performance Target: 60fps, <50ms chunk load
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div class="loading-indicator" id="loadingIndicator">
+        <div class="chunk-loader"></div>
+        <div style="margin-top: 10px;">Loading metadata chunks...</div>
+    </div>
+
+    <!-- Gallery Container -->
+    <div id="galleryGrid"></div>
+
+    <!-- Virtual Gallery Script -->
+    <script src="assets/js/virtual-gallery.js"></script>
+
+    <!-- Performance Monitoring -->
+    <script>
+        class PerformanceMonitor {
+            constructor() {
+                this.fps = 60;
+                this.frameCount = 0;
+                this.lastTime = performance.now();
+                this.startMonitoring();
+            }
+
+            startMonitoring() {
+                // FPS monitoring
+                this.monitorFPS();
+                
+                // Scroll position monitoring
+                window.addEventListener('scroll', () => {
+                    document.getElementById('scrollPos').textContent = `${Math.round(window.pageYOffset)}px`;
+                });
+
+                // Update stats every second
+                setInterval(() => this.updateStats(), 1000);
+            }
+
+            monitorFPS() {
+                const currentTime = performance.now();
+                this.frameCount++;
+
+                if (currentTime >= this.lastTime + 1000) {
+                    this.fps = Math.round((this.frameCount * 1000) / (currentTime - this.lastTime));
+                    this.frameCount = 0;
+                    this.lastTime = currentTime;
+                    
+                    const fpsElement = document.getElementById('fps');
+                    fpsElement.textContent = `${this.fps}fps`;
+                    fpsElement.className = 'perf-value ' + (this.fps >= 55 ? 'good' : this.fps >= 30 ? 'warning' : 'critical');
+                }
+
+                requestAnimationFrame(() => this.monitorFPS());
+            }
+
+            updateStats() {
+                if (window.gallery) {
+                    const stats = window.gallery.getPerformanceStats();
+                    
+                    document.getElementById('renderedItems').textContent = stats.renderedItems;
+                    document.getElementById('totalItems').textContent = stats.totalItems;
+                    document.getElementById('chunksCached').textContent = stats.cachedChunks;
+                    document.getElementById('memoryUsage').textContent = stats.memoryUsage;
+                    
+                    // Count loaded images
+                    const loadedImages = document.querySelectorAll('.gallery-image.loaded').length;
+                    document.getElementById('imagesLoaded').textContent = loadedImages;
+                }
+
+                // Memory usage estimation
+                if (performance.memory) {
+                    const memMB = Math.round(performance.memory.usedJSHeapSize / 1024 / 1024);
+                    const memElement = document.getElementById('memoryUsage');
+                    memElement.textContent = `${memMB}MB`;
+                    memElement.className = 'perf-value ' + (memMB < 100 ? 'good' : memMB < 200 ? 'warning' : 'critical');
+                }
+            }
+        }
+
+        // Initialize performance monitoring
+        document.addEventListener('DOMContentLoaded', () => {
+            new PerformanceMonitor();
+
+            // Show loading indicator during initialization
+            const loading = document.getElementById('loadingIndicator');
+            loading.style.display = 'block';
+
+            // Hide loading when gallery is ready
+            setTimeout(() => {
+                loading.style.display = 'none';
+            }, 2000);
+        });
+
+        // Console performance logging
+        console.log(`
+🚀 JFSN Gallery Performance Test
+================================
+Target: 1000+ images with <50ms load times
+Virtual scrolling: ✅ Enabled
+Chunked metadata: ✅ Enabled
+Image lazy loading: ✅ Enabled
+Performance monitoring: ✅ Active
+
+Watch the dashboard for real-time metrics!
+        `);
+    </script>
+</body>
+</html>

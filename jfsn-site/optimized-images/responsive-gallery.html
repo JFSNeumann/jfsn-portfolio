@@ -1,0 +1,1982 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JFSN Responsive Gallery - Optimized Images</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8fafc;
+            margin: 0;
+            padding: 20px;
+        }
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: white;
+            border-radius: 20px;
+        }
+        .gallery-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .gallery-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        .gallery-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: #f0f0f0;
+            transition: transform 0.6s ease;
+        }
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.05);
+        }
+        .gallery-info {
+            padding: 1.5rem;
+        }
+        .gallery-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+        .gallery-meta {
+            font-size: 0.875rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+        .compression-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            background: #10b981;
+            color: white;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        .loading-placeholder {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .performance-stats {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .stat-item {
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 10px;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #6366f1;
+        }
+        .stat-label {
+            font-size: 0.875rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="gallery-header">
+        <h1>JFSN Responsive Gallery</h1>
+        <p>Optimized Images with Advanced Lazy Loading</p>
+    </div>
+    
+    <div class="performance-stats">
+        <h3>Optimization Results</h3>
+        <div class="stat-grid">
+
+            <div class="stat-item">
+                <div class="stat-number">50</div>
+                <div class="stat-label">Images Processed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">77.5%</div>
+                <div class="stat-label">Size Reduction</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">16.1MB</div>
+                <div class="stat-label">Original Size</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">3.6MB</div>
+                <div class="stat-label">Optimized Size</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="gallery-grid">
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/01_xlarge.webp 1x,
+                                large/webp/01_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/01_large.webp 1x,
+                                medium/webp/01_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/01_small.webp 1x,
+                                medium/webp/01_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/01_medium.webp" 
+                     alt="01" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">01</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 836.5KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 84.1% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/40_xlarge.webp 1x,
+                                large/webp/40_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/40_large.webp 1x,
+                                medium/webp/40_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/40_small.webp 1x,
+                                medium/webp/40_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/40_medium.webp" 
+                     alt="40" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">40</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 52.4KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 58.6% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/17_xlarge.webp 1x,
+                                large/webp/17_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/17_large.webp 1x,
+                                medium/webp/17_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/17_small.webp 1x,
+                                medium/webp/17_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/17_medium.webp" 
+                     alt="17" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">17</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 103.5KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 70.9% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/37_xlarge.webp 1x,
+                                large/webp/37_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/37_large.webp 1x,
+                                medium/webp/37_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/37_small.webp 1x,
+                                medium/webp/37_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/37_medium.webp" 
+                     alt="37" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">37</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 224.7KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 77.9% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/21_xlarge.webp 1x,
+                                large/webp/21_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/21_large.webp 1x,
+                                medium/webp/21_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/21_small.webp 1x,
+                                medium/webp/21_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/21_medium.webp" 
+                     alt="21" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">21</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 227.4KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 65.5% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/20_xlarge.webp 1x,
+                                large/webp/20_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/20_large.webp 1x,
+                                medium/webp/20_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/20_small.webp 1x,
+                                medium/webp/20_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/20_medium.webp" 
+                     alt="20" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">20</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 123.5KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 75.1% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/36_xlarge.webp 1x,
+                                large/webp/36_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/36_large.webp 1x,
+                                medium/webp/36_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/36_small.webp 1x,
+                                medium/webp/36_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/36_medium.webp" 
+                     alt="36" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">36</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 126.8KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 61.8% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/16_xlarge.webp 1x,
+                                large/webp/16_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/16_large.webp 1x,
+                                medium/webp/16_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/16_small.webp 1x,
+                                medium/webp/16_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/16_medium.webp" 
+                     alt="16" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">16</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 126.7KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 79.4% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/41_xlarge.webp 1x,
+                                large/webp/41_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/41_large.webp 1x,
+                                medium/webp/41_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/41_small.webp 1x,
+                                medium/webp/41_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/41_medium.webp" 
+                     alt="41" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">41</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 236.6KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 61.6% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/31_xlarge.webp 1x,
+                                large/webp/31_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/31_large.webp 1x,
+                                medium/webp/31_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/31_small.webp 1x,
+                                medium/webp/31_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/31_medium.webp" 
+                     alt="31" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">31</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 593.1KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 77.6% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/27_xlarge.webp 1x,
+                                large/webp/27_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/27_large.webp 1x,
+                                medium/webp/27_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/27_small.webp 1x,
+                                medium/webp/27_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/27_medium.webp" 
+                     alt="27" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">27</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 98.0KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 69.6% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/07_xlarge.webp 1x,
+                                large/webp/07_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/07_large.webp 1x,
+                                medium/webp/07_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/07_small.webp 1x,
+                                medium/webp/07_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/07_medium.webp" 
+                     alt="07" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">07</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 140.9KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 63.8% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/50_xlarge.webp 1x,
+                                large/webp/50_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/50_large.webp 1x,
+                                medium/webp/50_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/50_small.webp 1x,
+                                medium/webp/50_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/50_medium.webp" 
+                     alt="50" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">50</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 648.3KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 81.8% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/46_xlarge.webp 1x,
+                                large/webp/46_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/46_large.webp 1x,
+                                medium/webp/46_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/46_small.webp 1x,
+                                medium/webp/46_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/46_medium.webp" 
+                     alt="46" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">46</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 382.5KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 79.1% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/11_xlarge.webp 1x,
+                                large/webp/11_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/11_large.webp 1x,
+                                medium/webp/11_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/11_small.webp 1x,
+                                medium/webp/11_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/11_medium.webp" 
+                     alt="11" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">11</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 562.0KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 78.4% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/10_xlarge.webp 1x,
+                                large/webp/10_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/10_large.webp 1x,
+                                medium/webp/10_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/10_small.webp 1x,
+                                medium/webp/10_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/10_medium.webp" 
+                     alt="10" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">10</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 357.7KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 86.2% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/47_xlarge.webp 1x,
+                                large/webp/47_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/47_large.webp 1x,
+                                medium/webp/47_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/47_small.webp 1x,
+                                medium/webp/47_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/47_medium.webp" 
+                     alt="47" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">47</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 305.6KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 76.5% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/06_xlarge.webp 1x,
+                                large/webp/06_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/06_large.webp 1x,
+                                medium/webp/06_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/06_small.webp 1x,
+                                medium/webp/06_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/06_medium.webp" 
+                     alt="06" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">06</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 289.0KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 72.8% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/26_xlarge.webp 1x,
+                                large/webp/26_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/26_large.webp 1x,
+                                medium/webp/26_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/26_small.webp 1x,
+                                medium/webp/26_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/26_medium.webp" 
+                     alt="26" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">26</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 628.8KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 81.1% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/30_xlarge.webp 1x,
+                                large/webp/30_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/30_large.webp 1x,
+                                medium/webp/30_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/30_small.webp 1x,
+                                medium/webp/30_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/30_medium.webp" 
+                     alt="30" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">30</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 313.9KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 75.4% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/25_xlarge.webp 1x,
+                                large/webp/25_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/25_large.webp 1x,
+                                medium/webp/25_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/25_small.webp 1x,
+                                medium/webp/25_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/25_medium.webp" 
+                     alt="25" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">25</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 744.1KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 84.6% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/33_xlarge.webp 1x,
+                                large/webp/33_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/33_large.webp 1x,
+                                medium/webp/33_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/33_small.webp 1x,
+                                medium/webp/33_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/33_medium.webp" 
+                     alt="33" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">33</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 509.3KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 71.6% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/48_xlarge.webp 1x,
+                                large/webp/48_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/48_large.webp 1x,
+                                medium/webp/48_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/48_small.webp 1x,
+                                medium/webp/48_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/48_medium.webp" 
+                     alt="48" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">48</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 298.2KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 71.9% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/09_xlarge.webp 1x,
+                                large/webp/09_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/09_large.webp 1x,
+                                medium/webp/09_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/09_small.webp 1x,
+                                medium/webp/09_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/09_medium.webp" 
+                     alt="09" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">09</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 422.5KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 74.6% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/29_xlarge.webp 1x,
+                                large/webp/29_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/29_large.webp 1x,
+                                medium/webp/29_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/29_small.webp 1x,
+                                medium/webp/29_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/29_medium.webp" 
+                     alt="29" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">29</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 24.3KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> -56.3% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/13_xlarge.webp 1x,
+                                large/webp/13_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/13_large.webp 1x,
+                                medium/webp/13_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/13_small.webp 1x,
+                                medium/webp/13_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/13_medium.webp" 
+                     alt="13" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">13</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 729.9KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 84.7% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/44_xlarge.webp 1x,
+                                large/webp/44_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/44_large.webp 1x,
+                                medium/webp/44_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/44_small.webp 1x,
+                                medium/webp/44_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/44_medium.webp" 
+                     alt="44" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">44</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 1077.7KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 84.8% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/05_xlarge.webp 1x,
+                                large/webp/05_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/05_large.webp 1x,
+                                medium/webp/05_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/05_small.webp 1x,
+                                medium/webp/05_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/05_medium.webp" 
+                     alt="05" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">05</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 142.4KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 70.0% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/04_xlarge.webp 1x,
+                                large/webp/04_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/04_large.webp 1x,
+                                medium/webp/04_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/04_small.webp 1x,
+                                medium/webp/04_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/04_medium.webp" 
+                     alt="04" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">04</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 160.5KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 75.8% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/45_xlarge.webp 1x,
+                                large/webp/45_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/45_large.webp 1x,
+                                medium/webp/45_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/45_small.webp 1x,
+                                medium/webp/45_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/45_medium.webp" 
+                     alt="45" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">45</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 339.3KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 85.1% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/12_xlarge.webp 1x,
+                                large/webp/12_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/12_large.webp 1x,
+                                medium/webp/12_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/12_small.webp 1x,
+                                medium/webp/12_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/12_medium.webp" 
+                     alt="12" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">12</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 422.5KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 74.6% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/28_xlarge.webp 1x,
+                                large/webp/28_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/28_large.webp 1x,
+                                medium/webp/28_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/28_small.webp 1x,
+                                medium/webp/28_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/28_medium.webp" 
+                     alt="28" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">28</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 335.3KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 73.5% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/08_xlarge.webp 1x,
+                                large/webp/08_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/08_large.webp 1x,
+                                medium/webp/08_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/08_small.webp 1x,
+                                medium/webp/08_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/08_medium.webp" 
+                     alt="08" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">08</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 158.1KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 85.3% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/49_xlarge.webp 1x,
+                                large/webp/49_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/49_large.webp 1x,
+                                medium/webp/49_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/49_small.webp 1x,
+                                medium/webp/49_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/49_medium.webp" 
+                     alt="49" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">49</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 575.6KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 80.2% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/32_xlarge.webp 1x,
+                                large/webp/32_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/32_large.webp 1x,
+                                medium/webp/32_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/32_small.webp 1x,
+                                medium/webp/32_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/32_medium.webp" 
+                     alt="32" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">32</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 206.8KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 76.2% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/24_xlarge.webp 1x,
+                                large/webp/24_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/24_large.webp 1x,
+                                medium/webp/24_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/24_small.webp 1x,
+                                medium/webp/24_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/24_medium.webp" 
+                     alt="24" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">24</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 43.2KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 62.5% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/39_xlarge.webp 1x,
+                                large/webp/39_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/39_large.webp 1x,
+                                medium/webp/39_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/39_small.webp 1x,
+                                medium/webp/39_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/39_medium.webp" 
+                     alt="39" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">39</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 386.6KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 72.0% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/15_xlarge.webp 1x,
+                                large/webp/15_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/15_large.webp 1x,
+                                medium/webp/15_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/15_small.webp 1x,
+                                medium/webp/15_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/15_medium.webp" 
+                     alt="15" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">15</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 312.7KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 66.0% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/42_xlarge.webp 1x,
+                                large/webp/42_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/42_large.webp 1x,
+                                medium/webp/42_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/42_small.webp 1x,
+                                medium/webp/42_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/42_medium.webp" 
+                     alt="42" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">42</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 154.5KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 65.7% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/03_xlarge.webp 1x,
+                                large/webp/03_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/03_large.webp 1x,
+                                medium/webp/03_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/03_small.webp 1x,
+                                medium/webp/03_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/03_medium.webp" 
+                     alt="03" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">03</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 269.3KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 73.7% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/23_xlarge.webp 1x,
+                                large/webp/23_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/23_large.webp 1x,
+                                medium/webp/23_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/23_small.webp 1x,
+                                medium/webp/23_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/23_medium.webp" 
+                     alt="23" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">23</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 338.3KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 78.2% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/35_xlarge.webp 1x,
+                                large/webp/35_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/35_large.webp 1x,
+                                medium/webp/35_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/35_small.webp 1x,
+                                medium/webp/35_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/35_medium.webp" 
+                     alt="35" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">35</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 147.9KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 57.5% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/19_xlarge.webp 1x,
+                                large/webp/19_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/19_large.webp 1x,
+                                medium/webp/19_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/19_small.webp 1x,
+                                medium/webp/19_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/19_medium.webp" 
+                     alt="19" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">19</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 533.1KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 80.7% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/18_xlarge.webp 1x,
+                                large/webp/18_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/18_large.webp 1x,
+                                medium/webp/18_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/18_small.webp 1x,
+                                medium/webp/18_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/18_medium.webp" 
+                     alt="18" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">18</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 53.1KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 63.7% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/34_xlarge.webp 1x,
+                                large/webp/34_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/34_large.webp 1x,
+                                medium/webp/34_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/34_small.webp 1x,
+                                medium/webp/34_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/34_medium.webp" 
+                     alt="34" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">34</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 130.1KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 73.4% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/22_xlarge.webp 1x,
+                                large/webp/22_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/22_large.webp 1x,
+                                medium/webp/22_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/22_small.webp 1x,
+                                medium/webp/22_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/22_medium.webp" 
+                     alt="22" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">22</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 526.4KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 83.8% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/02_xlarge.webp 1x,
+                                large/webp/02_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/02_large.webp 1x,
+                                medium/webp/02_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/02_small.webp 1x,
+                                medium/webp/02_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/02_medium.webp" 
+                     alt="02" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">02</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 436.1KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 80.8% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/43_xlarge.webp 1x,
+                                large/webp/43_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/43_large.webp 1x,
+                                medium/webp/43_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/43_small.webp 1x,
+                                medium/webp/43_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/43_medium.webp" 
+                     alt="43" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">43</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 109.3KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 44.4% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/14_xlarge.webp 1x,
+                                large/webp/14_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/14_large.webp 1x,
+                                medium/webp/14_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/14_small.webp 1x,
+                                medium/webp/14_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/14_medium.webp" 
+                     alt="14" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">14</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 259.6KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 72.2% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <picture>
+                <!-- Large screens -->
+                <source media="(min-width: 1200px)" 
+                        srcset="xlarge/webp/38_xlarge.webp 1x,
+                                large/webp/38_large.webp 2x"
+                        type="image/webp">
+                <!-- Medium screens -->
+                <source media="(min-width: 768px)" 
+                        srcset="large/webp/38_large.webp 1x,
+                                medium/webp/38_medium.webp 2x"
+                        type="image/webp">
+                <!-- Small screens -->
+                <source media="(max-width: 767px)" 
+                        srcset="small/webp/38_small.webp 1x,
+                                medium/webp/38_medium.webp 2x"
+                        type="image/webp">
+                <!-- Fallback -->
+                <img src="medium/webp/38_medium.webp" 
+                     alt="38" 
+                     class="gallery-image"
+                     loading="lazy"
+                     width="600"
+                     height="600">
+            </picture>
+            <div class="gallery-info">
+                <h3 class="gallery-title">38</h3>
+                <div class="gallery-meta">
+                    <div><strong>Original:</strong> 283.9KB</div>
+                    <div><strong>Optimized:</strong> 600x600</div>
+                    <div><strong>Compression:</strong> 85.0% smaller</div>
+                    <div class="compression-badge">WebP Format</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    
+    <script>
+        // Advanced lazy loading with intersection observer
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    if (img.dataset.src) {
+                        img.src = img.dataset.src;
+                        img.classList.remove('loading-placeholder');
+                        observer.unobserve(img);
+                    }
+                }
+            });
+        }, {
+            rootMargin: '50px 0px',
+            threshold: 0.1
+        });
+        
+        // Observe all images
+        document.querySelectorAll('img[data-src]').forEach(img => {
+            imageObserver.observe(img);
+        });
+        
+        // Performance monitoring
+        window.addEventListener('load', () => {
+            const loadTime = performance.now();
+            console.log(`Gallery loaded in ${loadTime.toFixed(2)}ms`);
+        });
+    </script>
+</body>
+</html>

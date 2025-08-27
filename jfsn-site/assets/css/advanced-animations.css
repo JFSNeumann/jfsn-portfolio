@@ -1,0 +1,329 @@
+/* 🚀 ADVANCED ANIMATIONS & SMOOTH TRANSITIONS - REVOLUTIONARY UX */
+/* This CSS creates a premium app-like experience with smooth animations */
+
+/* ===== CORE ANIMATION VARIABLES ===== */
+:root {
+    --animation-duration-fast: 0.2s;
+    --animation-duration-normal: 0.4s;
+    --animation-duration-slow: 0.8s;
+    --animation-easing: cubic-bezier(0.4, 0, 0.2, 1);
+    --animation-easing-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --animation-easing-elastic: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ===== PAGE LOAD ANIMATIONS ===== */
+.page-loading {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--animation-duration-normal) var(--animation-easing),
+                visibility var(--animation-duration-normal) var(--animation-easing);
+}
+
+.page-loading.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid #fff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ===== STAGGERED CONTENT ANIMATIONS ===== */
+.content-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: contentReveal 0.8s var(--animation-easing) forwards;
+}
+
+.content-reveal:nth-child(1) { animation-delay: 0.1s; }
+.content-reveal:nth-child(2) { animation-delay: 0.2s; }
+.content-reveal:nth-child(3) { animation-delay: 0.3s; }
+.content-reveal:nth-child(4) { animation-delay: 0.4s; }
+.content-reveal:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes contentReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== NAVIGATION ANIMATIONS ===== */
+.navbar {
+    animation: slideDown 0.6s var(--animation-easing);
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.nav-link {
+    position: relative;
+    transition: color var(--animation-duration-fast) var(--animation-easing);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(45deg, #6366f1, #a855f7);
+    transition: width var(--animation-duration-normal) var(--animation-easing);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* ===== HERO SECTION ANIMATIONS ===== */
+.hero-section {
+    animation: heroEntrance 1s var(--animation-easing);
+}
+
+@keyframes heroEntrance {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.hero-title {
+    animation: titleReveal 1.2s var(--animation-easing) 0.3s both;
+}
+
+.hero-subtitle {
+    animation: titleReveal 1.2s var(--animation-easing) 0.5s both;
+}
+
+@keyframes titleReveal {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ===== BUTTON ANIMATIONS ===== */
+.btn {
+    position: relative;
+    overflow: hidden;
+    transition: all var(--animation-duration-fast) var(--animation-easing);
+    transform: translateY(0);
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left var(--animation-duration-slow) var(--animation-easing);
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+/* ===== CARD ANIMATIONS ===== */
+.card {
+    transition: all var(--animation-duration-normal) var(--animation-easing);
+    transform: translateY(0);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.card-image {
+    transition: transform var(--animation-duration-slow) var(--animation-easing);
+}
+
+.card:hover .card-image {
+    transform: scale(1.05);
+}
+
+/* ===== GALLERY ANIMATIONS ===== */
+.gallery-item {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all var(--animation-duration-normal) var(--animation-easing);
+}
+
+.gallery-item.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+    z-index: 10;
+}
+
+/* ===== SCROLL TRIGGERED ANIMATIONS ===== */
+.scroll-animate {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all var(--animation-duration-normal) var(--animation-easing);
+}
+
+.scroll-animate.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== PARALLAX EFFECTS ===== */
+.parallax-bg {
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* ===== LOADING STATES ===== */
+.loading-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ===== MICRO-INTERACTIONS ===== */
+.hover-lift {
+    transition: transform var(--animation-duration-fast) var(--animation-easing);
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+}
+
+.scale-on-hover {
+    transition: transform var(--animation-duration-fast) var(--animation-easing);
+}
+
+.scale-on-hover:hover {
+    transform: scale(1.1);
+}
+
+.rotate-on-hover {
+    transition: transform var(--animation-duration-fast) var(--animation-easing);
+}
+
+.rotate-on-hover:hover {
+    transform: rotate(5deg);
+}
+
+/* ===== PAGE TRANSITIONS ===== */
+.page-transition {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    z-index: 9998;
+    transform: translateX(-100%);
+    transition: transform var(--animation-duration-slow) var(--animation-easing);
+}
+
+.page-transition.active {
+    transform: translateX(0);
+}
+
+.page-transition.complete {
+    transform: translateX(100%);
+}
+
+/* ===== RESPONSIVE ANIMATIONS ===== */
+@media (max-width: 768px) {
+    .content-reveal {
+        animation-duration: 0.6s;
+    }
+    
+    .hero-section {
+        animation-duration: 0.8s;
+    }
+    
+    .btn:hover {
+        transform: none;
+    }
+    
+    .card:hover {
+        transform: none;
+    }
+}
+
+/* ===== PREFERS-REDUCED-MOTION SUPPORT ===== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ===== PERFORMANCE OPTIMIZATIONS ===== */
+.animate-on-scroll {
+    will-change: transform, opacity;
+}
+
+.gpu-accelerated {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+}

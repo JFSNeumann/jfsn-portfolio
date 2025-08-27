@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="utf-8">
+    <title>jfsn.com | Performance Dashboard</title>
+    <meta name="description" content="Real-time performance monitoring and analytics dashboard for Jeffrey F. S. Neumann's website.">
+    
+    <!-- Viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!-- PERFORMANCE OPTIMIZATION: Resource Preloading & Critical CSS -->
+    <link rel="preload" href="assets/css/theme.min.css" as="style">
+    <link rel="preload" href="assets/vendor/bootstrap/css/bootstrap.min.css" as="style">
+    
+    <!-- DNS prefetch for external resources -->
+    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+    <link rel="preconnect" href="//cdnjs.cloudflare.com">
+    
+    <!-- Critical CSS inlining for immediate rendering -->
+    <style>
+        /* Critical above-the-fold styles */
+        .page-loading {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 9999;
+        }
+        
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+        
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        /* Dashboard specific styles */
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        
+        .metric-value {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .performance-chart {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .chart-container {
+            height: 300px;
+            position: relative;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-good { background-color: #28a745; }
+        .status-warning { background-color: #ffc107; }
+        .status-poor { background-color: #dc3545; }
+    </style>
+    
+    <!-- Vendor Styles -->
+    <link rel="stylesheet" media="screen" href="assets/vendor/boxicons/css/boxicons.min.css">
+    <link rel="stylesheet" media="screen" href="assets/vendor/swiper/swiper-bundle.min.css">
+    
+    <!-- Main Theme Styles + Bootstrap -->
+    <link rel="stylesheet" media="screen" href="assets/css/theme.min.css">
+    
+    <!-- Chart.js for visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">JFSN</a>
+            <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="navbar-collapse d-none d-lg-flex" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="portfolio.html">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="studies.html">Case Studies</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Navigation -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="navbarNav">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="navbarNavLabel">Menu</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a href="#" class="nav-link mobile-dropdown-toggle" data-target="about-dropdown">
+                        About <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <ul class="mobile-dropdown-menu" id="about-dropdown">
+                        <li><a class="dropdown-item" href="about.html">About Me</a></li>
+                        <li><a class="dropdown-item" href="studies.html">Case Studies</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link mobile-dropdown-toggle" data-target="portfolio-dropdown">
+                        Portfolio <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <ul class="mobile-dropdown-menu" id="portfolio-dropdown">
+                        <li><a class="dropdown-item" href="portfolio.html">Portfolio</a></li>
+                        <li><a class="dropdown-item" href="websites.html">Websites</a></li>
+                        <li><a class="dropdown-item" href="design.html">Design</a></li>
+                        <li><a class="dropdown-item" href="ai.html">AI & UX</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="hero-section text-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="display-3 fw-bold mb-4">Performance Dashboard</h1>
+                    <p class="lead mb-4">Real-time monitoring of website performance, Core Web Vitals, and user analytics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Performance Metrics -->
+    <section class="container py-5">
+        <div class="row">
+            <!-- Core Web Vitals -->
+            <div class="col-md-4">
+                <div class="metric-card text-center">
+                    <div class="metric-value" id="lcp-value">--</div>
+                    <div class="metric-label">Largest Contentful Paint</div>
+                    <div class="mt-2">
+                        <span class="status-indicator status-good" id="lcp-status"></span>
+                        <small id="lcp-status-text">Loading...</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="metric-card text-center">
+                    <div class="metric-value" id="fid-value">--</div>
+                    <div class="metric-label">First Input Delay</div>
+                    <div class="mt-2">
+                        <span class="status-indicator status-good" id="fid-status"></span>
+                        <small id="fid-status-text">Loading...</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="metric-card text-center">
+                    <div class="metric-value" id="cls-value">--</div>
+                    <div class="metric-label">Cumulative Layout Shift</div>
+                    <div class="mt-2">
+                        <span class="status-indicator status-good" id="cls-status"></span>
+                        <small id="cls-status-text">Loading...</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Performance Chart -->
+        <div class="performance-chart">
+            <h3 class="mb-4">Performance Timeline</h3>
+            <div class="chart-container">
+                <canvas id="performanceChart"></canvas>
+            </div>
+        </div>
+        
+        <!-- Real-time Data -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="performance-chart">
+                    <h4>Page Load Metrics</h4>
+                    <div id="page-metrics">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>DNS Lookup:</span>
+                            <span id="dns-time">--</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>TCP Connect:</span>
+                            <span id="tcp-time">--</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>First Byte:</span>
+                            <span id="first-byte-time">--</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>DOM Ready:</span>
+                            <span id="dom-time">--</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Page Load:</span>
+                            <span id="page-load-time">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="performance-chart">
+                    <h4>User Interactions</h4>
+                    <div id="user-interactions">
+                        <div class="text-muted">No interactions recorded yet</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Error Log -->
+        <div class="performance-chart">
+            <h4>Error Log</h4>
+            <div id="error-log">
+                <div class="text-muted">No errors recorded yet</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5 mt-5">
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-12">
+                    <p>&copy; 2025 Jeffrey F. S. Neumann. All rights reserved.</p>
+                    <p class="mb-0">Performance monitoring and analytics dashboard</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Main JS -->
+    <script src="assets/js/theme.min.js"></script>
+    
+    <!-- Performance Dashboard Script -->
+    <script>
+        // Performance Dashboard
+        class PerformanceDashboard {
+            constructor() {
+                this.metrics = {
+                    lcp: null,
+                    fid: null,
+                    cls: 0,
+                    pageLoad: null,
+                    interactions: [],
+                    errors: []
+                };
+                
+                this.chart = null;
+                this.init();
+            }
+            
+            init() {
+                this.setupPerformanceObservers();
+                this.setupChart();
+                this.setupEventListeners();
+                this.updateDisplay();
+            }
+            
+            setupPerformanceObservers() {
+                if ('PerformanceObserver' in window) {
+                    // LCP Observer
+                    const lcpObserver = new PerformanceObserver((list) => {
+                        const entries = list.getEntries();
+                        const lastEntry = entries[entries.length - 1];
+                        this.metrics.lcp = lastEntry.startTime;
+                        this.updateDisplay();
+                    });
+                    lcpObserver.observe({entryTypes: ['largest-contentful-paint']});
+                    
+                    // FID Observer
+                    const fidObserver = new PerformanceObserver((list) => {
+                        const entries = list.getEntries();
+                        entries.forEach(entry => {
+                            this.metrics.fid = entry.processingStart - entry.startTime;
+                            this.updateDisplay();
+                        });
+                    });
+                    fidObserver.observe({entryTypes: ['first-input']});
+                    
+                    // CLS Observer
+                    const clsObserver = new PerformanceObserver((list) => {
+                        for (const entry of list.getEntries()) {
+                            if (!entry.hadRecentInput) {
+                                this.metrics.cls += entry.value;
+                                this.updateDisplay();
+                            }
+                        }
+                    });
+                    clsObserver.observe({entryTypes: ['layout-shift']});
+                }
+                
+                // Page Load Performance
+                window.addEventListener('load', () => {
+                    setTimeout(() => {
+                        const perfData = performance.getEntriesByType('navigation')[0];
+                        if (perfData) {
+                            this.metrics.pageLoad = {
+                                dns: perfData.domainLookupEnd - perfData.domainLookupStart,
+                                tcp: perfData.connectEnd - perfData.connectStart,
+                                firstByte: perfData.responseStart - perfData.requestStart,
+                                dom: perfData.domContentLoadedEventEnd - perfData.navigationStart,
+                                pageLoad: perfData.loadEventEnd - perfData.navigationStart
+                            };
+                            this.updateDisplay();
+                        }
+                    }, 0);
+                });
+            }
+            
+            setupChart() {
+                const ctx = document.getElementById('performanceChart').getContext('2d');
+                this.chart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: [],
+                        datasets: [{
+                            label: 'Page Load Time (ms)',
+                            data: [],
+                            borderColor: '#667eea',
+                            backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: 'Time (ms)'
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: true
+                            }
+                        }
+                    }
+                });
+            }
+            
+            setupEventListeners() {
+                // User Interaction Tracking
+                document.addEventListener('click', (e) => {
+                    const target = e.target.closest('a, button, .nav-link, .mobile-dropdown-toggle');
+                    if (target) {
+                        const action = target.textContent.trim() || target.className || 'unknown';
+                        this.recordInteraction(action);
+                    }
+                });
+                
+                // Error Tracking
+                window.addEventListener('error', (e) => {
+                    this.recordError(e.error?.message || 'Unknown error');
+                });
+            }
+            
+            recordInteraction(action) {
+                const timestamp = new Date().toLocaleTimeString();
+                this.metrics.interactions.push({ action, timestamp });
+                this.updateDisplay();
+            }
+            
+            recordError(message) {
+                const timestamp = new Date().toLocaleTimeString();
+                this.metrics.errors.push({ message, timestamp });
+                this.updateDisplay();
+            }
+            
+            updateDisplay() {
+                // Update Core Web Vitals
+                if (this.metrics.lcp !== null) {
+                    document.getElementById('lcp-value').textContent = Math.round(this.metrics.lcp) + 'ms';
+                    this.updateStatus('lcp', this.metrics.lcp);
+                }
+                
+                if (this.metrics.fid !== null) {
+                    document.getElementById('fid-value').textContent = Math.round(this.metrics.fid) + 'ms';
+                    this.updateStatus('fid', this.metrics.fid);
+                }
+                
+                if (this.metrics.cls > 0) {
+                    document.getElementById('cls-value').textContent = (this.metrics.cls * 1000).toFixed(1);
+                    this.updateStatus('cls', this.metrics.cls);
+                }
+                
+                // Update Page Load Metrics
+                if (this.metrics.pageLoad) {
+                    document.getElementById('dns-time').textContent = Math.round(this.metrics.pageLoad.dns) + 'ms';
+                    document.getElementById('tcp-time').textContent = Math.round(this.metrics.pageLoad.tcp) + 'ms';
+                    document.getElementById('first-byte-time').textContent = Math.round(this.metrics.pageLoad.firstByte) + 'ms';
+                    document.getElementById('dom-time').textContent = Math.round(this.metrics.pageLoad.dom) + 'ms';
+                    document.getElementById('page-load-time').textContent = Math.round(this.metrics.pageLoad.pageLoad) + 'ms';
+                }
+                
+                // Update User Interactions
+                this.updateInteractionsDisplay();
+                
+                // Update Error Log
+                this.updateErrorDisplay();
+                
+                // Update Chart
+                this.updateChart();
+            }
+            
+            updateStatus(metric, value) {
+                let status, statusText;
+                
+                switch(metric) {
+                    case 'lcp':
+                        if (value < 2500) { status = 'status-good'; statusText = 'Good'; }
+                        else if (value < 4000) { status = 'status-warning'; statusText = 'Needs Improvement'; }
+                        else { status = 'status-poor'; statusText = 'Poor'; }
+                        break;
+                    case 'fid':
+                        if (value < 100) { status = 'status-good'; statusText = 'Good'; }
+                        else if (value < 300) { status = 'status-warning'; statusText = 'Needs Improvement'; }
+                        else { status = 'status-poor'; statusText = 'Poor'; }
+                        break;
+                    case 'cls':
+                        if (value < 0.1) { status = 'status-good'; statusText = 'Good'; }
+                        else if (value < 0.25) { status = 'status-warning'; statusText = 'Needs Improvement'; }
+                        else { status = 'status-poor'; statusText = 'Poor'; }
+                        break;
+                }
+                
+                document.getElementById(`${metric}-status`).className = `status-indicator ${status}`;
+                document.getElementById(`${metric}-status-text`).textContent = statusText;
+            }
+            
+            updateInteractionsDisplay() {
+                const container = document.getElementById('user-interactions');
+                if (this.metrics.interactions.length === 0) {
+                    container.innerHTML = '<div class="text-muted">No interactions recorded yet</div>';
+                    return;
+                }
+                
+                const recentInteractions = this.metrics.interactions.slice(-5).reverse();
+                container.innerHTML = recentInteractions.map(interaction => 
+                    `<div class="d-flex justify-content-between mb-1">
+                        <span>${interaction.action}</span>
+                        <small class="text-muted">${interaction.timestamp}</small>
+                    </div>`
+                ).join('');
+            }
+            
+            updateErrorDisplay() {
+                const container = document.getElementById('error-log');
+                if (this.metrics.errors.length === 0) {
+                    container.innerHTML = '<div class="text-muted">No errors recorded yet</div>';
+                    return;
+                }
+                
+                const recentErrors = this.metrics.errors.slice(-5).reverse();
+                container.innerHTML = recentErrors.map(error => 
+                    `<div class="d-flex justify-content-between mb-1">
+                        <span class="text-danger">${error.message}</span>
+                        <small class="text-muted">${error.timestamp}</small>
+                    </div>`
+                ).join('');
+            }
+            
+            updateChart() {
+                if (this.metrics.pageLoad) {
+                    const timestamp = new Date().toLocaleTimeString();
+                    this.chart.data.labels.push(timestamp);
+                    this.chart.data.datasets[0].data.push(this.metrics.pageLoad.pageLoad);
+                    
+                    // Keep only last 10 data points
+                    if (this.chart.data.labels.length > 10) {
+                        this.chart.data.labels.shift();
+                        this.chart.data.datasets[0].data.shift();
+                    }
+                    
+                    this.chart.update();
+                }
+            }
+        }
+        
+        // Initialize dashboard when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            new PerformanceDashboard();
+        });
+    </script>
+    
+    <!-- Mobile Dropdown Script -->
+    <script>
+        // Mobile Dropdown Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileDropdownToggles = document.querySelectorAll('.mobile-dropdown-toggle');
+            
+            // Ensure all dropdowns start closed
+            document.querySelectorAll('.mobile-dropdown-menu').forEach(menu => {
+                menu.classList.remove('show');
+            });
+            
+            mobileDropdownToggles.forEach(toggle => {
+                toggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('data-target');
+                    const targetMenu = document.getElementById(targetId);
+                    
+                    // Close other open dropdowns
+                    mobileDropdownToggles.forEach(otherToggle => {
+                        if (otherToggle !== this) {
+                            otherToggle.classList.remove('active');
+                            const otherTargetId = otherToggle.getAttribute('data-target');
+                            const otherTargetMenu = document.getElementById(otherTargetId);
+                            if (otherTargetMenu) {
+                                otherTargetMenu.classList.remove('show');
+                            }
+                        }
+                    });
+                    
+                    // Toggle current dropdown
+                    this.classList.toggle('active');
+                    if (targetMenu) {
+                        const isVisible = targetMenu.classList.contains('show');
+                        
+                        if (isVisible) {
+                            targetMenu.classList.remove('show');
+                        } else {
+                            targetMenu.classList.add('show');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

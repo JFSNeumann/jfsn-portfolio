@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="utf-8">
+    <title>jfsn.com | Sebastian V3</title>
+    <meta name="description" content="Sebastian V3 - Jeffrey F. S. Neumann's latest portfolio version.">
+    
+    <!-- Viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!-- PERFORMANCE OPTIMIZATION: Resource Preloading & Critical CSS -->
+    <link rel="preload" href="assets/css/theme.min.css" as="style">
+    <link rel="preload" href="assets/vendor/bootstrap/css/bootstrap.min.css" as="style">
+    
+    <!-- DNS prefetch for external resources -->
+    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+    <link rel="preconnect" href="//cdnjs.cloudflare.com">
+    
+    <!-- Critical CSS inlining for immediate rendering -->
+    <style>
+        /* Critical above-the-fold styles */
+        .page-loading {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 9999;
+        }
+        
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+        
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        /* Sebastian V3 specific styles */
+        .error-404 {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 50%, #e8eaff 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .error-404::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(248,249,255,0.9) 50%, rgba(232,234,255,0.95) 100%);
+            z-index: 1;
+        }
+        
+        .error-404 .container-fluid,
+        .error-404 .row,
+        .error-404 .col-lg-6 {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .error-content {
+            padding: 2rem;
+        }
+        
+        .error-code {
+            font-size: 6rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            text-shadow: none;
+        }
+        
+        .error-message {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        
+        .back-home-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .back-home-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Robot Illustration Styles */
+        .robot-illustration {
+            padding: 2rem;
+        }
+        
+        .broken-robot {
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+            transition: all 0.3s ease;
+        }
+        
+        .broken-robot:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 15px 30px rgba(0,0,0,0.15));
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 991.98px) {
+            .error-404 .row {
+                text-align: center;
+            }
+            
+            .error-code {
+                font-size: 4rem;
+            }
+            
+            .error-message {
+                font-size: 1.5rem;
+            }
+            
+            .robot-illustration svg {
+                width: 300px;
+                height: 300px;
+            }
+        }
+        
+        @media (max-width: 575.98px) {
+            .error-code {
+                font-size: 3rem;
+            }
+            
+            .error-message {
+                font-size: 1.3rem;
+            }
+            
+            .robot-illustration svg {
+                width: 250px;
+                height: 250px;
+            }
+        }
+        
+        /* Animation for scattered parts */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .broken-robot path:nth-child(12), /* Wrench */
+        .broken-robot path:nth-child(13), /* Screw */
+        .broken-robot path:nth-child(14), /* Spring */
+        .broken-robot rect:nth-child(15), /* Battery */
+        .broken-robot path:nth-child(16), /* Glove */
+        .broken-robot path:nth-child(17), /* Wires */
+        .broken-robot circle:nth-child(18) { /* Gear */
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .broken-robot path:nth-child(13) { animation-delay: 0.5s; }
+        .broken-robot path:nth-child(14) { animation-delay: 1s; }
+        .broken-robot rect:nth-child(15) { animation-delay: 1.5s; }
+        .broken-robot path:nth-child(16) { animation-delay: 2s; }
+        .broken-robot path:nth-child(17) { animation-delay: 2.5s; }
+        .broken-robot circle:nth-child(18) { animation-delay: 3s; }
+    </style>
+    
+    <!-- Vendor Styles -->
+    <link rel="stylesheet" media="screen" href="assets/vendor/boxicons/css/boxicons.min.css">
+    <link rel="stylesheet" media="screen" href="assets/vendor/swiper/swiper-bundle.min.css">
+    
+    <!-- Main Theme Styles + Bootstrap -->
+    <link rel="stylesheet" media="screen" href="assets/css/theme.min.css">
+    
+    <!-- Modern UX/UI Enhancements -->
+    <link rel="stylesheet" href="assets/css/modern-enhancements.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm navbar-enhanced">
+        <div class="container">
+            <a class="navbar-brand hover-lift" href="index.html">JFSN</a>
+            <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="navbar-collapse d-none d-lg-flex" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link hover-lift" href="index.html">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link hover-lift" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link hover-lift" href="portfolio.html">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link hover-lift" href="studies.html">Case Studies</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link hover-lift" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link hover-lift" href="design.html">Design</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Navigation -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="navbarNav">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="navbarNavLabel">Menu</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a href="#" class="nav-link mobile-dropdown-toggle" data-target="about-dropdown">
+                        About <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <ul class="mobile-dropdown-menu" id="about-dropdown">
+                        <li><a href="about.html" class="dropdown-item">About Me</a></li>
+                        <li><a href="websites.html" class="dropdown-item">Design Archives</a></li>
+                        <li><a href="Jeff%20Neumann%20Resume.pdf" class="dropdown-item">Resume</a></li>
+                        <li><a href="old/Mr_SNOWmann/index.html" class="dropdown-item" target="_blank" rel="noopener noreferrer">Mr_SNOWmann</a></li>
+                        <li><a href="old/sebastian%20V1/sebastian.html" class="dropdown-item" target="_blank" rel="noopener noreferrer">Sebastian V1</a></li>
+                        <li><a href="old/sebastian%20V2/index.html" class="dropdown-item" target="_blank" rel="noopener noreferrer">Sebastian V2</a></li>
+                        <li><a href="sebastian-3.html" class="dropdown-item">Sebastian V3</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link mobile-dropdown-toggle" data-target="portfolio-dropdown">
+                        Portfolio <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <ul class="mobile-dropdown-menu" id="portfolio-dropdown">
+                        <li><a href="portfolio.html" class="dropdown-item">My Portfolio</a></li>
+                        <li><a href="https://showspace.so/s/jeffrey-neumann/46" class="dropdown-item" target="_blank">Projects<span class="badge bg-success ms-2">NEW</span></a></li>
+                        <li><a href="https://5k1zspyjnguz.trickle.host" class="dropdown-item" target="_blank">Brand Brain<span class="badge bg-success ms-2">NEW</span></a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="studies.html" class="nav-link">Case Study</a>
+                </li>
+                <li class="nav-item">
+                    <a href="ai.html" class="nav-link">AI/UX</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a href="design.html" class="nav-link">Design</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Sebastian V3 Section -->
+    <section class="error-404 page-transition">
+        <div class="container-fluid">
+            <div class="row align-items-center min-vh-100">
+                <!-- Left Side - Text Content -->
+                <div class="col-lg-6 col-md-12 px-5 py-5">
+                    <div class="error-content">
+                        <div class="error-code gradient-text display-1 fw-bold mb-4">Sebastian V3</div>
+                        <h1 class="error-message text-enhanced h2 mb-4">
+                            Welcome to the latest evolution of my portfolio. This version is currently under development.
+                        </h1>
+                        <a href="index.html" class="btn btn-primary back-home-btn btn-modern hover-lift btn-lg px-5 py-3">
+                            <i class="bx bx-home me-2"></i>Back to Home
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Right Side - Robot Illustration -->
+                <div class="col-lg-6 col-md-12 px-5 py-5">
+                    <div class="robot-illustration text-center">
+                        <!-- Broken Robot SVG -->
+                        <svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" class="broken-robot">
+                            <!-- Robot Body -->
+                            <rect x="150" y="120" width="100" height="140" rx="20" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+                            
+                            <!-- Robot Head -->
+                            <rect x="160" y="80" width="80" height="60" rx="15" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+                            
+                            <!-- Eyes -->
+                            <circle cx="180" cy="110" r="8" fill="#1976D2"/>
+                            <circle cx="220" cy="110" r="8" fill="#1976D2"/>
+                            
+                            <!-- Antenna -->
+                            <line x1="200" y1="80" x2="200" y2="60" stroke="#1976D2" stroke-width="3"/>
+                            <circle cx="200" cy="60" r="4" fill="#FFC107"/>
+                            
+                            <!-- Arms -->
+                            <rect x="120" y="140" width="30" height="80" rx="15" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+                            <rect x="250" y="140" width="30" height="80" rx="15" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+                            
+                            <!-- Hands -->
+                            <circle cx="135" cy="230" r="12" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+                            <circle cx="265" cy="230" r="12" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+                            
+                            <!-- Legs -->
+                            <rect x="170" y="270" width="20" height="60" rx="10" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+                            <rect x="210" y="270" width="20" height="60" rx="10" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+                            
+                            <!-- Feet -->
+                            <ellipse cx="180" cy="340" rx="15" ry="8" fill="#1976D2"/>
+                            <ellipse cx="220" cy="340" rx="15" ry="8" fill="#1976D2"/>
+                            
+                            <!-- Broken Parts Scattered -->
+                            <!-- Wrench -->
+                            <path d="M280 200 L320 200 L320 220 L300 220 L300 240 L280 240 Z" fill="#9E9E9E"/>
+                            <circle cx="300" cy="200" r="8" fill="#9E9E9E"/>
+                            
+                            <!-- Screw -->
+                            <circle cx="320" cy="280" r="4" fill="#424242"/>
+                            <line x1="320" y1="276" x2="320" y2="284" stroke="#424242" stroke-width="1"/>
+                            <line x1="316" y1="280" x2="324" y2="280" stroke="#424242" stroke-width="1"/>
+                            
+                            <!-- Spring -->
+                            <path d="M280 320 Q290 310 300 320 Q310 330 320 320" stroke="#424242" stroke-width="3" fill="none"/>
+                            
+                            <!-- Battery Pack -->
+                            <rect x="320" y="300" width="20" height="30" rx="3" fill="#2196F3"/>
+                            <rect x="325" y="305" width="10" height="20" fill="#1976D2"/>
+                            
+                            <!-- Glove -->
+                            <path d="M280 180 Q290 170 300 180 Q310 190 320 180 L320 200 L280 200 Z" fill="#424242"/>
+                            
+                            <!-- Exposed Wires -->
+                            <path d="M150 140 L130 120 L110 100" stroke="#FFC107" stroke-width="3" fill="none"/>
+                            <path d="M250 140 L270 120 L290 100" stroke="#424242" stroke-width="2" fill="none"/>
+                            
+                            <!-- Gear -->
+                            <circle cx="110" cy="100" r="8" fill="#9E9E9E"/>
+                            <path d="M110 92 L110 88 L114 88 L114 92 M110 108 L110 112 L114 112 L114 108 M102 100 L98 100 L98 104 L102 104 M118 100 L122 100 L122 96 L118 96" stroke="#424242" stroke-width="1"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5 mt-5">
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-12">
+                    <p>&copy; 2025 Jeffrey F. S. Neumann. All rights reserved.</p>
+                    <p class="mb-0">Digital Product/Web/UX/UI Designer</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Main JS -->
+    <script src="assets/js/theme.min.js"></script>
+    
+    <!-- Modern UX/UI Enhancements -->
+    <script src="assets/js/modern-enhancements.js"></script>
+    
+    <!-- Mobile Dropdown Script -->
+    <script>
+        // Mobile Dropdown Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileDropdownToggles = document.querySelectorAll('.mobile-dropdown-toggle');
+            
+            // Ensure all dropdowns start closed
+            document.querySelectorAll('.mobile-dropdown-menu').forEach(menu => {
+                menu.classList.remove('show');
+            });
+            
+            mobileDropdownToggles.forEach(toggle => {
+                toggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('data-target');
+                    const targetMenu = document.getElementById(targetId);
+                    
+                    // Close other open dropdowns
+                    mobileDropdownToggles.forEach(otherToggle => {
+                        if (otherToggle !== this) {
+                            otherToggle.classList.remove('active');
+                            const otherTargetId = otherToggle.getAttribute('data-target');
+                            const otherTargetMenu = document.getElementById(otherTargetId);
+                            if (otherTargetMenu) {
+                                otherTargetMenu.classList.remove('show');
+                            }
+                        }
+                    });
+                    
+                    // Toggle current dropdown
+                    this.classList.toggle('active');
+                    if (targetMenu) {
+                        const isVisible = targetMenu.classList.contains('show');
+                        
+                        if (isVisible) {
+                            targetMenu.classList.remove('show');
+                        } else {
+                            targetMenu.classList.add('show');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

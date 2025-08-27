@@ -1,0 +1,13 @@
+{
+  "folders": [
+    { "path": "jfsn-site" },
+    { "path": "jfsn-art-gallery" }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/.next": true,
+      "**/out": true
+    }
+  }
+}
